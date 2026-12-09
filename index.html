@@ -269,6 +269,15 @@ button.sec.shut svg{transform:rotate(-90deg)}
 #clock.fc em,#clock.fc b{color:var(--pinkt)}
 .tl.fc .thumb::after{content:attr(data-l);position:absolute;bottom:26px;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 11.5px/1 var(--ui);color:#fff;background:var(--pink);padding:4px 7px;border-radius:5px;pointer-events:none}
 .lpre{margin:2px 0 6px}.lpre button{flex:1}
+
+.fc{margin-top:10px;padding-top:8px;border-top:1px solid var(--cb)}
+.fch{display:flex;justify-content:space-between;align-items:baseline;font:700 10.5px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
+.fch em{font-style:normal;letter-spacing:0;text-transform:none;font-size:12px;color:var(--ink2)}
+.fct{font-size:12.5px;color:var(--ink2);margin:4px 0 0}
+.fce{margin-top:6px;display:flex;flex-direction:column;gap:5px}
+.fce div{display:flex;gap:8px;font-size:11.5px;color:var(--ink3);line-height:1.35}
+.fce b{flex:none;color:#ffe27a;font-size:10.5px;background:rgba(245,211,74,.12);border-radius:4px;padding:2px 5px;height:fit-content}
+.fce strong{color:var(--ink2);font-weight:650}.fce i{font-style:normal;color:var(--ink4)}
 </style></head><body>
 <div id="app">
 <header id="top"><button id="logo" title="Reset view"><img id="logoimg" alt="Manukai"><i class="sep"></i><b>Birdseye</b></button>
@@ -967,7 +976,7 @@ function chart(th){const W2=340,H2=110,pts=[];for(let t=0;t<=72;t+=3)pts.push([t
  ${[0,24,48,72].map(t=>`<text x="${X(t)}" y="${H2-4}" fill="rgba(242,245,248,.45)" font-size="10" text-anchor="middle">${t?'+'+t+'h':'Now'}</text>`).join('')}</svg>`}
 function threatHTML(th){const s=tScore(th,S.t),c=rc(s);const peak=Math.max(...th.f);const ship=th.ship&&FLEET.find(f=>f.id===th.ship);const out=th.outage&&OUTAGES.find(o=>o.id===th.outage);
  const g=th.g;return `<div style="display:flex;gap:10px;align-items:flex-start">${dic(th.d,1)}<div style="flex:1"><div class="pills"><span class="pill">${th.id}</span><span class="pill">${CAT[th.cat]}</span><span class="pill demo">Demo scenario</span></div><h2 class="t">${esc(th.t)}</h2><p class="sub" style="margin:0">${esc(th.loc)} <button class="mapb" data-fly="${th.c[0]},${th.c[1]},8" title="Show on map" aria-label="Show on map">${ICON.map}</button></p></div></div>
- <div class="scorebox" style="--c:${c};--ca:${tint(c,.10)};--cb:${tint(c,.35)}"><div class="eyebrow" style="color:${c}">${S.t?'Predicted RiskScore at +'+Math.round(S.t)+' h':'RiskScore now'}</div><div class="srow"><div class="bigscore"><b>${fmt1(s)}</b><span><strong>${rl(s)}</strong>72 h peak ${fmt1(peak)}</span></div>${gaugeSVG(s,c)}</div>${chart(th)}</div>
+ <div class="scorebox" style="--c:${c};--ca:${tint(c,.10)};--cb:${tint(c,.35)}"><div class="eyebrow" style="color:${c}">${S.t?'Predicted RiskScore at +'+Math.round(S.t)+' h':'RiskScore now'}</div><div class="srow"><div class="bigscore"><b>${fmt1(s)}</b><span><strong>${rl(s)}</strong>72 h peak ${fmt1(peak)}</span></div>${gaugeSVG(s,c)}</div>${fcBlock(fcThreat(th),c)}</div>
  <div class="tiles"><div class="tile"><div class="l">Likelihood</div><div class="v">${th.lik}</div><div class="yard">${[1,2,3,4,5,6,7].map(i=>`<i class="${i===th.lk+1?'on':''}"></i>`).join('')}</div></div>
  <div class="tile"><div class="l">Impact</div><div class="v">${th.imp}</div><div class="d">${th.legs.map(l=>DOM[l].n).join(', ')} leg</div></div>
  <div class="tile"><div class="l">Timing</div><div class="v" style="font-size:14px">${esc(th.tim)}</div></div>
@@ -984,7 +993,7 @@ function threatHTML(th){const s=tScore(th,S.t),c=rc(s);const peak=Math.max(...th
 function shipHTML(s){const c=rc(s.risk);const th=s.th&&THREATS.find(t=>t.id===s.th);const pos=shipPos(s,S.t);
  const near=G.pcab.concat(G.tcab,G.pipe).filter(o=>{for(let i=0;i<o.l.length;i++)if(km(o.l[i],pos)<25)return true;return false}).map(o=>o.n).filter((v,i,a)=>v&&a.indexOf(v)===i).slice(0,6);
  return `<div class="pills"><span class="pill">${s.id}</span><span class="pill demo">Closed source · demo</span></div><h2 class="t">${esc(s.n)}</h2><p class="sub">${esc(s.type)} · ${s.dwt.toLocaleString('en-GB')} dwt · built ${new Date().getUTCFullYear()-s.age} <button class="mapb" data-fly="${pos[0]},${pos[1]},8.5" title="Show on map" aria-label="Show on map">${ICON.map}</button></p>
- <div class="scorebox" style="--c:${c};--ca:${tint(c,.10)};--cb:${tint(c,.35)}"><div class="eyebrow" style="color:${c}">Vessel risk</div><div class="srow"><div class="bigscore"><b>${fmt1(s.risk)}</b><span><strong>${rl(s.risk)}</strong>${s.fl.length} behaviour flags</span></div>${gaugeSVG(s.risk,c)}</div></div>
+ <div class="scorebox" style="--c:${c};--ca:${tint(c,.10)};--cb:${tint(c,.35)}"><div class="eyebrow" style="color:${c}">Vessel risk</div><div class="srow"><div class="bigscore"><b>${fmt1(s.risk)}</b><span><strong>${rl(s.risk)}</strong>${s.fl.length} behaviour flags</span></div>${gaugeSVG(s.risk,c)}</div>${fcBlock(fcShip(s),c)}</div>
  <div class="sec">Behaviour</div><div class="pills">${s.fl.map(f=>`<span class="pill watch">${esc(f)}</span>`).join('')}</div>
  <div class="sec">Vessel</div><div class="card"><dl class="kv"><dt>Flag</dt><dd>${esc(s.flag)}</dd><dt>Age</dt><dd>${s.age} years</dd><dt>Last port</dt><dd>${esc(s.from)}</dd><dt>Destination</dt><dd>${esc(s.to)}</dd><dt>Speed, heading</dt><dd>${s.spd} kt, ${s.hd}°</dd><dt>AIS</dt><dd>${esc(s.ais)}</dd><dt>Sanctions</dt><dd>${esc(s.sanc)} (demo)</dd><dt>Position</dt><dd>${pos[1].toFixed(2)}°N ${pos[0].toFixed(2)}°E</dd></dl></div>
  ${near.length?`<div class="sec">Subsea infrastructure within 25 km</div><div>${near.map(n=>`<span class="chip">${esc(n)}</span>`).join('')}</div>`:''}
@@ -995,7 +1004,7 @@ function idxBars(a){const ix=AWARE[a];if(!ix)return '';const rows=[['Freedom Hou
 function countryHTML(cc){const a=COUNTRIES[cc],c=rc(a.score);const regs=G.adm1.filter(r=>r.cc===cc&&r.ten!=null);const uniq={};regs.forEach(r=>{const k=cc==='LV'?r.reg:r.n;if(!uniq[k]||uniq[k].ten<r.ten)uniq[k]={...r,n:k}});
  const ths=THREATS.filter(t=>{const ct=G.ctry.find(x=>x.cc===cc);return ct&&inPolys(ct.p,mx(t.c[0]),my(t.c[1]))||km(t.c,[AWARE[cc]?AWARE[cc].lon:0,AWARE[cc]?AWARE[cc].lat:0])<1});
  return `<div class="pills"><span class="pill">${esc(a.role)}</span><span class="pill" style="background:rgba(245,211,74,.13);color:#ffe27a">Manukai assessment</span></div><h2 class="t">${CNAME[cc]}</h2>
- <div class="scorebox" style="--c:${c};--ca:${tint(c,.10)};--cb:${tint(c,.35)}"><div class="eyebrow" style="color:${c}">${a.actor?'Threat actor assessment':'Corridor assessment'}</div><div class="srow"><div class="bigscore"><b>${fmt1(a.score)}</b><span><strong>${rl(a.score)}</strong>${a.actor?'Hostile capability and intent':'Exposure of the corridor in this country'}</span></div>${gaugeSVG(a.score,c)}</div></div>
+ <div class="scorebox" style="--c:${c};--ca:${tint(c,.10)};--cb:${tint(c,.35)}"><div class="eyebrow" style="color:${c}">${a.actor?'Threat actor assessment':'Corridor assessment'}</div><div class="srow"><div class="bigscore"><b>${fmt1(a.score)}</b><span><strong>${rl(a.score)}</strong>${a.actor?'Hostile capability and intent':'Exposure of the corridor in this country'}</span></div>${gaugeSVG(a.score,c)}</div>${fcBlock(fcCountry(cc),c)}</div>
  <div class="sec">Breakdown</div><div class="card bars">${(a.actor?['Hybrid activity','Maritime threat','Military threat','Political hostility']:['Hybrid threat','Infrastructure exposure','Military threat','Instability']).map((n,i)=>`<div class="f"><span>${n}</span><div class="bar"><i style="width:${a.sub[i]*10}%;background:${rc(a.sub[i])}"></i></div><b>${fmt1(a.sub[i])}</b></div>`).join('')}</div>
  <div class="sec">Situation</div><div class="bluf"><p style="margin:0">${esc(a.sit)}</p></div>
  <div class="sec">Key infrastructure</div><div>${a.inf.map(i=>`<span class="chip">${esc(i)}</span>`).join('')}</div>
@@ -1005,7 +1014,7 @@ function countryHTML(cc){const a=COUNTRIES[cc],c=rc(a.score);const regs=G.adm1.f
  ${idxBars(cc)}
  <p class="note">Assessment is an illustrative Manukai judgement for this demonstration. Facts checked against public sources up to 8 December 2026. Indices: Freedom House, EIU, Global Peace Index, Transparency International.</p>`}
 function regionHTML(r){const c=rc(r.ten);return `<div class="pills"><span class="pill">${CNAME[r.cc]}</span><span class="pill" style="background:rgba(245,211,74,.13);color:#ffe27a">Manukai assessment</span></div><h2 class="t">${esc(r.n)}${r.cc==='LV'&&r.reg?', '+esc(r.reg):''}</h2>
- <div class="scorebox" style="--c:${c};--ca:${tint(c,.10)};--cb:${tint(c,.35)}"><div class="eyebrow" style="color:${c}">Geopolitical tension</div><div class="srow"><div class="bigscore"><b>${fmt1(r.ten)}</b><span><strong>${rl(r.ten)}</strong>Regional level, 0 to 10</span></div>${gaugeSVG(r.ten,c)}</div></div>
+ <div class="scorebox" style="--c:${c};--ca:${tint(c,.10)};--cb:${tint(c,.35)}"><div class="eyebrow" style="color:${c}">Geopolitical tension</div><div class="srow"><div class="bigscore"><b>${fmt1(r.ten)}</b><span><strong>${rl(r.ten)}</strong>Regional level, 0 to 10</span></div>${gaugeSVG(r.ten,c)}</div>${fcBlock(fcRegion(r),c)}</div>
  <div class="sec">Why</div><div class="bluf"><p style="margin:0">${esc(r.why)}</p></div>
  ${COUNTRIES[r.cc]?`<div class="sec">Country</div><div class="list"><button class="rk" data-go="cc:${r.cc}"><span class="dic" style="--c:#5cd8f7">${ICON.flag}</span><span class="m"><b>${CNAME[r.cc]}</b><span>${esc(COUNTRIES[r.cc].role)}</span></span><span class="sc"><b style="color:${rc(COUNTRIES[r.cc].score)}">${fmt1(COUNTRIES[r.cc].score)}</b></span></button></div>`:''}`}
 function nearThreats(c,kmMax){return THREATS.map(t=>({t,d:km(t.c,c)})).filter(x=>x.d<kmMax).sort((a,b)=>a.d-b.d)}
@@ -1035,7 +1044,7 @@ function featureHTML(h){const o=h.o;let title='',sub='',body='',src='',c=null;
  case 'rail':title='Railway line';sub=o.c===1?'Main line':'Secondary line';src='Natural Earth';{const l=lineLL(o);nts=nearLine(l);c=l[Math.floor(l.length/2)]}break;
  case 'corr':title='Corridor route';sub=o.n;body='<p>Schematic main route through public waypoints, for orientation. Real road and rail geometry is shown in the infrastructure layers.</p>';src='Schematic';break;
  default:title=h.k;}
- return `<div class="pills"><span class="pill ${/Demo/.test(src)?'demo':src==='Manukai'||src==='Schematic'?'':'real'}">${esc(src)}</span></div><h2 class="t">${esc(title)}</h2><p class="sub">${esc(sub)} ${c?`<button class="mapb" data-fly="${c[0]},${c[1]},8.5" title="Show on map" aria-label="Show on map">${ICON.map}</button>`:''}</p>${TIER[h.k]&&!(h.k==='air'&&(o.cc==='RU'||o.cc==='BY'))?riskBlock(infraRisk(h.k,o)):''}${body?`<div class="sec">Details</div><div class="card small m2">${body}</div>`:''}
+ return `<div class="pills"><span class="pill ${/Demo/.test(src)?'demo':src==='Manukai'||src==='Schematic'?'':'real'}">${esc(src)}</span></div><h2 class="t">${esc(title)}</h2><p class="sub">${esc(sub)} ${c?`<button class="mapb" data-fly="${c[0]},${c[1]},8.5" title="Show on map" aria-label="Show on map">${ICON.map}</button>`:''}</p>${TIER[h.k]&&!(h.k==='air'&&(o.cc==='RU'||o.cc==='BY'))?riskBlock(infraRisk(h.k,o),'',h.k,o):''}${body?`<div class="sec">Details</div><div class="card small m2">${body}</div>`:''}
  ${nts.length?`<div class="sec">Threats nearby</div><div class="list">${nts.map(t=>riskRow(t,tScore(t,S.t))).join('')}</div>`:''}`}
 function listHTML(v){if(v.l==='drones')return `<h2 class="t">Drone sightings</h2><p class="sub">Last 72 hours · demo</p><div class="list">${DRONES.slice().sort((a,b)=>a[3]-b[3]).map((d,i)=>`<button class="row" data-go="dr:${DRONES.indexOf(d)}"><span class="dic" style="--c:#ff9bb7">${ICON.drone}</span><span class="m"><b>${esc(d[2])}</b><span>${ago(d[3]+S.t)} · ${esc(d[4])} · ${esc(d[6])}</span></span><span class="grade ${d[8][0]}">${d[8]}</span></button>`).join('')}</div>`;
  if(v.l==='outages')return `<h2 class="t">Power outages</h2><p class="sub">Demo data</p><div class="list">${OUTAGES.map(o=>`<button class="row" data-go="out:${o.id}"><span class="dic" style="--c:${o.sus?'#f0474a':'#ffd60a'}">${ICON.bolt}</span><span class="m"><b>${esc(o.n)}, ${CNAME[o.cc]}</b><span>${o.cust.toLocaleString('en-GB')} connections · ${esc(o.cause)}</span></span>${outageOn(o,S.t)?'':'<span class="pill ok">Restored</span>'}</button>`).join('')}</div>`;
@@ -1110,7 +1119,7 @@ function lineLL(o){if(o.l)return o.l;if(!o._ll){const a=o.a,r=[];for(let i=0;i<a
 function geomPts(k,o){if(k==='air'||k==='port')return [o.c];if(k==='choke')return [[o[1],o[2]]];if(k==='wind')return [o.p[0][0][0]];return samplePts(lineLL(o),k==='pcab'||k==='tcab'||k==='pipe'?14:6)}
 const DOMOF={pipe:'sea',pcab:'sea',tcab:'sea',port:'sea',wind:'sea',air:'air',rail:'rail',road:'land',choke:null};
 function nameOf(k,o){return k==='choke'?o[0]:k==='port'?'Port of '+o.n:k==='rail'?'Railway line':k==='road'?('Motorway '+(o.n||'')).trim():(o.n||TIER[k])}
-function infraRisk(k,o){const t=S.t;const key='_r'+Math.round(t);if(o[key])return o[key];
+function infraRisk(k,o,tt){const t=tt==null?S.t:tt;const key='_r'+Math.round(t);if(o[key])return o[key];
  const pts=geomPts(k,o);const name=nameOf(k,o);const drv=[];
  // geopolitical tension
  if(!o._ten){let best={v:0};for(const p of samplePts(pts,4)){const tv=tensionAt(p);if(tv.v>best.v)best=tv}o._ten=best}
@@ -1135,12 +1144,60 @@ function infraAll(){const out=[];
  for(const o of G.pipe)if(o.n||o.s==='Active')out.push(['pipe',o]);for(const o of G.pcab)if(o.n&&!/^Unnamed/.test(o.n))out.push(['pcab',o]);for(const o of G.tcab)if(!HOSTILE_RE.test(o.n||''))out.push(['tcab',o]);
  for(const o of AIR)if(o.cc!=='RU'&&o.cc!=='BY')out.push(['air',o]);for(const o of PORTS)if(KEYPORT.test(o.n))out.push(['port',o]);for(const o of CHOKE)out.push(['choke',o]);
  const seen=new Set();return out.filter(([k,o])=>{const n=k+nameOf(k,o);if(seen.has(n))return false;seen.add(n);return true}).map(([k,o])=>({k,o,r:infraRisk(k,o)}))}
-function riskBlock(r,title){const c=rc(r.R);const f=[['Threat exposure',r.T,RW.T],['Geopolitical tension',r.Gv,RW.G],['Criticality',r.C,RW.C],['Hostile activity',r.H,RW.H]];
+function riskBlock(r,title,k,o){const c=rc(r.R);const f=[['Threat exposure',r.T,RW.T],['Geopolitical tension',r.Gv,RW.G],['Criticality',r.C,RW.C],['Hostile activity',r.H,RW.H]];
  const ic={T:'⚠',G:'◎',C:'◆',H:'●'};
- return `<div class="scorebox" style="--c:${c};--ca:${tint(c,.10)};--cb:${tint(c,.35)}"><div class="eyebrow" style="color:${c}">${S.t?'Predicted RiskScore at +'+Math.round(S.t)+' h':'RiskScore'}${title?' · '+title:''}</div><div class="srow"><div class="bigscore"><b>${fmt1(r.R)}</b><span><strong>${rl(r.R)}</strong>Risk of disruption or attack</span></div>${gaugeSVG(r.R,c)}</div></div>
+ return `<div class="scorebox" style="--c:${c};--ca:${tint(c,.10)};--cb:${tint(c,.35)}"><div class="eyebrow" style="color:${c}">${S.t?'Predicted RiskScore at +'+Math.round(S.t)+' h':'RiskScore'}${title?' · '+title:''}</div><div class="srow"><div class="bigscore"><b>${fmt1(r.R)}</b><span><strong>${rl(r.R)}</strong>Risk of disruption or attack</span></div>${gaugeSVG(r.R,c)}</div>${k?fcBlock(fcInfra(k,o),c):''}</div>
  <div class="sec">How this score is built</div><div class="card bars">${f.map(([n,v,w])=>`<div class="f"><span>${n} <i class="muted" style="font-style:normal">${Math.round(w*100)}%</i></span><div class="bar"><i style="width:${v*10}%;background:${rc(v)}"></i></div><b>${fmt1(v)}</b></div>`).join('')}</div>
  <div class="sec">What drives it</div><div class="list">${r.drv.map(d=>d[2]?`<button class="sig" data-go="th:${d[2].id}" style="width:100%;text-align:left"><span class="grade" style="background:${tint(rc(tScore(d[2],S.t)),.18)};color:${rc(tScore(d[2],S.t))}">${d[0]}</span><div class="m">${esc(d[1])}</div></button>`:d[3]?`<button class="sig" data-go="sh:${d[3].id}" style="width:100%;text-align:left"><span class="grade">${d[0]}</span><div class="m">${esc(d[1])}</div></button>`:`<div class="sig"><span class="grade">${d[0]}</span><div class="m">${esc(d[1])}</div></div>`).join('')}</div>
  <p class="note">T threat exposure · G geopolitical tension · C criticality · H hostile activity. Demonstration model: it combines open data with the simulated threat picture.</p>`}
+/* ===== long-range forecast (demo): events that are scheduled or follow a seasonal pattern ===== */
+const DAYH=24,UTCD=(y,m,d)=>(Date.UTC(y,m-1,d)-NOW)/3600e3;
+const EVENTS=[
+ {id:'E1',n:'Christmas and New Year window',s:UTCD(2026,12,23),e:UTCD(2027,1,2),pk:1.8,kinds:['pcab','tcab','pipe','choke','port','ship'],doms:['sea','energy'],box:[9,53.3,30.5,61.5],cc:['FI','EE','SE','DK','DE','PL','LT','LV'],
+  why:'Seasonal pattern: winter storms and holiday staffing. Anchor-drag damage to Baltic cables has clustered in this period, for example Eagle S on 25 Dec 2024.',src:'Pattern from public reporting'},
+ {id:'E2',n:'Allied reinforcement movement wave',s:UTCD(2026,12,14),e:UTCD(2026,12,17),pk:1.4,kinds:['rail','road','port','choke','air'],doms:['rail','land'],box:[3,50.5,28.5,60],cc:['NL','DE','PL','LT'],
+  why:'Planned convoy and rail movements along the corridor raise the value of rail, road and ports as targets for disruption.',src:'Demo'},
+ {id:'E3',n:'Snap exercise near the Suwałki Gap',s:UTCD(2027,1,3),e:UTCD(2027,1,7),pk:2.0,kinds:['rail','road','choke','air','pcab'],doms:['land','rail','air'],box:[18.5,52.3,28,57],cc:['LT','PL','BY','RU','LV'],
+  why:'Announced Russian and Belarusian exercise close to the border; expect GNSS interference, airspace incidents and pressure on border crossings.',src:'Demo'},
+ {id:'E4',n:'EU sanctions package decision',s:UTCD(2026,12,18),e:UTCD(2026,12,19),pk:.9,kinds:['ship','pcab','tcab','pipe','port'],doms:['sea','energy'],box:[9,53.3,30.5,61.5],cc:['FI','EE','RU'],
+  why:'New listings of shadow-fleet tankers tend to be followed by route changes and escort activity in the Gulf of Finland.',src:'Demo'}];
+function prof(e,t){const a=e.s*1,b=e.e;if(t<a-DAYH||t>b+DAYH)return 0;if(t<a)return 1-(a-t)/DAYH;if(t>b)return 1-(t-b)/DAYH;return 1}
+const inBox=(c,b)=>c&&c[0]>=b[0]&&c[0]<=b[2]&&c[1]>=b[1]&&c[1]<=b[3];
+function evMatch(kind,o,c,dom,cc){return EVENTS.map(e=>{let w=0;
+ if(kind==='threat')w=(e.doms.includes(o.d)||o.legs.some(l=>e.doms.includes(l)))&&inBox(c,e.box)?.8:0;
+ else if(kind==='ship')w=e.kinds.includes('ship')&&inBox(c,e.box)?.9:0;
+ else if(kind==='country')w=e.cc.includes(cc)?.6:0;
+ else if(kind==='region')w=e.cc.includes(cc)&&inBox(c,e.box)?.5:0;
+ else w=e.kinds.includes(kind)&&inBox(c,e.box)?1:0;
+ return w&&e.e>0?{e,w}:null}).filter(Boolean)}
+function fcSeries(f72,base,ev){const pts=[];const v72=f72(72);
+ for(let t=0;t<=672;t+=t<72?3:6){let v=t<=72?f72(t):v72+(base-v72)*(1-Math.exp(-(t-72)/120));let b=0,who=null;for(const {e,w} of ev){const x=e.pk*w*prof(e,t);if(x>b){b=x;who=e}}pts.push([t,clamp(v+b,0,10),who])}
+ return pts}
+function fcHorizon(p){const v0=p[0][1];let pk=p[0],pk72=0;for(const x of p){if(x[1]>pk[1]+.001)pk=x;if(x[0]<=72)pk72=Math.max(pk72,x[1])}
+ if(pk[0]>72&&pk[1]>pk72+.4&&pk[1]>v0+.5){const need=pk[0]*1.35;return need<=168?168:need<=336?336:672}return 72}
+function fcBlock(p,c){const H=fcHorizon(p),P=p.filter(x=>x[0]<=H);const W2=340,H2=128;const X=t=>22+t/H*(W2-30),Y=s=>H2-20-s/10*(H2-40);
+ let pk=P[0];for(const x of P)if(x[1]>pk[1]+.001)pk=x;const end=P[P.length-1];
+ const unc=t=>Math.min(1.8,.15+t/72*.5*(H>72?.6:1));
+ const band=P.map(([t,s])=>[X(t),Y(Math.min(10,s+unc(t)))]).concat(P.slice().reverse().map(([t,s])=>[X(t),Y(Math.max(0,s-unc(t)))]));
+ const evs=[...new Set(P.filter(x=>x[2]).map(x=>x[2]))];
+ const bands=evs.map(e=>{const a=Math.max(0,e.s),b=Math.min(H,e.e);if(b<=a)return '';return `<rect x="${X(a)}" y="${Y(10)}" width="${Math.max(2,X(b)-X(a))}" height="${Y(0)-Y(10)}" fill="rgba(245,211,74,.08)"/><text x="${X(a)+3}" y="${Y(10)+10}" fill="#ffe27a" font-size="9.5" font-weight="700">${e.id}</text>`}).join('');
+ const ticks=H===72?[0,24,48,72].map(t=>[t,t?'+'+t+'h':'Now']):Array.from({length:H===168?8:H===336?8:5},(_,i)=>{const t=H===672?i*168:H===336?i*48:i*24;return [t,t?new Date(NOW+t*3600e3).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}):'Now']});
+ const sT=Math.min(S.t,H),sV=P.reduce((a,x)=>Math.abs(x[0]-sT)<Math.abs(a[0]-sT)?x:a,P[0])[1];
+ const when=t=>t<=72?'in '+Math.round(t)+' h':new Date(NOW+t*3600e3).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+ const v0=P[0][1];const txt=pk[1]>v0+.25?`Peak <b style="color:${rc(pk[1])}">${fmt1(pk[1])}</b> expected ${when(pk[0])}${pk[2]?', driven by: '+esc(pk[2].n):''}, easing to ${fmt1(end[1])} by ${H===72?'+72 h':when(H)}.`:end[1]<v0-.3?`Easing: ${fmt1(end[1])} expected by ${H===72?'+72 h':when(H)}.`:`Stable around ${fmt1(v0)} over the next ${H===72?'72 hours':H/24+' days'}.`;
+ return `<div class="fc"><div class="fch"><span>Forecast</span><em>${H===72?'72 hours':H===168?'1 week':H===336?'2 weeks':'4 weeks'}</em></div>
+ <svg viewBox="0 0 ${W2} ${H2}" style="width:100%"><rect x="22" y="${Y(10)}" width="${W2-30}" height="${Y(6.5)-Y(10)}" fill="rgba(240,71,74,.06)"/>${bands}${[0,5,10].map(v=>`<line x1="22" x2="${W2-8}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.07)"/><text x="12" y="${Y(v)+4}" fill="rgba(242,245,248,.45)" font-size="10" text-anchor="middle">${v}</text>`).join('')}
+ <path d="M${band.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join('L')}Z" fill="${tint(c,.13)}"/><path d="M${P.map(([t,s])=>X(t).toFixed(1)+','+Y(s).toFixed(1)).join('L')}" fill="none" stroke="${c}" stroke-width="2"/>
+ ${H===72||S.t?`<line x1="${X(sT)}" x2="${X(sT)}" y1="${Y(10)}" y2="${Y(0)}" stroke="#fff" stroke-dasharray="2 3"/><circle cx="${X(sT)}" cy="${Y(sV)}" r="3.5" fill="#fff"/>`:''}
+ ${pk[1]>v0+.25?`<circle cx="${X(pk[0])}" cy="${Y(pk[1])}" r="4" fill="${rc(pk[1])}" stroke="#0b1220" stroke-width="1.5"/>`:''}
+ ${ticks.map(([t,l])=>`<text x="${X(t)}" y="${H2-5}" fill="rgba(242,245,248,.45)" font-size="10" text-anchor="${t===0?'start':t===H?'end':'middle'}">${l}</text>`).join('')}</svg>
+ <p class="fct">${txt}</p>${evs.length?`<div class="fce">${evs.map(e=>`<div><b>${e.id}</b><span><strong>${esc(e.n)}</strong> · ${new Date(NOW+Math.max(0,e.s)*3600e3).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})} to ${new Date(NOW+e.e*3600e3).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})}. ${esc(e.why)} <i>${esc(e.src)}</i></span></div>`).join('')}</div>`:''}</div>`}
+/* per element */
+function fcInfra(k,o){const r72=infraRisk(k,o,72);const c=geomPts(k,o);const mid=c[Math.floor(c.length/2)];return fcSeries(t=>infraRisk(k,o,t).R,r72.R-RW.T*r72.T*.35,evMatch(k,o,mid))}
+function fcThreat(th){return fcSeries(t=>tScore(th,t),th.f[3]*.75,evMatch('threat',th,th.c))}
+function fcShip(s){return fcSeries(()=>s.risk,s.risk,evMatch('ship',s,shipPos(s,0)))}
+function fcCountry(cc){const a=COUNTRIES[cc];const ix=AWARE[cc];return fcSeries(()=>a.score,a.score,evMatch('country',null,ix?[ix.lon,ix.lat]:null,null,cc))}
+function fcRegion(r){return fcSeries(()=>r.ten,r.ten,evMatch('region',r,r.c,null,r.cc))}
 
 /* ===== init ===== */
 $('#logoimg').src=LOGO_FULL;
