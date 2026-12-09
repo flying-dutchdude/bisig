@@ -257,6 +257,13 @@ button.sec.shut svg{transform:rotate(-90deg)}
 .legt:hover{color:#fff}
 .legt.top{margin-bottom:6px}
 #legend.shut{padding:6px 10px}
+
+.trs{display:flex;align-items:baseline;gap:6px;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.1)}
+.trs span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);font-weight:700}
+.trs b{display:inline!important;font:800 15px/1 Epilogue,system-ui;margin:0!important}
+.trs em{font-style:normal;font-size:12px;font-weight:650}
+.lsub{font-size:11px;color:var(--ink3);margin:8px 2px 4px;font-weight:650}
+.ityp button{flex:1}
 </style></head><body>
 <div id="app">
 <header id="top"><button id="logo" title="Reset view"><img id="logoimg" alt="Manukai"><i class="sep"></i><b>Birdseye</b></button>
@@ -599,7 +606,7 @@ const dic=(d,lg)=>`<span class="dic${lg?' lg':''}" style="--c:${DOM[d].c}">${ICO
 
 /* ===== state ===== */
 const S={t:0,view:[{v:'home'}],tab:'risks',sel:null,hover:null,shade:'tension',domF:null,q:'',sort:'risk',col:{},
- L:{pipe:1,pcab:1,tcab:1,rail:1,road:1,aircv:1,airmil:1,ports:0,wind:0,choke:1,corridor:1,threats:1,fleet:1,drones:1,dronerisk:0,outages:1,gnss:1,incidents:0,mil:0,muni:0,labels:1}};
+ infra:'risk',itype:'all',L:{pipe:1,pcab:1,tcab:1,rail:1,road:1,aircv:1,airmil:1,ports:0,wind:0,choke:1,corridor:1,threats:1,fleet:1,drones:1,dronerisk:0,outages:1,gnss:1,incidents:0,mil:0,muni:0,labels:1}};
 const LAYERS=[
  {g:'Critical infrastructure',it:[
   ['pipe','Subsea pipelines','EMODnet; Baltic Pipe schematic','r','pipe'],
@@ -705,6 +712,10 @@ function polyPath(p){for(const r of p)pathArr(r,true)}
 function drawPolys(list,fill,stroke,lw){ctx.beginPath();for(const p of list)polyPath(p);if(fill){ctx.fillStyle=fill;ctx.fill('evenodd')}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1;ctx.stroke()}}
 function hexPath(a){pathArr(a,true)}
 const tenColor=v=>v==null?'rgba(0,0,0,0)':v>=8?'rgba(240,71,74,.38)':v>=7?'rgba(255,110,64,.30)':v>=6?'rgba(245,165,36,.24)':v>=5?'rgba(245,211,74,.16)':v>=4?'rgba(160,210,110,.11)':'rgba(60,207,145,.08)';
+function RMr(){return S.infra==='risk'}
+function riskLinesG(k,list,filt,wBase,dash){const hl=o=>S.hover&&S.hover.o===o||S.sel&&S.sel.o===o;const B={};for(const p of list){if(filt&&!filt(p))continue;if(!vis(p.bb))continue;const R=infraRisk(k,p).R;const b=R>=8?8:R>=6.5?6.5:R>=5?5:R>=3.5?3.5:0;(B[b]=B[b]||[]).push(p)}
+ for(const b of [0,3.5,5,6.5,8]){const L=B[b];if(!L)continue;ctx.beginPath();for(const p of L)pathArr(p.a);ctx.strokeStyle=tint(rc(b+.01),b>=5?.92:.55);ctx.lineWidth=wBase+(b>=6.5?1.1:b>=5?.5:0);ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([])}
+ for(const p of list)if(hl(p)){ctx.beginPath();pathArr(p.a);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke()}}
 function drawNow(){
  ctx.setTransform(DPR,0,0,DPR,0,0);const z=V.z;
  const u0=s2u(0,0),u1=s2u(W,H);VB=[u0[0],u0[1],u1[0],u1[1]];
@@ -732,33 +743,36 @@ function drawNow(){
  if(S.L.gnss){for(const g of G.gnss){const p=g.pct;let f;if(p>10)f='rgba(240,71,74,'+(0.10+0.03*g.days)+')';else if(p>2)f='rgba(245,211,74,.16)';else if(g.days>=2)f=null;else continue;
   ctx.beginPath();hexPath(g.a);if(f){ctx.fillStyle=f;ctx.fill()}else{ctx.setLineDash([3,3]);ctx.strokeStyle='rgba(240,71,74,.45)';ctx.lineWidth=1;ctx.stroke();ctx.setLineDash([])}}}
  // roads & rail
- if(S.L.road){ctx.beginPath();for(const r of G.road){if(!vis(r.bb))continue;pathArr(r.a)}ctx.strokeStyle='rgba(245,165,36,.55)';ctx.lineWidth=z>7?1.6:1.1;ctx.stroke()}
- if(S.L.rail){ctx.beginPath();for(const r of G.rail){if(r.c!==1&&z<6.3)continue;if(!vis(r.bb))continue;pathArr(r.a)}ctx.strokeStyle='rgba(199,155,255,.55)';ctx.lineWidth=z>7?1.3:.9;ctx.stroke()}
+ if(RMr()){if(S.L.road)riskLinesG('road',G.road,null,z>7?1.6:1.1);if(S.L.rail)riskLinesG('rail',G.rail,r=>r.c===1||z>=6.3,z>7?1.3:.9)}else{if(S.L.road){ctx.beginPath();for(const r of G.road){if(!vis(r.bb))continue;pathArr(r.a)}ctx.strokeStyle='rgba(245,165,36,.55)';ctx.lineWidth=z>7?1.6:1.1;ctx.stroke()}
+ if(S.L.rail){ctx.beginPath();for(const r of G.rail){if(r.c!==1&&z<6.3)continue;if(!vis(r.bb))continue;pathArr(r.a)}ctx.strokeStyle='rgba(199,155,255,.55)';ctx.lineWidth=z>7?1.3:.9;ctx.stroke()}}
  // corridor
  if(S.L.corridor){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
   const cl={road:'#f5a524',rail:'#c79bff',sea:'#5cd8f7',seaAlt:'#5cd8f7'};
   for(const k in CORR){ctx.beginPath();pathArr(CORR[k].a);ctx.strokeStyle=tint(cl[k],.22);ctx.lineWidth=9;ctx.stroke();ctx.beginPath();pathArr(CORR[k].a);ctx.strokeStyle=cl[k];ctx.lineWidth=2;ctx.setLineDash(k==='seaAlt'?[2,6]:[10,6]);ctx.stroke();ctx.setLineDash([])}
   ctx.restore()}
  // subsea
- const hl=o=>S.hover&&S.hover.o===o||S.sel&&S.sel.o===o;
+ const hl=o=>S.hover&&S.hover.o===o||S.sel&&S.sel.o===o;const RM=S.infra==='risk';
+ if(RM){ctx.save();ctx.lineCap='round';
+  if(S.L.pipe)riskLinesG('pipe',G.pipe,null,z>7?2:1.5);if(S.L.pcab)riskLinesG('pcab',G.pcab,null,z>7?1.8:1.3);if(S.L.tcab)riskLinesG('tcab',G.tcab,null,z>7?1.5:1.1,[6,3]);ctx.restore()}else{
  if(S.L.pipe){for(const p of G.pipe){if(!vis(p.bb))continue;ctx.beginPath();pathArr(p.a);const act=p.s==='Active';ctx.strokeStyle=hl(p)?'#fff':act?'rgba(255,214,10,.85)':'rgba(255,214,10,.4)';ctx.lineWidth=hl(p)?3:z>7?2:1.4;if(p.schem)ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([])}}
  if(S.L.pcab){for(const p of G.pcab){if(!vis(p.bb))continue;ctx.beginPath();pathArr(p.a);ctx.strokeStyle=hl(p)?'#fff':'rgba(255,74,121,.8)';ctx.lineWidth=hl(p)?3:p.schem?1.8:1.1;if(p.schem)ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([])}}
  if(S.L.tcab){for(const p of G.tcab){if(!vis(p.bb))continue;ctx.beginPath();pathArr(p.a);ctx.strokeStyle=hl(p)?'#fff':'rgba(92,216,247,.75)';ctx.lineWidth=hl(p)?3:1.1;ctx.stroke()}}
+ }
  // labels: seas & countries
  if(S.L.labels){ctx.textAlign='center';ctx.textBaseline='middle';
   ctx.font='italic 500 '+(z>6.5?14:12)+'px -apple-system,system-ui,sans-serif';ctx.fillStyle='rgba(110,150,210,.55)';for(const s of SEAS){if(s[0]==='Bornholm Basin'&&z<6.5)continue;const p=ll2s([s[1],s[2]]);ctx.fillText(s[0],p[0],p[1])}
   ctx.font='700 11px -apple-system,system-ui,sans-serif';ctx.fillStyle='rgba(200,215,235,.34)';for(const c of CLAB){const p=ll2s([c[1],c[2]]);spaced(c[0],p[0],p[1],2.6)}}
  // ports
- if(S.L.ports){for(const p of PORTS){const [x,y]=ll2s(p.c);if(x<-5||y<-5||x>W+5||y>H+5)continue;ctx.fillStyle='#9eecfd';ctx.fillRect(x-2.5,y-2.5,5,5)}}
+ if(S.L.ports){for(const p of PORTS){const [x,y]=ll2s(p.c);if(x<-5||y<-5||x>W+5||y>H+5)continue;ctx.fillStyle=RM?rc(infraRisk('port',p).R):'#9eecfd';ctx.fillRect(x-2.5,y-2.5,5,5);if(RM&&KEYPORT.test(p.n)&&z>=6.2){const R=infraRisk('port',p).R;if(R>=6.5)lbl(fmt1(R),x+6,y,rc(R),10.5)}}}
  // airports
  const airOn=a=>(a.k==='civ'&&S.L.aircv)||(a.k!=='civ'&&S.L.airmil);
  for(const a of AIR){if(!airOn(a))continue;if(a.sz==='s'&&z<6.6)continue;if(a.k==='civ'&&a.sz!=='l'&&z<6)continue;const [x,y]=ll2s(a.c);if(x<-10||y<-10||x>W+10||y>H+10)continue;
-  ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);const r=a.k==='civ'?3.6:4;ctx.fillStyle=a.k==='mil'?'#7ee8c4':a.k==='joint'?'#bfe9d9':'#e6edf5';ctx.strokeStyle='#0b1220';ctx.lineWidth=1.5;ctx.beginPath();ctx.rect(-r,-r,2*r,2*r);ctx.fill();ctx.stroke();ctx.restore();
-  if(a.k!=='civ'&&z>=6.8||a.k==='civ'&&z>=6.4){lbl(a.iata||(a.id.includes('-')?a.n.replace(/ (Naval )?(Air ?[Bb]ase|Airfield|Airport).*$/,''):a.id),x+7,y,'#cfe9e0',10.5)}}
+  ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);const r=a.k==='civ'?3.6:4;const aR=RM&&a.cc!=='RU'&&a.cc!=='BY'?infraRisk('air',a).R:null;ctx.fillStyle=aR!=null?rc(aR):a.k==='mil'?'#7ee8c4':a.k==='joint'?'#bfe9d9':'#e6edf5';ctx.strokeStyle='#0b1220';ctx.lineWidth=1.5;ctx.beginPath();ctx.rect(-r,-r,2*r,2*r);ctx.fill();ctx.stroke();ctx.restore();
+  if(a.k!=='civ'&&z>=6.8||a.k==='civ'&&z>=6.4){lbl((a.iata||(a.id.includes('-')?a.n.replace(/ (Naval )?(Air ?[Bb]ase|Airfield|Airport).*$/,''):a.id))+(aR!=null&&aR>=5?' '+fmt1(aR):''),x+7,y,aR!=null&&aR>=6.5?rc(aR):'#cfe9e0',10.5)}}
  // cities
  if(S.L.labels&&z>=5.6){for(const c of GEO.city){if(c[3]>4&&z<7)continue;const [x,y]=ll2s([c[1],c[2]]);ctx.fillStyle='rgba(255,255,255,.7)';ctx.beginPath();ctx.arc(x,y,c[4]?2.6:1.8,0,7);ctx.fill();lbl(c[0],x+5,y-7,'rgba(230,236,244,.8)',c[4]?12:11)}}
  // chokepoints
- if(S.L.choke){for(const c of CHOKE){const [x,y]=ll2s([c[1],c[2]]);ctx.strokeStyle='#ffd60a';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x-5,y-5);ctx.lineTo(x+5,y+5);ctx.moveTo(x+5,y-5);ctx.lineTo(x-5,y+5);ctx.stroke();ctx.beginPath();ctx.arc(x,y,8,0,7);ctx.strokeStyle='rgba(255,214,10,.45)';ctx.lineWidth=1;ctx.stroke();if(z>=6.6)lbl(c[0],x+11,y+1,'#ffe27a',10.5)}}
+ if(S.L.choke){for(const c of CHOKE){const [x,y]=ll2s([c[1],c[2]]);const cR=infraRisk('choke',c).R,cc=RM?rc(cR):'#ffd60a';ctx.strokeStyle=cc;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x-5,y-5);ctx.lineTo(x+5,y+5);ctx.moveTo(x+5,y-5);ctx.lineTo(x-5,y+5);ctx.stroke();ctx.beginPath();ctx.arc(x,y,8,0,7);ctx.strokeStyle=tint(cc,.45);ctx.lineWidth=1;ctx.stroke();ctx.font='800 12px Epilogue,system-ui';ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineWidth=3.5;ctx.strokeStyle='rgba(11,18,32,.92)';const st=fmt1(cR);const crowd=S.L.threats&&THREATS.some(th=>{const q=ll2s(th.c);return Math.hypot(q[0]-x-20,q[1]-y)<34});if(!crowd){ctx.strokeText(st,x+11,y+1);ctx.fillStyle=rc(cR);ctx.fillText(st,x+11,y+1)}if(z>=6.6)lbl(c[0],x+13+ctx.measureText(st).width,y+1,'#ffe27a',10.5)}}
  // incidents
  if(S.L.incidents){for(const i of INCIDENTS){const [x,y]=ll2s([i[1],i[2]]);ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fillStyle='#0b1220';ctx.fill();ctx.strokeStyle='#d8dee9';ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle='#d8dee9';ctx.fillRect(x-.8,y-3,1.6,3.4);ctx.fillRect(x-.8,y+1.3,1.6,1.4)}}
  // outages
@@ -826,7 +840,8 @@ function hit(px,py){const [ux,uy]=s2u(px,py);const near=(c,r)=>{const [x,y]=ll2s
  if(S.shade==='tension')for(const a of G.adm1)if(inPolys(a.p,ux,uy))return {k:'adm1',o:a};
  for(const c of G.ctry)if(COUNTRIES[c.cc]&&inPolys(c.p,ux,uy))return {k:'ctry',o:c};
  return null}
-function tipHTML(h){const o=h.o;const tg=(a,b)=>`<div class="tg">${a?`<span class="pill ${b||''}">${a}</span>`:''}</div>`;
+function tipHTML(h){const b=tipHTML0(h);if(!TIER[h.k]||(h.k==='air'&&(h.o.cc==='RU'||h.o.cc==='BY')))return b;const r=infraRisk(h.k,h.o);return b+`<div class="trs"><span>RiskScore</span><b style="color:${rc(r.R)}">${fmt1(r.R)}</b><em style="color:${rc(r.R)}">${rl(r.R)}</em></div>`}
+function tipHTML0(h){const o=h.o;const tg=(a,b)=>`<div class="tg">${a?`<span class="pill ${b||''}">${a}</span>`:''}</div>`;
  switch(h.k){
  case 'threat':{const s=tScore(o,S.t);return `<b>${esc(o.t)}</b>${esc(o.loc)}<div class="tg"><span class="pill" style="color:${rc(s)}">RiskScore ${fmt1(s)}</span><span class="pill">${DOM[o.d].n}</span><span class="pill">${CAT[o.cat]}</span><span class="pill demo">Demo</span></div>`}
  case 'ship':return `<b>${esc(o.n)}</b>${esc(o.type)} · ${esc(o.flag)}<br>${o.spd} kt · AIS ${esc(o.ais)}<div class="tg"><span class="pill" style="color:${rc(o.risk)}">Risk ${fmt1(o.risk)}</span><span class="pill demo">Closed source · demo</span></div>`;
@@ -878,7 +893,7 @@ function flyTo(v){let c=null,z=7.5;
  if(v.v==='threat')c=v.o.c;else if(v.v==='ship'){c=shipPos(v.o,S.t);z=8}else if(v.v==='region'){c=v.o.c;z=7}
  else if(v.v==='country'){const ct=G.ctry.find(x=>x.cc===v.cc);if(ct){let x0=1,y0=1,x1=0,y1=0;for(const b of ct.bb){if(b[2]-b[0]>.002||ct.bb.length===1){x0=Math.min(x0,b[0]);y0=Math.min(y0,b[1]);x1=Math.max(x1,b[2]);y1=Math.max(y1,b[3])}}
   x0=Math.max(x0,BOUNDS.x0);x1=Math.min(x1,BOUNDS.x1);y0=Math.max(y0,BOUNDS.y0);y1=Math.min(y1,BOUNDS.y1);fit([unx(x0),uny(y1),unx(x1),uny(y0)],true)}return}
- else if(v.v==='feature'){const h=v.h,o=h.o;c=h.k==='drone'||h.k==='dronerisk'?[o[0],o[1]]:h.k==='incident'?[o[1],o[2]]:h.k==='choke'?[o[1],o[2]]:o.c?o.c:o.l?o.l[Math.floor(o.l.length/2)]:o.lon!=null?[o.lon,o.lat]:null;z=8}
+ else if(v.v==='feature'){const h=v.h,o=h.o;c=h.k==='drone'||h.k==='dronerisk'?[o[0],o[1]]:h.k==='incident'?[o[1],o[2]]:h.k==='choke'?[o[1],o[2]]:o.c?o.c:o.l?o.l[Math.floor(o.l.length/2)]:o.lon!=null?[o.lon,o.lat]:o.a?lineLL(o)[Math.floor(lineLL(o).length/2)]:o.p&&h.k==='wind'?o.p[0][0][0]:null;z=8}
  if(c)focus(c,z)}
 function back(){if(S.view.length>1)S.view.pop();render(true)}
 function home(){S.view=[{v:'home'}];render(true)}
@@ -896,7 +911,7 @@ function bind(){document.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=
  const qi=$('#q');if(qi){qi.oninput=()=>{S.q=qi.value;const pos=qi.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(pos,pos)}}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.go.split(':');
  if(k==='th')go({v:'threat',o:THREATS.find(t=>t.id===id)},0,1);else if(k==='sh')go({v:'ship',o:FLEET.find(t=>t.id===id)},0,1);else if(k==='cc')go({v:'country',cc:id},0,1);else if(k==='tab'){S.tab=id;S.q='';render()}else if(k==='dom'){S.domF=S.domF===id?null:id;render();draw()}
- else if(k==='out'){const o=OUTAGES.find(x=>x.id===id);go({v:'feature',h:{k:'outage',o}},0,1)}else if(k==='dr'){go({v:'feature',h:{k:'drone',o:DRONES[+id]}},0,1)}else if(k==='gn'){go({v:'feature',h:{k:'gnss',o:G.gnss[+id]}},0,1)}else if(k==='inc'){go({v:'feature',h:{k:'incident',o:INCIDENTS[+id]}},0,1)}else if(k==='list')go({v:'list',l:id})});
+ else if(k==='out'){const o=OUTAGES.find(x=>x.id===id);go({v:'feature',h:{k:'outage',o}},0,1)}else if(k==='dr'){go({v:'feature',h:{k:'drone',o:DRONES[+id]}},0,1)}else if(k==='gn'){go({v:'feature',h:{k:'gnss',o:G.gnss[+id]}},0,1)}else if(k==='inc'){go({v:'feature',h:{k:'incident',o:INCIDENTS[+id]}},0,1)}else if(k==='list')go({v:'list',l:id});else if(k==='if'){const x=INF[+id];go({v:'feature',h:{k:x.k,o:x.o}},0,1)}else if(k==='it'){S.itype=id;render()}});
  document.querySelectorAll('[data-fly]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const [x,y,z]=b.dataset.fly.split(',').map(Number);focus([x,y],z||7.5)});
  document.querySelectorAll('[data-hl]').forEach(b=>{b.onmouseenter=()=>{const th=THREATS.find(t=>t.id===b.dataset.hl);S.hover={k:'threat',o:th};draw()};b.onmouseleave=()=>{S.hover=null;draw()}})}
 function gaugeSVG(s,c){const a=Math.PI*(1-s/10),x=46+38*Math.cos(a),y=50-38*Math.sin(a);return `<svg class="gauge" viewBox="0 0 92 54"><path d="M8 50A38 38 0 0 1 84 50" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="7" stroke-linecap="round"/><path d="M8 50A38 38 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/></svg>`}
@@ -905,7 +920,7 @@ function homeHTML(){const t=S.t,cs=corridorScore(t),c=rc(cs);const list=curThrea
  let h=`<div class="status" style="--c:${c};--ca:${tint(c,.10)};--cb:${tint(c,.35)}"><div class="big">${fmt1(cs)}</div><div><div class="lv">${rl(cs)}</div><div class="ds">Corridor RiskScore ${t?'forecast for +'+Math.round(t)+' h':'now'}. ${nHigh} threats high or critical.</div></div>${gaugeSVG(cs,c)}</div>
  <div class="drv"><span>Driven by</span>${list.slice(0,3).map(({th,s})=>`<button data-go="th:${th.id}" data-hl="${th.id}">${DOM[th.d]?`<i style="background:${rc(s)}"></i>`:''}${esc(th.t.length>34?th.t.slice(0,32)+'…':th.t)} <b style="color:${rc(s)}">${fmt1(s)}</b></button>`).join('')}</div>
  <div class="doms">${Object.keys(DOM).map(d=>{const s=domScore(d,t);return `<button class="dom${S.domF===d?' on':''}" data-go="dom:${d}" title="Filter on ${DOM[d].n}">${dic(d)}<b style="color:${rc(s)}">${fmt1(s)}</b><span>${DOM[d].n}</span></button>`}).join('')}</div>
- <div class="tabs">${[['risks','Risks'],['fleet','Fleet'],['countries','Countries'],['incidents','Incidents'],['sources','Sources']].map(([k,n,c])=>`<button class="${S.tab===k?'on':''}" data-go="tab:${k}">${n}${c!=null?`<i>${c}</i>`:''}</button>`).join('')}</div>`;
+ <div class="tabs">${[['risks','Risks'],['infra','Infra'],['fleet','Fleet'],['countries','Countries'],['incidents','Incidents'],['sources','Sources']].map(([k,n,c])=>`<button class="${S.tab===k?'on':''}" data-go="tab:${k}">${n}${c!=null?`<i>${c}</i>`:''}</button>`).join('')}</div>`;
  if(S.tab==='risks'){
   const q=S.q.toLowerCase();let L2=list.filter(({th})=>!q||(th.t+' '+th.loc+' '+CAT[th.cat]+' '+th.id).toLowerCase().includes(q));if(S.sort==='az')L2=L2.slice().sort((a,b)=>a.th.t.localeCompare(b.th.t));
   h+=sec('risks',S.domF?DOM[S.domF].n+' risks':'Largest risks on the corridor',S.domF?'<a href="#" data-go="dom:'+S.domF+'" style="color:var(--cyan)">clear filter</a>':L2.length+' threats')+`<div class="cbody${S.col.risks?' hid':''}">${tools()}<div class="list">${L2.map(({th,s})=>riskRow(th,s)).join('')||'<p class="note" style="padding:10px">No match</p>'}</div></div>
@@ -915,6 +930,7 @@ function homeHTML(){const t=S.t,cs=corridorScore(t),c=rc(cs);const list=curThrea
   <button class="row" data-go="list:drones"><span class="dic" style="--c:#ff9bb7">${ICON.drone}</span><span class="m"><b>${DRONES.filter(d=>d[3]<=24).length} drone sightings in 24 h</b><span>${DRONES.length} in 72 h, mostly near air bases and ports</span></span>${ICON.chev}</button>
   <button class="row" data-go="list:outages"><span class="dic" style="--c:#ffd60a">${ICON.bolt}</span><span class="m"><b>${OUTAGES.filter(o=>outageOn(o,t)).length} power outages</b><span>${OUTAGES.filter(o=>outageOn(o,t)).reduce((a,o)=>a+o.cust,0).toLocaleString('en-GB')} connections; ${OUTAGES.filter(o=>o.sus&&outageOn(o,t)).length} suspicious</span></span>${ICON.chev}</button>
   <button class="row" data-go="list:gnss"><span class="dic" style="--c:#f0474a">${ICON.air}</span><span class="m"><b>${G.gnss.filter(g=>g.pct>10).length} GNSS cells above 10%</b><span>GPSJAM, 8 December 2026 · real data</span></span>${ICON.chev}</button></div></div>`}
+ if(S.tab==='infra')h+=infraTabHTML();
  if(S.tab==='fleet'){const q=S.q.toLowerCase();const F=FLEET.filter(f=>!q||(f.n+' '+f.flag+' '+f.type+' '+f.fl.join(' ')).toLowerCase().includes(q)).sort((a,b)=>S.sort==='az'?a.n.localeCompare(b.n):b.risk-a.risk);h+=`<div class="sec">Shadow fleet <em>closed source · demo</em></div>${tools()}<div class="list">${F.map(s=>`<button class="rk" data-go="sh:${s.id}"><span class="dic" style="--c:${rc(s.risk)}">${ICON.ship}</span><span class="m"><b>${esc(s.n)}</b><span>${esc(s.fl[0])} · ${s.spd} kt · AIS ${esc(s.ais)}</span></span><span class="sc"><b style="color:${rc(s.risk)}">${fmt1(s.risk)}</b></span></button>`).join('')}</div><p class="note">Names, identifiers and positions are invented for the demonstration. In service, this feed comes from a closed source and is fused with AIS and sanctions lists.</p>`}
  if(S.tab==='countries'){const q=S.q.toLowerCase();const cs=Object.keys(COUNTRIES).filter(cc=>!q||CNAME[cc].toLowerCase().includes(q)||COUNTRIES[cc].role.toLowerCase().includes(q)).sort((a,b)=>S.sort==='az'?CNAME[a].localeCompare(CNAME[b]):COUNTRIES[b].score-COUNTRIES[a].score);
   h+=`<div class="sec">Map shading</div><div class="seg2" style="margin:0 0 6px">${[['none','None'],['country','Country assessment'],['tension','Geopolitical tension']].map(([k,n])=>`<button class="${S.shade===k?'on':''}" data-shade="${k}">${n}</button>`).join('')}</div>
@@ -924,6 +940,17 @@ function homeHTML(){const t=S.t,cs=corridorScore(t),c=rc(cs);const list=curThrea
   <div class="sec">Sources</div>${SOURCES.map(s=>`<div class="card"><b style="font-size:13px">${esc(s[0])}</b><p class="small m2" style="margin-top:3px">${esc(s[1])}</p><p class="small muted">${esc(s[2])}</p></div>`).join('')}
   <div class="sec">Scoring</div><div class="card small m2"><p>RiskScore 0 to 10, one decimal: likelihood times impact, adjusted for timing and confidence. Signals carry the NATO grading of source reliability (A to F) and information credibility (1 to 6). Likelihood uses the probability yardstick.</p></div>`}
  return h}
+let INF=[];
+function infraTabHTML(){const q=S.q.toLowerCase();const all=infraAll();const grp={all:'All',sea:'Subsea',air:'Air',port:'Ports',choke:'Choke'};
+ const inG=x=>S.itype==='all'||(S.itype==='sea'?['pipe','pcab','tcab'].includes(x.k):S.itype===x.k);
+ let L=all.filter(x=>inG(x)&&(!q||(x.r.name+' '+TIER[x.k]+' '+(x.o.cc||'')).toLowerCase().includes(q)));L.sort((a,b)=>S.sort==='az'?a.r.name.localeCompare(b.r.name):b.r.R-a.r.R);INF=L;
+ const crit=all.filter(x=>x.r.R>=6.5).length,top=all.slice().sort((a,b)=>b.r.R-a.r.R)[0];
+ return `<div class="bluf"><div class="eyebrow">Infrastructure at risk</div><p>${all.length} named assets scored. <b>${crit}</b> are high or critical${S.t?' at +'+Math.round(S.t)+' h':' now'}${top?`, led by ${esc(top.r.name)} (${fmt1(top.r.R)})`:''}.</p></div>
+ <div class="seg2 ityp" style="margin:10px 0 2px">${Object.entries(grp).map(([k,n])=>`<button class="${S.itype===k?'on':''}" data-go="it:${k}">${n}</button>`).join('')}</div>${tools()}
+ <div class="list">${L.slice(0,q?200:80).map((x,i)=>{const R=x.r.R,c=rc(R),d=x.k==='choke'?(DOM[x.o[3]]?x.o[3]:'sea'):DOMOF[x.k]||'sea';const td=x.r.drv.find(e=>e[0]==='T')||x.r.drv.find(e=>e[0]==='H');
+  return `<button class="rk" data-go="if:${i}">${dic(d)}<span class="m"><b>${esc(x.r.name)}</b><span>${TIER[x.k]}${x.o.cc&&CNAME[x.o.cc]?' · '+CNAME[x.o.cc]:''}${td?' · '+esc(td[1].replace(/^T\d+ /,'').slice(0,60)):''}</span><div class="mbar"><i style="width:${R*10}%;background:${c}"></i></div></span><span class="sc"><b style="color:${c}">${fmt1(R)}</b><span>${rl(R)}</span></span></button>`}).join('')||'<p class="note" style="padding:10px">No match</p>'}</div>
+ ${L.length>80&&!q?`<p class="note">Showing the top 80 of ${L.length}. Search to find others.</p>`:''}
+ <p class="note">RiskScore per asset = 38% threat exposure, 22% geopolitical tension of the region, 20% criticality for the corridor, 20% hostile activity nearby (shadow fleet, drones, GNSS interference, past incidents). Open an asset to see what drives its score.</p>`}
 function sec(k,t,em){return `<button class="sec cs${S.col[k]?' shut':''}" data-col="${k}"><span>${t}</span><em>${em||''}<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg></em></button>`}
 function tools(){return `<div class="tools"><input id="q" type="search" placeholder="Search" value="${esc(S.q)}" autocomplete="off"><div class="seg2"><button class="${S.sort==='risk'?'on':''}" data-sort="risk">Risk</button><button class="${S.sort==='az'?'on':''}" data-sort="az">A–Z</button></div></div>`}
 function riskRow(th,s){const c=rc(s),f=tScore(th,Math.min(72,S.t+24)),tr=f-s;return `<button class="rk" data-go="th:${th.id}" data-hl="${th.id}">${dic(th.d)}<span class="m"><b>${esc(th.t)}</b><span>${esc(th.loc)} · ${CAT[th.cat]}</span><div class="mbar"><i style="width:${s*10}%;background:${c}"></i></div></span><span class="sc"><b style="color:${c}">${fmt1(s)}</b><span>${tr>.15?'▲ rising':tr<-.15?'▼ easing':'► steady'}</span></span></button>`}
@@ -995,13 +1022,15 @@ function featureHTML(h){const o=h.o;let title='',sub='',body='',src='',c=null;
  case 'tcab':title=o.n;sub='Subsea data cable';src='TeleGeography (CC BY-NC-SA)';nts=nearLine(o.l);c=o.l[Math.floor(o.l.length/2)];break;
  case 'gnss':title='GNSS interference';sub=o.lat.toFixed(1)+'°N '+o.lon.toFixed(1)+'°E';c=[o.lon,o.lat];
   body=`<p>Share of aircraft reporting low navigation accuracy, per day:</p><div style="display:flex;gap:4px;margin-top:8px">${o.hist.map((v,i)=>`<div style="flex:1;text-align:center"><div style="height:46px;display:flex;align-items:flex-end"><i style="display:block;width:100%;height:${v<0?2:Math.max(3,Math.min(46,v*1.2))}px;background:${v>10?'#f0474a':v>2?'#f5d34a':'rgba(255,255,255,.2)'};border-radius:2px"></i></div><span class="small muted">${i+2} Dec</span><br><b class="small">${v<0?'–':v+'%'}</b></div>`).join('')}</div><p class="note">The data shows that navigation was degraded, not whether it was jamming or spoofing.</p>`;src='GPSJAM';nts=nearThreats(c,120).map(x=>x.t);break;
- case 'wind':title=o.n||'Offshore wind farm';sub=(o.mw?o.mw+' MW · ':'')+o.s;src='EMODnet';break;
+ case 'wind':title=o.n||'Offshore wind farm';sub=(o.mw?o.mw+' MW · ':'')+o.s;src='EMODnet';c=o.p[0][0][0];break;
  case 'mil':title='Military practice area';sub=o.t;src='EMODnet';break;
  case 'muni':title='Dumped munitions';sub=o.t;body=`<p>${esc(o.d)}</p>`;src='EMODnet';break;
  case 'escort':title=o.n;sub='Escort, closed source (demo)';c=o.c;src='Demo';nts=THREATS.filter(t=>t.id==='T12');break;
+ case 'road':title='Motorway '+(o.n||'');sub='Motorway'+(o.e?' · '+o.e:'');src='Natural Earth';{const l=lineLL(o);nts=nearLine(l);c=l[Math.floor(l.length/2)]}break;
+ case 'rail':title='Railway line';sub=o.c===1?'Main line':'Secondary line';src='Natural Earth';{const l=lineLL(o);nts=nearLine(l);c=l[Math.floor(l.length/2)]}break;
  case 'corr':title='Corridor route';sub=o.n;body='<p>Schematic main route through public waypoints, for orientation. Real road and rail geometry is shown in the infrastructure layers.</p>';src='Schematic';break;
  default:title=h.k;}
- return `<div class="pills"><span class="pill ${/Demo/.test(src)?'demo':src==='Manukai'||src==='Schematic'?'':'real'}">${esc(src)}</span></div><h2 class="t">${esc(title)}</h2><p class="sub">${esc(sub)} ${c?`<button class="mapb" data-fly="${c[0]},${c[1]},8.5" title="Show on map" aria-label="Show on map">${ICON.map}</button>`:''}</p>${body?`<div class="card small m2">${body}</div>`:''}
+ return `<div class="pills"><span class="pill ${/Demo/.test(src)?'demo':src==='Manukai'||src==='Schematic'?'':'real'}">${esc(src)}</span></div><h2 class="t">${esc(title)}</h2><p class="sub">${esc(sub)} ${c?`<button class="mapb" data-fly="${c[0]},${c[1]},8.5" title="Show on map" aria-label="Show on map">${ICON.map}</button>`:''}</p>${TIER[h.k]&&!(h.k==='air'&&(o.cc==='RU'||o.cc==='BY'))?riskBlock(infraRisk(h.k,o)):''}${body?`<div class="sec">Details</div><div class="card small m2">${body}</div>`:''}
  ${nts.length?`<div class="sec">Threats nearby</div><div class="list">${nts.map(t=>riskRow(t,tScore(t,S.t))).join('')}</div>`:''}`}
 function listHTML(v){if(v.l==='drones')return `<h2 class="t">Drone sightings</h2><p class="sub">Last 72 hours · demo</p><div class="list">${DRONES.slice().sort((a,b)=>a[3]-b[3]).map((d,i)=>`<button class="row" data-go="dr:${DRONES.indexOf(d)}"><span class="dic" style="--c:#ff9bb7">${ICON.drone}</span><span class="m"><b>${esc(d[2])}</b><span>${ago(d[3]+S.t)} · ${esc(d[4])} · ${esc(d[6])}</span></span><span class="grade ${d[8][0]}">${d[8]}</span></button>`).join('')}</div>`;
  if(v.l==='outages')return `<h2 class="t">Power outages</h2><p class="sub">Demo data</p><div class="list">${OUTAGES.map(o=>`<button class="row" data-go="out:${o.id}"><span class="dic" style="--c:${o.sus?'#f0474a':'#ffd60a'}">${ICON.bolt}</span><span class="m"><b>${esc(o.n)}, ${CNAME[o.cc]}</b><span>${o.cust.toLocaleString('en-GB')} connections · ${esc(o.cause)}</span></span>${outageOn(o,S.t)?'':'<span class="pill ok">Restored</span>'}</button>`).join('')}</div>`;
@@ -1009,17 +1038,18 @@ function listHTML(v){if(v.l==='drones')return `<h2 class="t">Drone sightings</h2
  return ''}
 
 /* ===== layers panel ===== */
-function layersHTML(){return LAYERS.map(g=>`<div class="lg">${g.g}</div>${g.g==='Assessment'?`<div class="seg2">${[['none','None'],['country','Countries'],['tension','Tension']].map(([k,n])=>`<button class="${S.shade===k?'on':''}" data-shade="${k}">${n}</button>`).join('')}</div>`:''}${g.it.map(([k,n,sub,src,sw])=>`<button class="ly${S.L[k]?' on':''}" data-ly="${k}"><span class="sw">${swatch(sw)}</span><span class="nm" title="${sub}">${n}</span><span class="src ${src}">${SRC[src]}</span><span class="tg"></span></button>`).join('')}`).join('')}
+function layersHTML(){return LAYERS.map(g=>`<div class="lg">${g.g}</div>${g.g==='Assessment'?`<div class="seg2">${[['none','None'],['country','Countries'],['tension','Tension']].map(([k,n])=>`<button class="${S.shade===k?'on':''}" data-shade="${k}">${n}</button>`).join('')}</div><div class="lsub">Infrastructure colour</div><div class="seg2">${[['type','By type'],['risk','By RiskScore']].map(([k,n])=>`<button class="${S.infra===k?'on':''}" data-infra="${k}">${n}</button>`).join('')}</div>`:''}${g.it.map(([k,n,sub,src,sw])=>`<button class="ly${S.L[k]?' on':''}" data-ly="${k}"><span class="sw">${swatch(sw)}</span><span class="nm" title="${sub}">${n}</span><span class="src ${src}">${SRC[src]}</span><span class="tg"></span></button>`).join('')}`).join('')}
 function swatch(k){const L=(c,d)=>`<svg width="18" height="10"><path d="M1 5h16" stroke="${c}" stroke-width="2" ${d?'stroke-dasharray="4 3"':''}/></svg>`,D=(c)=>`<svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="none" stroke="${c}" stroke-width="1.8"/></svg>`,R=(c,f)=>`<svg width="14" height="12"><rect x="1" y="1" width="12" height="10" rx="1.5" fill="${f}" stroke="${c}"/></svg>`;
  return {pipe:L('#ffd60a'),pcab:L('#ff4a79'),tcab:L('#5cd8f7'),rail:L('#c79bff'),road:L('#f5a524'),aircv:`<svg width="12" height="12"><rect x="3" y="3" width="6" height="6" transform="rotate(45 6 6)" fill="#e6edf5"/></svg>`,airmil:`<svg width="12" height="12"><rect x="3" y="3" width="6" height="6" transform="rotate(45 6 6)" fill="#7ee8c4"/></svg>`,ports:`<svg width="12" height="12"><rect x="3" y="3" width="6" height="6" fill="#9eecfd"/></svg>`,wind:R('#7ee8c4','rgba(126,232,196,.3)'),choke:`<svg width="12" height="12"><path d="M2 2l8 8M10 2l-8 8" stroke="#ffd60a" stroke-width="1.8"/></svg>`,corridor:L('#f5a524',1),threats:D('#ff7a45'),fleet:`<svg width="12" height="12"><path d="M6 1l4 10-4-2-4 2z" fill="#ff7a45"/></svg>`,drones:D('#ff9bb7'),dronerisk:`<svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="rgba(245,165,36,.45)"/></svg>`,outages:D('#ffd60a'),gnss:`<svg width="14" height="12"><path d="M4 1h6l3 5-3 5H4L1 6z" fill="rgba(240,71,74,.5)"/></svg>`,incidents:D('#d8dee9'),mil:R('rgba(199,155,255,.6)','rgba(199,155,255,.12)'),muni:R('rgba(245,165,36,.6)','rgba(245,165,36,.14)')}[k]||''}
-function renderLayers(){$('#lbody').innerHTML=layersHTML();document.querySelectorAll('[data-ly]').forEach(b=>b.onclick=()=>{const k=b.dataset.ly;S.L[k]=S.L[k]?0:1;renderLayers();renderLegend();draw()});bindShade()}
+function renderLayers(){$('#lbody').innerHTML=layersHTML();document.querySelectorAll('[data-infra]').forEach(b=>b.onclick=()=>{S.infra=b.dataset.infra;renderLayers();renderLegend();draw()});document.querySelectorAll('[data-ly]').forEach(b=>b.onclick=()=>{const k=b.dataset.ly;S.L[k]=S.L[k]?0:1;renderLayers();renderLegend();draw()});bindShade()}
 function bindShade(){document.querySelectorAll('[data-shade]').forEach(b=>b.onclick=()=>{S.shade=b.dataset.shade;renderLayers();renderLegend();if(S.view.length===1&&S.tab==='countries')render();draw()})}
 function renderLegend(){const r=[];const lg=$('#legend');lg.classList.toggle('shut',!!S.legShut);if(S.legShut){lg.innerHTML=`<button id="legt" class="legt">Legend <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8l4-4 4 4"/></svg></button>`;$('#legt').onclick=()=>{S.legShut=0;renderLegend()};return}
  if(S.shade!=='none')r.push(`<div class="lr"><b style="font-weight:650">${S.shade==='tension'?'Geopolitical tension by region':'Country assessment'}</b><span>Low</span><span class="ramp" style="background:linear-gradient(90deg,rgba(60,207,145,.5),rgba(245,211,74,.7),rgba(245,165,36,.8),rgba(255,110,64,.9),rgba(240,71,74,1))"></span><span>High</span></div>`);
  const k=[];if(S.L.threats)k.push(`<span class="k">${swatch('threats')}Threat (RiskScore)</span>`);if(S.L.fleet)k.push(`<span class="k">${swatch('fleet')}Shadow fleet</span>`);if(S.L.gnss)k.push(`<span class="k">${swatch('gnss')}GNSS &gt;10%</span>`);if(S.L.drones)k.push(`<span class="k">${swatch('drones')}Drone</span>`);if(S.L.outages)k.push(`<span class="k">${swatch('outages')}Outage</span>`);
  r.push(`<div class="lr">${k.join('')}</div>`);
+ if(S.infra==='risk')r.push(`<div class="lr"><b style="font-weight:650">Infrastructure RiskScore</b><span>Low</span><span class="ramp" style="background:linear-gradient(90deg,#3ccf91,#f5d34a,#f5a524,#ff7a45,#f0474a)"></span><span>High</span></div>`);
  const k2=[];if(S.L.pipe)k2.push(`<span class="k">${swatch('pipe')}Pipeline</span>`);if(S.L.pcab)k2.push(`<span class="k">${swatch('pcab')}Power</span>`);if(S.L.tcab)k2.push(`<span class="k">${swatch('tcab')}Data</span>`);if(S.L.rail)k2.push(`<span class="k">${swatch('rail')}Rail</span>`);if(S.L.road)k2.push(`<span class="k">${swatch('road')}Motorway</span>`);if(S.L.airmil)k2.push(`<span class="k">${swatch('airmil')}Air base</span>`);
- if(k2.length)r.push(`<div class="lr">${k2.join('')}</div>`);lg.innerHTML=`<button id="legt" class="legt top" title="Collapse legend">Legend <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg></button>`+r.join('');$('#legt').onclick=()=>{S.legShut=1;renderLegend()}}
+ if(k2.length&&S.infra!=='risk')r.push(`<div class="lr">${k2.join('')}</div>`);lg.innerHTML=`<button id="legt" class="legt top" title="Collapse legend">Legend <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg></button>`+r.join('');$('#legt').onclick=()=>{S.legShut=1;renderLegend()}}
 
 /* ===== KPI, clock, time bar ===== */
 function updateKPI(){const t=S.t,l=curThreats();const all=THREATS.map(th=>tScore(th,t));
@@ -1037,6 +1067,70 @@ let play=null;$('#playBtn').onclick=()=>{if(play){clearInterval(play);play=null;
 const PLAY='<svg viewBox="0 0 16 16" fill="#fff"><path d="M4 2l10 6-10 6z"/></svg>',PAUSE='<svg viewBox="0 0 16 16" fill="#fff"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>';
 $('#nowBtn').onclick=()=>setT(0);
 window.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='Escape'){if(S.view.length>1)back()}if(e.key==='ArrowRight')setT(S.t+6);if(e.key==='ArrowLeft')setT(S.t-6);if(e.key===' '){e.preventDefault();$('#playBtn').click()}});
+
+/* ===== infrastructure RiskScore model (demo) =====
+   R = 0.38 threat exposure + 0.22 geopolitical tension + 0.20 criticality + 0.20 hostile activity, 0-10.
+   Inputs: active threats at time t (distance-weighted, full weight when the asset is named in the threat),
+   admin-1 tension, asset type and role, shadow-fleet proximity, drone sightings, GNSS interference, past incidents. */
+const RW={T:.38,G:.22,C:.20,H:.20};
+const KEYPORT=/^(Rotterdam|Vlissingen|Amsterdam|Eemshaven|Delfzijl|Bremerhaven|Hamburg|Wilhelmshaven|Kiel|Rostock|Lübeck|Gdańsk|Gdansk|Gdynia|Świnoujście|Swinoujscie|Szczecin|Klaipėda|Klaipeda|Riga|Rīga|Liepāja|Liepaja|Ventspils|Paldiski|Muuga|Tallinn|Sillamäe|Helsinki|Kotka|Hamina|Karlskrona|Visby|Antwerpen|Antwerp)/i;
+const KEYAIR={EYSA:'NATO Baltic Air Policing base',EEEI:'NATO Baltic Air Policing base',EVGA:'Host nation air base',EHVK:'F-35 main operating base',EHLW:'F-35 main operating base',ETNG:'NATO AWACS base',EPLK:'F-35 / F-16 base',EPKS:'F-16 base',EPPW:'US Army prepositioned stocks',ETNL:'Air base, Eurofighter',ETNS:'Air base',ETNH:'Transport and air defence',ETNW:'A400M transport hub',EYVI:'Capital airport',EVRA:'Capital airport',EETN:'Capital airport',EPWA:'Capital airport',EHEH:'Air transport hub',EKSP:'F-35 base',ESDF:'Fighter base'};
+const TIER={pipe:'Subsea pipeline',pcab:'Subsea power cable',tcab:'Subsea data cable',air:'Airfield',port:'Seaport',choke:'Chokepoint',wind:'Offshore wind farm',rail:'Railway',road:'Motorway'};
+const STOPW=new Set(['rail','military','port','line','gas','power','data','main','road','motorway','bridge','airport','air','the']);
+const HOSTILE_RE=/Kingisepp|Kaliningrad/i;
+const RAD=a=>a*Math.PI/180;
+function samplePts(l,n){if(l.length<=n)return l;const out=[];for(let i=0;i<n;i++)out.push(l[Math.round(i*(l.length-1)/(n-1))]);return out}
+const ADMC=G.adm1.filter(a=>a.ten!=null).map(a=>({a,c:a.c}));
+function tensionAt(c){/* inside a region, else nearest region (coastal waters inherit the coast) */
+ const ux=mx(c[0]),uy=my(c[1]);for(const a of G.adm1){if(a.ten==null)continue;let inb=false;for(const b of a.bb)if(ux>=b[0]&&ux<=b[2]&&uy>=b[1]&&uy<=b[3]){inb=true;break}if(inb&&inPolys(a.p,ux,uy))return {v:a.ten,a}}
+ let best=null,bd=1e9;for(const x of ADMC){const d=km(c,x.c);if(d<bd){bd=d;best=x.a}}return best?{v:best.ten*(bd<150?1:.85),a:best,sea:true}:{v:4,a:null}}
+function critOf(k,o){switch(k){
+ case 'pipe':{const n=(o.n||'').toLowerCase();if(o.s!=='Active'&&!o.schem)return [2.5,'Not in active use'];if(/europipe|norpipe|langeled|zeepipe|franpipe|balticconnector|baltic pipe|statpipe/.test(n))return [8.6,'International gas trunk line'];return o.m==='Oil'?[5.6,'Oil export line']:[5.2,'Field or regional pipeline']}
+ case 'pcab':{const n=o.n||'';if(o.schem||/Baltic Cable|Kontek|NordLink|COBRA|Kriegers|NeuConnect|BalticCable/i.test(n))return [8.5,'International HVDC or grid interconnector'];if(/Win|Baltic 1|Baltic 2|Ostwind|Wikinger|Arkona/i.test(n))return [6.4,'Offshore wind export cable'];return [4.6,'Regional power cable']}
+ case 'tcab':{const n=o.n||'';if(HOSTILE_RE.test(n))return [2,'Russian domestic cable, outside the allied picture'];if(/C-Lion|BCS|FEC|Finland Estonia|EE-S|Sweden-Latvia|Latvia-Sweden|Baltica|NordBalt|Sweden-Estonia|Kingisepp/i.test(n))return [7.8,'Data link into the Baltic states or Finland'];return [6.6,'International data cable']}
+ case 'air':{let c=o.k==='mil'?7.6:o.k==='joint'?7.4:o.sz==='l'?7.0:5.2;let why=o.k==='mil'?'Military air base':o.k==='joint'?'Joint civil and military airfield':o.sz==='l'?'Major civil airport':'Regional airport';if(KEYAIR[o.id]){c=Math.max(c,8.6);why=KEYAIR[o.id]}if(o.cc==='RU'||o.cc==='BY'){c=3;why='Airfield of a hostile state'}return [c,why]}
+ case 'port':return KEYPORT.test(o.n)?[8.4,'Corridor port for military cargo or energy']:[4.4,'Regional port'];
+ case 'choke':return [9.2,'Corridor chokepoint without easy alternative'];
+ case 'wind':return [Math.min(7.5,3.5+(o.mw||0)/250),(o.mw?o.mw+' MW ':'')+'offshore wind'];
+ case 'rail':return o.c===1?[nearCorr(o,'rail')?8.2:6.0,nearCorr(o,'rail')?'Main line on the military corridor':'Main railway line']:[3.8,'Secondary railway line'];
+ case 'road':return [nearCorr(o,'road')?8.0:5.4,nearCorr(o,'road')?'Motorway on the military corridor':'Motorway']}
+ return [5,'']}
+function nearCorr(o,k){if(o._nc!=null)return o._nc;const L=CORRIDOR[k].p;const pts=samplePts(lineLL(o),5);let hit=false;for(const p of pts){for(const q of L){if(km(p,q)<12){hit=true;break}}if(hit)break}return o._nc=hit}
+function lineLL(o){if(o.l)return o.l;if(!o._ll){const a=o.a,r=[];for(let i=0;i<a.length;i+=2)r.push([unx(a[i]),uny(a[i+1])]);o._ll=r}return o._ll}
+function geomPts(k,o){if(k==='air'||k==='port')return [o.c];if(k==='choke')return [[o[1],o[2]]];if(k==='wind')return [o.p[0][0][0]];return samplePts(lineLL(o),k==='pcab'||k==='tcab'||k==='pipe'?14:6)}
+const DOMOF={pipe:'sea',pcab:'sea',tcab:'sea',port:'sea',wind:'sea',air:'air',rail:'rail',road:'land',choke:null};
+function nameOf(k,o){return k==='choke'?o[0]:k==='port'?'Port of '+o.n:k==='rail'?'Railway line':k==='road'?('Motorway '+(o.n||'')).trim():(o.n||TIER[k])}
+function infraRisk(k,o){const t=S.t;const key='_r'+Math.round(t);if(o[key])return o[key];
+ const pts=geomPts(k,o);const name=nameOf(k,o);const drv=[];
+ // geopolitical tension
+ if(!o._ten){let best={v:0};for(const p of samplePts(pts,4)){const tv=tensionAt(p);if(tv.v>best.v)best=tv}o._ten=best}
+ const Gs=o._ten.v;if(o._ten.a)drv.push(['G',`Region ${o._ten.a.n}${o._ten.sea?' (nearest coast)':''}: tension ${fmt1(o._ten.a.ten)}`]);
+ // criticality
+ const [Cs,cwhy]=critOf(k,o);drv.push(['C',cwhy]);
+ // threat exposure
+ let Ts=0,tdr=[];for(const th of THREATS){const s=tScore(th,t);const named=k!=='rail'&&k!=='road'&&(th.infra.some(n=>{const a=n.toLowerCase().split(/[ (,\/]/)[0];return a.length>3&&!STOPW.has(a)&&name.toLowerCase().includes(a)})||k==='choke'&&th.infra.some(n=>n.toLowerCase().includes(o[0].toLowerCase().split(/[ ,\/]/)[0])));
+  let d=1e9;for(const p of pts){const x=km(p,th.c);if(x<d)d=x}const R=th.r+45;let w=named?1:Math.max(0,1-Math.max(0,d-th.r*.5)/R);if(w<=0)continue;const v=s*w;if(v>Ts)Ts=v;if(v>2)tdr.push([v,`${th.id} ${th.t} (${fmt1(s)}${named?', names this asset':', '+Math.round(d)+' km'})`,th])}
+ tdr.sort((a,b)=>b[0]-a[0]);tdr.slice(0,3).forEach(x=>drv.push(['T',x[1],x[2]]));
+ // hostile activity
+ let H=0;const sea=['pipe','pcab','tcab','port','wind','choke'].includes(k);
+ if(sea){for(const s of FLEET){const p=shipPos(s,t);let d=1e9;for(const q of pts){const x=km(p,q);if(x<d)d=x}if(d<30){const v=s.risk*(1-d/30)*(s.spd<3?1.25:.7);H=Math.max(H,v);if(v>2.5)drv.push(['H',`Shadow fleet: ${s.n} ${d<1?'on top':Math.round(d)+' km away'}${s.spd<3?', slow or stopped':''}`,null,s])}}}
+ if(['air','port','choke','wind'].includes(k)){const c=pts[0];let n=0;for(const dr of DRONES){const age=dr[3]+t;if(age>96)continue;if(km(c,[dr[0],dr[1]])<20)n+=age<24?1.4:1}if(n){H=Math.max(H,Math.min(9,4+n*1.4));drv.push(['H',`${Math.round(n)} drone sighting${n>=1.5?'s':''} within 20 km`])}}
+ if(['air','port','tcab','pcab','pipe'].includes(k)){let gm=0;for(const q of samplePts(pts,6)){for(const g of G.gnss){if(g.pct>gm&&Math.abs(g.lat-q[1])<.6&&Math.abs(g.lon-q[0])<1.2&&km([g.lon,g.lat],q)<35)gm=g.pct}}if(gm>2){const v=k==='air'?Math.min(8.5,3+gm/6):Math.min(5,2+gm/12);H=Math.max(H,v);drv.push(['H',`GNSS interference up to ${gm}% (GPSJAM, 8 Dec)`])}}
+ {let inc=null,di=1e9;for(const i of INCIDENTS){const dm=DOMOF[k];if(dm&&i[3]!==dm&&!(k==='air'&&i[3]==='air'))continue;for(const q of samplePts(pts,6)){const d=km(q,[i[1],i[2]]);if(d<di){di=d;inc=i}}}if(inc&&di<45){H=Math.max(H,5.5);drv.push(['H',`Past incident ${Math.round(di)} km away: ${inc[4].split(';')[0]} (${inc[0].slice(0,7)})`])}}
+ if(k==='rail'||k==='road'){const ot=OUTAGES.filter(x=>outageOn(x,t)&&x.sus&&pts.some(p=>km(p,x.c)<30));if(ot.length){H=Math.max(H,6);drv.push(['H','Suspicious power outage nearby'])}}
+ let R=clamp(RW.T*Ts+RW.G*Gs+RW.C*Cs+RW.H*H,0,10);
+ if(Cs<3&&R>3.4){R=3.4;drv.push(['C','Capped at Guarded: disruption would have little effect on the corridor'])}
+ const res={R,T:Ts,Gv:Gs,C:Cs,H,drv,name};o[key]=res;return res}
+function infraAll(){const out=[];
+ for(const o of G.pipe)if(o.n||o.s==='Active')out.push(['pipe',o]);for(const o of G.pcab)if(o.n&&!/^Unnamed/.test(o.n))out.push(['pcab',o]);for(const o of G.tcab)if(!HOSTILE_RE.test(o.n||''))out.push(['tcab',o]);
+ for(const o of AIR)if(o.cc!=='RU'&&o.cc!=='BY')out.push(['air',o]);for(const o of PORTS)if(KEYPORT.test(o.n))out.push(['port',o]);for(const o of CHOKE)out.push(['choke',o]);
+ const seen=new Set();return out.filter(([k,o])=>{const n=k+nameOf(k,o);if(seen.has(n))return false;seen.add(n);return true}).map(([k,o])=>({k,o,r:infraRisk(k,o)}))}
+function riskBlock(r,title){const c=rc(r.R);const f=[['Threat exposure',r.T,RW.T],['Geopolitical tension',r.Gv,RW.G],['Criticality',r.C,RW.C],['Hostile activity',r.H,RW.H]];
+ const ic={T:'⚠',G:'◎',C:'◆',H:'●'};
+ return `<div class="scorebox" style="--c:${c};--ca:${tint(c,.10)};--cb:${tint(c,.35)}"><div class="eyebrow" style="color:${c}">${S.t?'Predicted RiskScore at +'+Math.round(S.t)+' h':'RiskScore'}${title?' · '+title:''}</div><div class="srow"><div class="bigscore"><b>${fmt1(r.R)}</b><span><strong>${rl(r.R)}</strong>Risk of disruption or attack</span></div>${gaugeSVG(r.R,c)}</div></div>
+ <div class="sec">How this score is built</div><div class="card bars">${f.map(([n,v,w])=>`<div class="f"><span>${n} <i class="muted" style="font-style:normal">${Math.round(w*100)}%</i></span><div class="bar"><i style="width:${v*10}%;background:${rc(v)}"></i></div><b>${fmt1(v)}</b></div>`).join('')}</div>
+ <div class="sec">What drives it</div><div class="list">${r.drv.map(d=>d[2]?`<button class="sig" data-go="th:${d[2].id}" style="width:100%;text-align:left"><span class="grade" style="background:${tint(rc(tScore(d[2],S.t)),.18)};color:${rc(tScore(d[2],S.t))}">${d[0]}</span><div class="m">${esc(d[1])}</div></button>`:d[3]?`<button class="sig" data-go="sh:${d[3].id}" style="width:100%;text-align:left"><span class="grade">${d[0]}</span><div class="m">${esc(d[1])}</div></button>`:`<div class="sig"><span class="grade">${d[0]}</span><div class="m">${esc(d[1])}</div></div>`).join('')}</div>
+ <p class="note">T threat exposure · G geopolitical tension · C criticality · H hostile activity. Demonstration model: it combines open data with the simulated threat picture.</p>`}
 
 /* ===== init ===== */
 $('#logoimg').src=LOGO_FULL;
