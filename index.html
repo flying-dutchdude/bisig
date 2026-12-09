@@ -168,7 +168,7 @@ ul.b li{margin:4px 0;color:var(--ink2);font-size:13.5px}
 #zoom button{width:32px;height:32px;font-size:18px;font-weight:600;color:var(--ink2)}
 #zoom button+button{border-top:1px solid var(--line)}
 #zoom button:hover{background:rgba(255,255,255,.06);color:#fff}
-#layers{position:absolute;top:10px;right:10px;max-height:calc(100% - 96px);width:236px;display:flex;flex-direction:column;border-radius:8px;background:rgba(18,26,40,.96);border:1px solid var(--line);z-index:12;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#layers{position:absolute;top:10px;right:10px;max-height:calc(100% - 140px);width:236px;display:flex;flex-direction:column;border-radius:8px;background:rgba(18,26,40,.96);border:1px solid var(--line);z-index:12;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 #layers.closed{bottom:auto;width:auto}
 #layers.closed #lbody{display:none}
 #lhead{display:flex;align-items:center;gap:8px;height:40px;padding:0 8px 0 12px;border-bottom:1px solid var(--line);flex:none}
@@ -195,29 +195,29 @@ ul.b li{margin:4px 0;color:var(--ink2);font-size:13.5px}
 .seg2{display:flex;gap:2px;padding:2px;margin:2px 4px 4px;border-radius:6px;background:var(--bg2)}
 .seg2 button{flex:1;height:26px;border-radius:5px;font-size:11.5px;font-weight:650;color:var(--ink3)}
 .seg2 button.on{background:#2a3548;color:#fff}
-#legend{position:absolute;left:10px;bottom:86px;z-index:12;padding:8px 10px;border-radius:8px;background:rgba(18,26,40,.94);border:1px solid var(--line);font-size:11.5px;color:var(--ink2);max-width:420px}
+#legend{position:absolute;left:10px;bottom:130px;z-index:12;padding:8px 10px;border-radius:8px;background:rgba(18,26,40,.94);border:1px solid var(--line);font-size:11.5px;color:var(--ink2);max-width:420px}
 #legend .lr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #legend .lr+.lr{margin-top:5px}
 #legend .ramp{width:120px;height:7px;border-radius:2px}
 #legend .k{display:inline-flex;align-items:center;gap:4px}
 #demo{position:absolute;right:292px;top:12px;z-index:11;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--pinkt);background:rgba(18,26,40,.9);border:1px solid rgba(255,74,121,.35);padding:4px 8px;border-radius:5px;text-transform:uppercase}
 #layers.closed~#demo{right:150px}
-#scale{position:absolute;right:16px;bottom:92px;z-index:11;font-size:11px;color:var(--ink3)}
+#scale{position:absolute;right:16px;bottom:136px;z-index:11;font-size:11px;color:var(--ink3)}
 #scale i{display:block;height:5px;border:1px solid var(--ink3);border-top:0;margin-bottom:2px}
 
 /* time bar */
-#timebar{position:absolute;left:0;right:0;bottom:0;height:76px;z-index:13;display:flex;align-items:center;gap:12px;padding:8px 16px 8px 12px;background:var(--bg);border-top:1px solid var(--line)}
+#timebar{position:absolute;left:0;right:0;bottom:0;height:120px;z-index:13;display:flex;align-items:center;gap:12px;padding:8px 16px 8px 12px;background:var(--bg);border-top:1px solid var(--line)}
 #playBtn{flex:none;width:40px;height:40px;border-radius:6px;background:var(--bg3);border:1px solid var(--line);display:grid;place-items:center}
 #playBtn svg{width:16px;height:16px}
 #nowBtn{flex:none;height:30px;padding:0 10px;border-radius:6px;border:1px solid var(--line);font-size:12px;font-weight:650;color:var(--ink3)}
 #nowBtn.on{color:var(--ink4)}
-.tl{flex:1;position:relative;height:58px;cursor:pointer}
-.tl .heat{position:absolute;left:0;right:0;top:6px;height:8px;border-radius:2px;overflow:hidden}
-.tl .track{position:absolute;left:0;right:0;top:24px;height:4px;border-radius:2px;background:rgba(255,255,255,.1)}
-.tl .fill{position:absolute;left:0;top:24px;height:4px;border-radius:2px;background:linear-gradient(90deg,#3ccf91,#f5d34a)}
-.tl .thumb{position:absolute;top:17px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.15)}
+.tl{flex:1;position:relative;height:108px;cursor:pointer}
+.tl .heat{display:none!important}
+.tl .track{position:absolute;left:0;right:0;top:78px;height:4px;border-radius:2px;background:rgba(255,255,255,.1)}
+.tl .fill{position:absolute;left:0;top:78px;height:4px;border-radius:2px;background:linear-gradient(90deg,#3ccf91,#f5d34a)}
+.tl .thumb{position:absolute;top:71px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.15)}
 .tl.fc .thumb{background:var(--pink);box-shadow:0 0 0 4px rgba(255,74,121,.3)}
-.tl .ticks{position:absolute;left:0;right:0;top:38px;display:flex;justify-content:space-between;font-size:11px;font-weight:650;letter-spacing:.1em;color:var(--ink3)}
+.tl .ticks{position:absolute;left:0;right:0;top:92px;display:flex;justify-content:space-between;font-size:11px;font-weight:650;letter-spacing:.1em;color:var(--ink3)}
 .readout{flex:none;width:150px;text-align:right;line-height:1.15}
 .readout em{display:block;font-style:normal;font-size:10.5px;font-weight:750;letter-spacing:.12em;color:var(--cyan);text-transform:uppercase}
 .readout b{display:block;font:800 18px var(--disp)}
@@ -267,7 +267,7 @@ button.sec.shut svg{transform:rotate(-90deg)}
 
 #clock em{display:block;font-style:normal;font-size:10.5px;font-weight:750;letter-spacing:.12em;color:var(--cyan);text-transform:uppercase}
 #clock.fc em,#clock.fc b{color:var(--pinkt)}
-.tl.fc .thumb::after{content:attr(data-l);position:absolute;bottom:26px;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 11.5px/1 var(--ui);color:#fff;background:var(--pink);padding:4px 7px;border-radius:5px;pointer-events:none}
+.tl.fc .thumb::after{display:none;content:attr(data-l);position:absolute;bottom:26px;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 11.5px/1 var(--ui);color:#fff;background:var(--pink);padding:4px 7px;border-radius:5px;pointer-events:none}
 .lpre{margin:2px 0 6px}.lpre button{flex:1}
 
 .fc{margin-top:10px;padding-top:8px;border-top:1px solid var(--cb)}
@@ -278,6 +278,15 @@ button.sec.shut svg{transform:rotate(-90deg)}
 .fce div{display:flex;gap:8px;font-size:11.5px;color:var(--ink3);line-height:1.35}
 .fce b{flex:none;color:#ffe27a;font-size:10.5px;background:rgba(245,211,74,.12);border-radius:4px;padding:2px 5px;height:fit-content}
 .fce strong{color:var(--ink2);font-weight:650}.fce i{font-style:normal;color:var(--ink4)}
+
+.tch{position:absolute;left:0;right:0;top:4px;height:62px;border-bottom:1px solid rgba(255,255,255,.12)}
+.tch svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tch .ya{position:absolute;right:4px;transform:translateY(-115%);font-size:9.5px;color:var(--ink2);white-space:nowrap;font-weight:700;pointer-events:none;text-shadow:0 0 4px #0b1220,0 0 2px #0b1220}
+.tch .tch-t{position:absolute;left:4px;top:-1px;font:700 10px/1 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);pointer-events:none;text-shadow:0 0 4px #0b1220}
+.tch .pkl{position:absolute;transform:translate(-50%,-130%);font:700 11px/1 var(--ui);color:#fff;white-space:nowrap;pointer-events:none;text-shadow:0 0 4px #0b1220,0 0 2px #0b1220}
+.tl .cur{position:absolute;top:4px;height:62px;width:0;border-left:1.5px dashed rgba(255,255,255,.75);pointer-events:none;z-index:2}
+.tch-tip{display:none;position:absolute;bottom:calc(100% + 8px);transform:translateX(-50%);width:250px;padding:8px 10px;border-radius:7px;background:rgba(18,26,40,.97);border:1px solid var(--line);font-size:11.5px;color:var(--ink2);z-index:30;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.tch-tip b{display:block;color:#fff;font-size:11.5px;margin-bottom:3px}.tch-tip .tv{font:800 16px/1.2 var(--disp);margin-bottom:3px}.tch-tip i{font-style:normal;font-weight:800;display:inline-block;width:26px}
 </style></head><body>
 <div id="app">
 <header id="top"><button id="logo" title="Reset view"><img id="logoimg" alt="Manukai"><i class="sep"></i><b>Birdseye</b></button>
@@ -289,7 +298,7 @@ button.sec.shut svg{transform:rotate(-90deg)}
 <div id="layers"><div id="lhead"><b>Layers</b><button id="ltog" title="Collapse">Hide ›</button></div><button id="lbar" title="Show layers">‹ Layers</button><div id="lbody"></div></div>
 <div id="legend"></div><div id="scale"></div>
 <div id="timebar"><button id="playBtn" title="Play forecast (space)"><svg viewBox="0 0 16 16" fill="#fff"><path d="M4 2l10 6-10 6z"/></svg></button><button id="nowBtn">Now</button>
-<div class="tl" id="tl"><div class="heat"></div><div class="track"></div><div class="fill"></div><div class="thumb"></div><div class="ticks"><span>Now</span><span>+12h</span><span>+24h</span><span>+36h</span><span>+48h</span><span>+60h</span><span>+72h</span></div></div>
+<div class="tl" id="tl"><div class="tch" id="tch"></div><div class="cur"></div><div class="heat"></div><div class="track"></div><div class="fill"></div><div class="thumb"></div><div class="ticks"><span>Now</span><span>+12h</span><span>+24h</span><span>+36h</span><span>+48h</span><span>+60h</span><span>+72h</span></div></div>
 </div>
 </main></div>
 <script>
@@ -707,8 +716,8 @@ function sy(uy){return (uy-V.y)*scale()+H/2}
 function ll2s(c){return [sx(mx(c[0])),sy(my(c[1]))]}
 function s2u(px,py){return [(px-W/2)/scale()+V.x,(py-H/2)/scale()+V.y]}
 let MINZ=4;
-function fitZ(b){const pad=40,lw=W-pad*2-(S.layOpen?250:0),lh=H-pad*2-80;const dx=mx(b[2])-mx(b[0]),dy=my(b[1])-my(b[3]);return Math.log2(Math.min(lw/dx,lh/dy)/256)}
-function fit(b,anim){const z=fitZ(b);const off=(S.layOpen?125:0);const tx=(mx(b[0])+mx(b[2]))/2+off/(256*Math.pow(2,z)),ty=(my(b[1])+my(b[3]))/2+40/(256*Math.pow(2,z));if(anim)animTo(tx,ty,z);else{V.x=tx;V.y=ty;V.z=z;clampV();draw()}}
+function fitZ(b){const pad=40,lw=W-pad*2-(S.layOpen?250:0),lh=H-pad*2-122;const dx=mx(b[2])-mx(b[0]),dy=my(b[1])-my(b[3]);return Math.log2(Math.min(lw/dx,lh/dy)/256)}
+function fit(b,anim){const z=fitZ(b);const off=(S.layOpen?125:0);const tx=(mx(b[0])+mx(b[2]))/2+off/(256*Math.pow(2,z)),ty=(my(b[1])+my(b[3]))/2+61/(256*Math.pow(2,z));if(anim)animTo(tx,ty,z);else{V.x=tx;V.y=ty;V.z=z;clampV();draw()}}
 function clampV(){const zmin=Math.max(MINZ,Math.log2(W/((BOUNDS.x1-BOUNDS.x0)*256)),Math.log2(H/((BOUNDS.y1-BOUNDS.y0)*256)));V.z=clamp(V.z,zmin,12.5);const s=scale(),hw=W/2/s,hh=H/2/s;
  const x0=BOUNDS.x0+hw,x1=BOUNDS.x1-hw,y0=BOUNDS.y0+hh,y1=BOUNDS.y1-hh;V.x=x0>x1?(BOUNDS.x0+BOUNDS.x1)/2:clamp(V.x,x0,x1);V.y=y0>y1?(BOUNDS.y0+BOUNDS.y1)/2:clamp(V.y,y0,y1)}
 let anim=null;
@@ -1075,8 +1084,16 @@ function updateKPI(){const t=S.t,l=curThreats();const all=THREATS.map(th=>tScore
 function tick(){readout()}
 setInterval(tick,10000);
 const tl=$('#tl');
-function heat(){const n=48,cells=[];for(let i=0;i<n;i++){const t=i/(n-1)*72;const s=corridorScore(t);cells.push(`<i style="flex:1;background:${rc(s)};opacity:${.35+.65*(s-4)/6}"></i>`)}tl.querySelector('.heat').innerHTML=cells.join('');tl.querySelector('.heat').style.display='flex'}
-function setT(t){S.t=clamp(t,0,72);const p=S.t/72*100;tl.querySelector('.thumb').style.left=p+'%';tl.querySelector('.fill').style.width=p+'%';tl.classList.toggle('fc',S.t>0);$('#nowBtn').classList.toggle('on',S.t===0);readout();render();draw()}
+function heat(){const n=48,P=[];for(let i=0;i<n;i++){const t=(i+.5)/n*72;P.push([t,corridorScore(t)])}
+ let pk=P[0];for(const x of P)if(x[1]>pk[1])pk=x;const lo=Math.min(...P.map(x=>x[1]));const ymin=Math.max(0,lo-.6),ymax=Math.min(10,Math.max(pk[1]+.5,ymin+2.5)),Y=v=>clamp((1-(v-ymin)/(ymax-ymin))*100,0,100);
+ const bars=P.map(([t,s],i)=>`<rect x="${i/n*100+.12}" y="${Y(s)}" width="${100/n-.24}" height="${100-Y(s)}" fill="${rc(s)}" opacity="${t<=S.t+.75?.95:.55}"/>`).join('');
+ const lines=[5,6.5,8].filter(v=>v>ymin&&v<ymax).map(v=>`<line x1="0" x2="100" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===8?'rgba(240,71,74,.55)':'rgba(255,122,69,.45)'}" stroke-dasharray="1 1" vector-effect="non-scaling-stroke"/>`).join('');
+ const el=$('#tch');el.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none">${bars}${lines}</svg>${[[8,"Critical 8"],[6.5,"High 6.5"],[5,"Elevated 5"]].filter(x=>x[0]>ymin&&x[0]<ymax).map(x=>`<span class="ya" style="top:${Y(x[0])}%">${x[1]}</span>`).join("")}
+ <span class="pkl" style="left:${pk[0]/72*100}%;top:${Y(pk[1])}%">Peak ${fmt1(pk[1])} · +${Math.round(pk[0])} h</span><div class="tch-tip" id="tchtip"></div><span class="tch-t">Corridor RiskScore, next 72 h</span>`;
+ el.onmousemove=e=>{const r=el.getBoundingClientRect(),t=clamp((e.clientX-r.left)/r.width*72,0,72);const s=corridorScore(t);const top=THREATS.map(th=>[th,tScore(th,t)]).sort((a,b)=>b[1]-a[1]).slice(0,3);const tp=$('#tchtip');tp.style.display='block';tp.style.left=clamp(e.clientX-r.left,90,r.width-90)+'px';
+  tp.innerHTML=`<b>${t?'+'+Math.round(t)+' h':'Now'} · ${new Date(NOW+t*3600e3).toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit',timeZone:'UTC'})} UTC</b><div class="tv" style="color:${rc(s)}">${fmt1(s)} ${rl(s)}</div>${top.map(([th,v])=>`<div><i style="color:${rc(v)}">${fmt1(v)}</i> ${esc(th.t.length>40?th.t.slice(0,38)+'…':th.t)}</div>`).join('')}`};
+ el.onmouseleave=()=>{$('#tchtip').style.display='none'}}
+function setT(t){S.t=clamp(t,0,72);const p=S.t/72*100;tl.querySelector('.thumb').style.left=p+'%';tl.querySelector('.fill').style.width=p+'%';tl.querySelector('.cur').style.left=p+'%';heat();tl.classList.toggle('fc',S.t>0);$('#nowBtn').classList.toggle('on',S.t===0);readout();render();draw()}
 function readout(){const now=Date.now(),ms=now+S.t*3600e3;const c=$('#clock');c.classList.toggle('fc',S.t>0);
  c.innerHTML=S.t?`<em>Forecast +${Math.round(S.t)} h</em><b>${utc(ms)}</b><span>${dayStr(ms)} · now ${utc(now).replace(' UTC','')}</span>`:`<em>Now · live</em><b>${utc(now)}</b><span>${dayStr(now)} · ${new Date(now).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})} local</span>`;
  const th=tl.querySelector('.thumb');th.dataset.l=S.t?'+'+Math.round(S.t)+' h · '+new Date(ms).toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})+' '+utc(ms).replace(' UTC',''):''}
