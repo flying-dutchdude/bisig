@@ -423,6 +423,17 @@ html,body{background:var(--deep)}
 .d-big #board{zoom:1.25;bottom:132px}.d-mini #board{zoom:.86}.d-mini .kcol{min-width:200px}
 .kcol{min-width:188px}.kbar .seg2 button{white-space:nowrap}.d-mini .kcol{min-width:170px}
 .kft select{min-width:70px}
+/* rail: fixed head, scrolling body, centred icons */
+#layers.closed #lbar{overflow:hidden;padding:5px;gap:0;max-height:calc(100vh - 230px)}
+.rhead{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;width:100%}
+.rbody{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;scrollbar-width:none}
+.rbody::-webkit-scrollbar{display:none}
+.rb{flex:none;width:36px;height:32px;display:flex;align-items:center;justify-content:center}
+.rb svg{width:auto;height:auto}
+.rb[data-ropen] svg{width:18px;height:18px}
+.rsw{width:20px;height:20px;display:flex;align-items:center;justify-content:center}
+.rsw svg{display:block;width:auto;height:auto;max-width:20px;max-height:20px}
+.rsep{display:block;width:24px;height:1px;background:var(--line);margin:4px auto}
 </style></head><body>
 <div id="app">
 <header id="top"><button id="logo" title="Reset view"><img id="logoimg" alt="Manukai"><i class="sep"></i><b>Birdseye</b></button>
@@ -1551,7 +1562,7 @@ function readout(){const now=Date.now(),ms=now+S.t*3600e3;const c=$('#clock');c.
 /* --- layer rail when collapsed --- */
 const LICON={pipe:'pipe',pcab:'pcab',tcab:'tcab',rail:'rail',road:'road',aircv:'aircv',airmil:'airmil',ports:'ports',wind:'wind',choke:'choke',corridor:'corridor',threats:'threats',fleet:'fleet',drones:'drones',dronerisk:'dronerisk',outages:'outages',gnss:'gnss',incidents:'incidents',mil:'mil',muni:'muni'};
 function renderRail(){const ks=LAYERS.flatMap(g=>g.it);const allOn=ks.every(i=>S.L[i[0]]);
- $('#lbar').innerHTML=`<button class="rb all${allOn?' on':''}" data-rall title="${allOn?'All off':'All on'}">ALL</button><button class="rb" data-ropen title="Show layer panel">${ICON.layers}</button><i class="rsep"></i>${ks.map(([k,n])=>`<button class="rb${S.L[k]?' on':''}" data-rly="${k}" title="${esc(n)}">${swatch(LICON[k]||k)}</button>`).join('')}`;
+ $('#lbar').innerHTML=`<div class="rhead"><button class="rb all${allOn?' on':''}" data-rall title="${allOn?'All off':'All on'}">ALL</button><button class="rb" data-ropen title="Show layer panel">${ICON.layers}</button><i class="rsep"></i></div><div class="rbody">${ks.map(([k,n])=>`<button class="rb${S.L[k]?' on':''}" data-rly="${k}" title="${esc(n)}"><span class="rsw">${swatch(LICON[k]||k)}</span></button>`).join('')}</div>`;
  document.querySelectorAll('[data-rly]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.rly;S.L[k]=S.L[k]?0:1;renderLayers();renderLegend();draw()});
  $('[data-rall]').onclick=e=>{e.stopPropagation();setLayers(allOn?'none':'all')};$('[data-ropen]').onclick=e=>{e.stopPropagation();ltg()}}
 
