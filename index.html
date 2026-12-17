@@ -1245,7 +1245,7 @@ function listHTML0(v){if(v.l==='drones')return `<h2 class="t">Drone sightings</h
  return ''}
 
 /* ===== layers panel ===== */
-const ESSENTIAL=['pipe','pcab','tcab','airmil','choke','corridor','threats','fleet','drones','outages','gnss'];
+const ESSENTIAL=['pipe','pcab','tcab','airmil','choke','corridor','threats','fleet','drones','outages'];
 function layerMode(){const ks=LAYERS.flatMap(g=>g.it.map(i=>i[0]));const on=ks.filter(k=>S.L[k]);return on.length===ks.length?'all':!on.length?'none':on.length===ESSENTIAL.length&&ESSENTIAL.every(k=>S.L[k])?'ess':''}
 function setLayers(m){for(const g of LAYERS)for(const i of g.it)S.L[i[0]]=m==='all'?1:m==='none'?0:ESSENTIAL.includes(i[0])?1:0;renderLayers();renderLegend();draw()}
 function layersHTML(){const lm=layerMode();return `<div class="seg2 lpre">${[['ess','Essentials'],['all','All on'],['none','All off']].map(([k,n])=>`<button class="${lm===k?'on':''}" data-lpre="${k}">${n}</button>`).join('')}</div>`+LAYERS.map(g=>`<div class="lg">${g.g}</div>${g.g==='Assessment'?`<div class="seg2">${[['none','None'],['country','Countries'],['tension','Tension']].map(([k,n])=>`<button class="${S.shade===k?'on':''}" data-shade="${k}">${n}</button>`).join('')}</div><div class="lsub">Infrastructure colour</div><div class="seg2">${[['type','By type'],['risk','By RiskScore']].map(([k,n])=>`<button class="${S.infra===k?'on':''}" data-infra="${k}">${n}</button>`).join('')}</div>`:''}${g.it.map(([k,n,sub,src,sw])=>`<button class="ly${S.L[k]?' on':''}" data-ly="${k}"><span class="sw">${swatch(sw)}</span><span class="nm" title="${sub}">${n}</span><span class="src ${src}">${SRC[src]}</span><span class="tg"></span></button>`).join('')}`).join('')}
@@ -1421,9 +1421,9 @@ const ROLES={
  cdr:{n:'Commander',ab:'CDR',lvl:'Strategic',maxH:2160,span:720,desc:'Actors and trend against the CCIRs, weeks to months ahead.',
   L:['pipe','pcab','tcab','choke','corridor','threats']},
  wo:{n:'Watch officer',ab:'WO',lvl:'Operational',maxH:720,span:72,desc:'Threat per asset and route section, impact on the mission, signs to watch for as SIRs.',
-  L:['pipe','pcab','tcab','airmil','choke','corridor','threats','fleet','drones','outages','gnss']},
+  L:['pipe','pcab','tcab','airmil','choke','corridor','threats','fleet','drones','outages']},
  wk:{n:'Watch keeper',ab:'WK',lvl:'Tactical',maxH:72,span:24,desc:'Alerts and the signs to watch for, hours ahead.',
-  L:['pcab','tcab','airmil','choke','threats','fleet','drones','outages','gnss']}};
+  L:['pcab','tcab','airmil','choke','threats','fleet','drones','outages']}};
 S.role=LS('role','wo');if(!ROLES[S.role])S.role='wo';
 function roleMaxH(){return ROLES[S.role].maxH}
 const SPANS=[[24,'24H'],[72,'72H'],[336,'2W'],[720,'1M'],[2160,'3M']];
