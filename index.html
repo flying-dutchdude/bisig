@@ -1701,7 +1701,7 @@ $('#logo').addEventListener('click',()=>{S.view=[{v:'home'}];S.tab='risks';S.dom
 $('#presets').innerHTML=PRESETS.map((p,i)=>`<button data-pre="${i}" class="${i?'':'on'}">${p[0]}</button>`).join('');
 document.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-pre]').forEach(x=>x.classList.toggle('on',x===b));fit(PRESETS[+b.dataset.pre][1],true)});
 $('#zin').onclick=()=>animTo(V.x,V.y,V.z+1);$('#zout').onclick=()=>animTo(V.x,V.y,V.z-1);
-applyDisp();S.layOpen=dispMode()!=='mini';$('#layers').classList.toggle('closed',!S.layOpen);const ltg=()=>{S.layOpen=!S.layOpen;$('#layers').classList.toggle('closed',!S.layOpen);MINZ=fitZ(HOME)-.6;clampV();draw()};$('#ltog').onclick=ltg;
+applyDisp();S.layOpen=false;$('#layers').classList.toggle('closed',!S.layOpen);const ltg=()=>{S.layOpen=!S.layOpen;$('#layers').classList.toggle('closed',!S.layOpen);MINZ=fitZ(HOME)-.6;clampV();draw()};$('#ltog').onclick=ltg;
 for(const g of LAYERS)for(const i of g.it)S.L[i[0]]=ROLES[S.role].L.includes(i[0])?1:0;
 $('#srchBtn').innerHTML=ICON.search;$('#srchBtn').onclick=openSearch;$('#setBtn').innerHTML=ICON.gear;$('#setBtn').onclick=()=>$('#setpop')?closePops():setMenu();$('#roleBtn').onclick=()=>$('#rolepop')?closePops():roleMenu();
 window.addEventListener('resize',()=>{if(S.disp==='auto')applyDisp()});
