@@ -448,6 +448,9 @@ html,body{background:var(--deep)}
 .d-big.m-board #app,.d-big .m-board #app{grid-template-columns:70px 1fr}
 #mapwrap{grid-column:2;grid-row:2}#panel{grid-column:1;grid-row:2}
 .clsf{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;line-height:1}.clsf b{font:800 10.5px/1 var(--ui);letter-spacing:.14em}.clsf i{font:800 9.5px/1 var(--ui);font-style:normal;letter-spacing:.2em;opacity:.8}
+#tip{background:rgba(20,30,43,.97)}
+#tip.dock{max-width:280px;border-color:rgba(139,219,247,.25)}
+.d-big #tip,.d-mini #tip{zoom:1}
 </style></head><body>
 <div id="app">
 <header id="top"><button id="logo" title="Reset view"><img id="logoimg" alt="Manukai"><i class="sep"></i><b>Birdseye</b></button>
@@ -1059,7 +1062,7 @@ cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();const p
  if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3){moved=true;cv.classList.add('drag')}if(moved){V.x=drag.vx-dx/UIK/scale();V.y=drag.vy-dy/UIK/scale();clampV();hideTip();draw();return}}
  hoverAt(px,py)});
 let hvT=0;function hoverAt(px,py){cancelAnimationFrame(hvT);hvT=requestAnimationFrame(()=>{const h=hit(px,py);const prev=S.hover;S.hover=h;cv.classList.toggle('pt',!!h&&!['adm1','ctry','road','rail'].includes(h.k));
- if(h){const t=$('#tip');t.innerHTML=tipHTML(h);t.style.display='block';const tw=t.offsetWidth,th=t.offsetHeight;const SX=px*UIK,SY=py*UIK;let x=SX+16,y=SY+14;if(x+tw>W*UIK-8)x=SX-tw-12;if(y+th>(H-TB)*UIK-8)y=SY-th-12;t.style.left=x+'px';t.style.top=y+'px'}else hideTip();
+ if(h){const t=$('#tip');t.innerHTML=tipHTML(h);t.style.display='block';const dock=['adm1','ctry','gnss','wind','mil','muni','dronerisk'].includes(h.k);t.classList.toggle('dock',dock);if(dock){t.style.left='54px';t.style.top='56px'}else{const tw=t.offsetWidth,th=t.offsetHeight;const SX=px*UIK,SY=py*UIK;let x=SX+22,y=SY-th-14;if(y<8)y=SY+22;if(x+tw>W*UIK-8)x=SX-tw-22;if(y+th>(H-TB)*UIK-8)y=SY-th-14;t.style.left=x+'px';t.style.top=y+'px'}}else hideTip();
  if((prev&&prev.o)!==(h&&h.o))draw()})}
 function hideTip(){$('#tip').style.display='none'}
 cv.addEventListener('pointerup',e=>{cv.classList.remove('drag');const r=cv.getBoundingClientRect();if(!moved){const h=hit((e.clientX-r.left)/UIK,(e.clientY-r.top)/UIK);if(h)openHit(h)}drag=null});
