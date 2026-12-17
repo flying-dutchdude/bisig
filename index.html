@@ -395,14 +395,42 @@ html,body{background:var(--deep)}
 .tabs{background:#101925;border-color:var(--line)}.tabs button.on{background:rgba(139,219,247,.16)}
 .tch{height:46px}.tl .cur{height:46px}
 .tl .track,.tl .fill{top:58px}.tl .thumb{top:51px}.tl .ticks{top:70px}
+/* board */
+.mseg{flex:none;height:40px;align-items:center;padding:3px;border:1px solid var(--line);border-radius:10px;background:#141e2b}
+.mseg button{height:32px;padding:0 12px;font-size:13px}
+#board{display:none;position:absolute;left:0;right:0;top:0;bottom:132px;z-index:14;background:#101925;flex-direction:column;padding:12px 14px 10px}
+.m-board #presets,.m-board #zoom,.m-board #layers,.m-board #legend,.m-board #scale,.m-board #tip{display:none!important}
+.kbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}.kbar>b{font:700 17px var(--disp)}.kbar>span{font-size:13px;color:var(--ink3)}.klbl{font-size:12px;color:var(--ink3)}
+.kbar .seg2 button{padding:0 10px}
+.kcols{flex:1;display:flex;gap:10px;min-height:0;overflow-x:auto}
+.kcol{flex:1 1 0;min-width:230px;display:flex;flex-direction:column;border-radius:12px;background:#141e2b;border:1px solid var(--line);min-height:0}
+.kcol.over{border-color:var(--cyan);background:#17283a}
+.kcol header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;padding:10px 12px 8px;border-bottom:1px solid var(--line)}
+.kcol header b{font:700 14px var(--disp)}.kcol header em{font-style:normal;font-size:12px;font-weight:800;color:var(--cyan);background:rgba(139,219,247,.12);border-radius:9px;padding:1px 7px}.kcol header span{flex-basis:100%;font-size:11.5px;color:var(--ink4)}
+.kbody{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:8px}
+.kempty{font-size:12px;color:var(--ink4);text-align:center;margin:14px 0}
+.kc{border-radius:10px;background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--c);padding:9px 10px;cursor:pointer}
+.kc:hover{border-color:#35506e;border-left-color:var(--c)}.kc.drag{opacity:.4}
+.kch{display:flex;align-items:center;gap:6px}.kch .dic{width:22px;height:22px}.kid{font:800 11px var(--ui);color:var(--ink3)}.kcat{font-size:11px;color:var(--ink3);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ksc{font:800 18px/1 var(--disp)}.ksc i{font-style:normal;font-size:13px;margin-left:2px}
+.kt{font-size:13.5px;font-weight:650;margin:6px 0 1px;line-height:1.3}.kl{font-size:11.5px;color:var(--ink3)}
+.kmeta{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:11.5px;color:var(--ink3)}.kmeta .grade{margin-left:auto}
+.kind{display:flex;gap:6px;margin-top:7px;padding-top:7px;border-top:1px solid var(--line);font-size:12px;color:var(--ink2)}.kind .sst{margin-top:3px}
+.kact{font-size:11.5px;color:#ff9bb7;margin-top:5px}.klog{font-size:11.5px;color:var(--cyan);margin-top:4px}
+.kft{display:flex;gap:5px;margin-top:8px}.kft select{flex:1;height:26px;border-radius:6px;border:1px solid var(--line);background:#101925;color:var(--ink2);font:12px var(--ui);padding:0 4px}
+.kft button{height:26px;padding:0 9px;border-radius:6px;border:1px solid var(--line);font-size:12px;font-weight:650;color:var(--ink2)}.kft button:hover{color:#fff;border-color:var(--cyan)}
+.kstg{flex:1;font-size:11.5px;color:var(--ink3);align-self:center}
+.d-big #board{zoom:1.25;bottom:132px}.d-mini #board{zoom:.86}.d-mini .kcol{min-width:200px}
+.kcol{min-width:188px}.kbar .seg2 button{white-space:nowrap}.d-mini .kcol{min-width:170px}
+.kft select{min-width:70px}
 </style></head><body>
 <div id="app">
 <header id="top"><button id="logo" title="Reset view"><img id="logoimg" alt="Manukai"><i class="sep"></i><b>Birdseye</b></button>
 <div class="client"><b>Baltic Corridor</b><span>Demonstration scenario</span></div><span class="clsf">Unclassified</span><i class="tsp"></i>
 <div class="tb3"><button id="srchBtn" title="Search (Cmd+K)"></button><div class="hz" id="hz"></div><button id="cstat" class="scb"></button><div class="kpis" id="kpis"></div></div>
-<button id="roleBtn" class="tbb"></button><button id="setBtn" class="tbb ic" title="Settings"></button></header>
+<div class="hz mseg" id="modeSeg"></div><button id="roleBtn" class="tbb"></button><button id="setBtn" class="tbb ic" title="Settings"></button></header>
 <aside id="panel"><div id="dsw"></div><div id="phead"></div><div id="pbody"></div></aside>
-<main id="mapwrap"><canvas id="map"></canvas><div id="tip"></div>
+<main id="mapwrap"><canvas id="map"></canvas><div id="board"></div><div id="tip"></div>
 <div id="presets"></div><div id="zoom"><button id="zin" title="Zoom in">+</button><button id="zout" title="Zoom out">−</button></div>
 <div id="layers"><div id="lhead"><b>Layers</b><button id="ltog" title="Collapse">Hide ›</button></div><div id="lbar"></div><div id="lbody"></div></div>
 <div id="legend"></div><div id="scale"></div>
@@ -1538,7 +1566,38 @@ function bind(){bind0();
   $('#jdl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([js],{type:'application/json'}));a.download=th.id+'-assessment.json';a.click()}});
  document.querySelectorAll('[data-dsf]').forEach(b=>b.onclick=()=>{S.domF=b.dataset.dsf||null;render();draw()});
  updateKPI()}
-function render(anim){render0(anim);$('#dsw').innerHTML=domStrip();document.querySelectorAll('[data-dsf]').forEach(b=>b.onclick=()=>{S.domF=b.dataset.dsf||null;render();draw()})}
+function render(anim){render0(anim);if(S.mode==='board')renderBoard();$('#dsw').innerHTML=domStrip();document.querySelectorAll('[data-dsf]').forEach(b=>b.onclick=()=>{S.domF=b.dataset.dsf||null;render();draw()})}
+
+/* ===== Board view (kanban, no map) ===== */
+S.mode=LS('mode','map');S.grp=LS('grp','flow');S.stage=LS('stage',{});
+const STAGES=[['new','New','Not yet assessed'],['assess','Assessing','Watch officer on it'],['cued','Check cued','SAR, UAS or partner tasked'],['brief','Briefed','Commander and planner informed'],['closed','Closed','No further action']];
+function stageOf(th){if(S.stage[th.id])return S.stage[th.id];if(S.log.some(e=>e.th===th.id&&e.st==='tasked'))return 'cued';const s=tScore(th,0),pk=Math.max(...th.f);
+ return s>=7.5?'brief':s>=6.5?'assess':pk-s>.4?'assess':'new'}
+function setStage(id,st){S.stage[id]=st;LSset('stage',S.stage);renderBoard()}
+function boardCols(){const t=S.t,H=S.hz;const L=THREATS.filter(th=>!S.domF||th.d===S.domF||th.legs.includes(S.domF)).map(th=>{const s=tScore(th,t),pk=peakOver(x=>tScore(th,x),t,t+Math.max(H,72),24);return {th,s,pk,tr:tScore(th,t+24)-s}});
+ const sortf=(a,b)=>b.s-a.s;
+ if(S.grp==='flow')return STAGES.map(([k,n,d])=>({k,n,d,items:L.filter(x=>stageOf(x.th)===k).sort(sortf)}));
+ if(S.grp==='band')return [['act','Act now','High or critical',8,6.5],['watch','Watch','Elevated',6.5,5],['mon','Monitor','Guarded or low',5,0]].map(([k,n,d,hi,lo])=>({k,n,d,items:L.filter(x=>Math.max(x.s,x.pk[1])<(hi===8?11:hi)&&Math.max(x.s,x.pk[1])>=lo).sort(sortf)}));
+ if(S.grp==='time')return [['h24','Peak within 24 h','',0,24],['h72','24 to 72 h','',24,72],['w2','3 to 14 days','',72,336],['later','Later','',336,1e9]].map(([k,n,d,a,b])=>({k,n,d:d||'by time of peak',items:L.filter(x=>x.pk[0]-t>=a&&x.pk[0]-t<b).sort(sortf)}));
+ return Object.keys(DOM).map(d=>({k:d,n:DOM[d].n,d:'main domain',items:L.filter(x=>x.th.d===d).sort(sortf)}))}
+function cardHTML(x){const th=x.th,c=rc(x.s),st=stageOf(th),ind=th.ind[0],ss=sirState(th,0),last=S.log.find(e=>e.th===th.id);const act=ACTORS.find(a=>a.th.includes(th.id));
+ return `<div class="kc" draggable="${S.grp==='flow'}" data-kc="${th.id}" style="--c:${c}"><div class="kch">${dic(th.d)}<span class="kid">${th.id}</span><span class="kcat">${CAT[th.cat]}</span><b class="ksc" style="color:${c}">${fmt1(x.s)}<i>${x.tr>.15?'↗':x.tr<-.15?'↘':'→'}</i></b></div>
+ <div class="kt">${esc(th.t)}</div><div class="kl">${esc(th.loc)}</div>
+ <div class="kmeta"><span>Peak <b style="color:${rc(x.pk[1])}">${fmt1(x.pk[1])}</b> ${x.pk[0]-S.t<1?'now':tLabel(x.pk[0]-S.t)}</span><span>${th.lik}</span><span class="grade ${th.g[0]}">${th.g}</span></div>
+ <div class="kind"><span class="sst ${ss}"></span>${esc(ind)}</div>
+ ${act?`<div class="kact">${esc(act.n)}</div>`:''}${last?`<div class="klog">${last.st==='tasked'?'⏳ '+esc(CUE[last.k])+' tasked':'✓ '+esc(CUE[last.k])+': '+(last.eff==='supports'?'supports':last.eff==='weakens'?'weakens':'mixed')}</div>`:''}
+ <div class="kft">${S.grp==='flow'?`<select data-kst="${th.id}">${STAGES.map(([k,n])=>`<option value="${k}"${k===st?' selected':''}>${n}</option>`).join('')}</select>`:`<span class="kstg">${STAGES.find(s=>s[0]===st)[1]}</span>`}<button data-kcue="${th.id}" title="Cue a SAR check">Cue</button><button data-kopen="${th.id}" title="Open details">Open</button></div></div>`}
+function renderBoard(){const b=$('#board');if(!b)return;if(S.mode!=='board'){b.style.display='none';return}b.style.display='flex';const cols=boardCols();const n=cols.reduce((a,c)=>a+c.items.length,0);
+ b.innerHTML=`<div class="kbar"><b>Threat board</b><span>${n} threats${S.domF?' · '+DOM[S.domF].n:''} · ${S.t?'at '+tLabel(S.t):'now'}</span><i class="tsp"></i><span class="klbl">Group by</span>${seg('kgrp',[['flow','Workflow'],['band','Risk band'],['time','Time to peak'],['dom','Domain']],S.grp)}</div>
+ <div class="kcols">${cols.map(c=>`<section class="kcol" data-kcol="${c.k}"><header><b>${c.n}</b><em>${c.items.length}</em><span>${esc(c.d)}</span></header><div class="kbody">${c.items.map(cardHTML).join('')||'<p class="kempty">Nothing here</p>'}</div></section>`).join('')}</div>`;
+ b.querySelectorAll('[data-kgrp]').forEach(x=>x.onclick=()=>{S.grp=x.dataset.kgrp;LSset('grp',S.grp);renderBoard()});
+ b.querySelectorAll('[data-kst]').forEach(x=>{x.onclick=e=>e.stopPropagation();x.onchange=()=>setStage(x.dataset.kst,x.value)});
+ b.querySelectorAll('[data-kcue]').forEach(x=>x.onclick=e=>{e.stopPropagation();const th=thById(x.dataset.kcue);runCue(th,'sar');if(!S.stage[th.id]||S.stage[th.id]==='new'||S.stage[th.id]==='assess')setStage(th.id,'cued')});
+ b.querySelectorAll('[data-kopen],[data-kc]').forEach(x=>x.onclick=e=>{const id=x.dataset.kopen||x.dataset.kc;if(e.target.closest('select'))return;S.view=[{v:'home'}];go({v:'threat',o:thById(id)})});
+ b.querySelectorAll('[data-kc]').forEach(x=>{x.ondragstart=e=>{e.dataTransfer.setData('text/plain',x.dataset.kc);x.classList.add('drag')};x.ondragend=()=>x.classList.remove('drag')});
+ if(S.grp==='flow')b.querySelectorAll('[data-kcol]').forEach(col=>{col.ondragover=e=>{e.preventDefault();col.classList.add('over')};col.ondragleave=()=>col.classList.remove('over');col.ondrop=e=>{e.preventDefault();col.classList.remove('over');const id=e.dataTransfer.getData('text/plain');if(id)setStage(id,col.dataset.kcol)}})}
+function setMode(m){S.mode=m;LSset('mode',m);document.body.classList.toggle('m-board',m==='board');$('#modeSeg').innerHTML=[['map','Map'],['board','Board']].map(([k,n])=>`<button class="${S.mode===k?'on':''}" data-mode="${k}">${n}</button>`).join('');
+ document.querySelectorAll('[data-mode]').forEach(x=>x.onclick=()=>setMode(x.dataset.mode));renderBoard();if(m==='map'){resize()}}
 
 /* ===== init ===== */
 $('#logoimg').src=LOGO_FULL;
@@ -1550,7 +1609,7 @@ applyDisp();S.layOpen=dispMode()!=='mini';$('#layers').classList.toggle('closed'
 for(const g of LAYERS)for(const i of g.it)S.L[i[0]]=ROLES[S.role].L.includes(i[0])?1:0;
 $('#srchBtn').innerHTML=ICON.search;$('#srchBtn').onclick=openSearch;$('#setBtn').innerHTML=ICON.gear;$('#setBtn').onclick=()=>$('#setpop')?closePops():setMenu();$('#roleBtn').onclick=()=>$('#rolepop')?closePops():roleMenu();
 window.addEventListener('resize',()=>{if(S.disp==='auto')applyDisp()});
-renderLayers();renderLegend();renderTseg();
+renderLayers();renderLegend();renderTseg();setMode(S.mode);
 resize();fit(HOME);setT(0);tick();setInterval(readout,30000);
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
