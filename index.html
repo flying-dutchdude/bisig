@@ -470,6 +470,34 @@ html,body{background:var(--deep)}
 .rdot{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.6px solid #6f8299;box-sizing:border-box;vertical-align:-1px}.rdot.on{background:#8bdbf7;border-color:#8bdbf7;box-shadow:0 0 6px rgba(139,219,247,.6)}
 .arow.rd .row{opacity:.62}.arow.rd .row:hover{opacity:1}
 .ahd{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;font-size:11.5px;color:var(--muted)}.ahd span{display:flex;gap:6px;align-items:center}.ahd .rdot{margin-left:6px}.ahd button{font-size:12px;font-weight:700;color:var(--cyan);padding:3px 8px;border:1px solid rgba(139,219,247,.35);border-radius:6px}
+/* actor catalogue */
+.aty{display:inline-flex;align-items:center;font-size:10.5px;font-weight:750;letter-spacing:.02em;padding:2px 7px;border-radius:5px;color:var(--a);background:color-mix(in srgb,var(--a) 14%,transparent);border:1px solid color-mix(in srgb,var(--a) 45%,transparent);white-space:nowrap}
+.aty.sm{flex:none;width:38px;justify-content:center;padding:4px 0;font-size:10px}
+.adots{display:inline-flex;gap:3px;margin-left:6px}.adots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.14)}.adots i.on{background:var(--a,#8bdbf7)}
+.amtr{display:inline-flex;gap:2px;vertical-align:middle;margin-left:4px}.amtr i{width:9px;height:5px;border-radius:2px;background:rgba(255,255,255,.13)}.amtr i.on{background:#8bdbf7}
+.astk{display:flex;height:9px;border-radius:5px;overflow:hidden;margin:2px 0 8px;gap:2px}.astk i{display:block;height:100%}.astk i.u{background:repeating-linear-gradient(45deg,#3a4b60 0 4px,#2a394b 4px 8px)}
+.acomb{font-size:12px;color:var(--ink2);margin:0 0 8px;padding:7px 9px;border-left:2px solid #ffb86b;background:rgba(255,184,107,.07);border-radius:0 6px 6px 0}.acomb b{color:var(--ink)}
+.card.acand{border-left:3px solid var(--a);padding:9px 11px;margin-bottom:6px}.card.acand.u{--a:#4a5d74;opacity:.85}
+.ach{display:flex;align-items:center;gap:9px}.ach .m{flex:1;min-width:0;display:flex;flex-direction:column}.ach .m b{font-size:13.5px}.ach .m span{font-size:11.5px;color:var(--muted)}
+.ap{font-size:17px;font-weight:800;color:var(--a);min-width:42px}.aprof{flex:none;font-size:12px;font-weight:700;color:var(--cyan);padding:4px 8px;border:1px solid rgba(139,219,247,.35);border-radius:6px}.aprof:hover{background:rgba(139,219,247,.1)}
+.afac{display:flex;flex-wrap:wrap;gap:4px 14px;margin:7px 0 2px;font-size:11px;color:var(--muted)}.afac span{display:inline-flex;align-items:center}
+.card.acand p{margin:5px 0 0;font-size:12.5px;line-height:1.45}.asign{color:var(--ink2)}.asign span{color:#ffb86b;font-weight:650}
+.ahead{padding:4px 2px 10px}.aeyebrow{display:flex;gap:7px;align-items:center}.aeyebrow .grade{margin-left:auto}
+.afacts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.afacts>div{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:7px 9px}.afacts>div>span{display:block;font-size:10px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}.afacts b{font-size:12.5px;font-weight:600;line-height:1.4;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.afacts>div:nth-child(1),.afacts>div:nth-child(2){grid-column:1/-1}.adom{display:inline-flex;gap:4px}.adom .dic{width:24px;height:24px}
+.mapic{display:inline-grid;place-items:center;width:24px;height:22px;border-radius:5px;border:1px solid rgba(139,219,247,.4);color:var(--cyan)}.mapic svg{width:13px;height:13px}
+.amo>div{display:grid;grid-template-columns:72px 1fr;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05)}.amo>div:last-child{border:0}.amo span{font-size:10.5px;font-weight:750;text-transform:uppercase;letter-spacing:.06em;color:var(--cyan);padding-top:2px}.amo p{margin:0;font-size:12.5px}
+.atags{display:flex;flex-wrap:wrap;gap:5px}.atags span{font-size:12px;padding:4px 8px;border-radius:6px;background:var(--bg2);border:1px solid var(--line)}
+.atl{border-left:2px solid var(--line);margin-left:5px;padding-left:12px}.atl>div{position:relative;padding:3px 0 9px}.atl>div::before{content:'';position:absolute;left:-17px;top:7px;width:8px;height:8px;border-radius:50%;background:#8bdbf7}.atl b{font-size:11.5px;color:var(--cyan)}.atl p{margin:2px 0 0;font-size:12.5px}.atl .pill{font-size:10px;padding:1px 6px;margin-left:4px}
+.kact{cursor:pointer}.kact:hover{text-decoration:underline}.kact i{font-style:normal;color:var(--muted)}
+.acat{flex:1;overflow-y:auto;padding:4px 2px 20px}.acat section{margin-bottom:16px}.acat header{display:flex;align-items:center;gap:8px;margin:4px 2px 8px}.acat header b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}.acat header em{font-style:normal;font-size:11px;font-weight:750;padding:1px 7px;border-radius:9px;background:var(--bg2);color:var(--muted)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:10px}
+.acard{display:flex;flex-direction:column;gap:6px;text-align:left;padding:11px 12px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);border-top:3px solid var(--a);transition:border-color .15s,transform .15s}.acard:hover{border-color:color-mix(in srgb,var(--a) 60%,var(--line));transform:translateY(-1px)}
+.acth{display:flex;gap:7px;align-items:center}.acth .grade{margin-left:auto}.acn{font-size:14.5px;line-height:1.25}.aca{font-size:11.5px;color:var(--muted);margin-top:-3px}
+.acm{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.acb{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--ink2)}.acb .dic{width:22px;height:22px}
+.acl{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding-top:6px;border-top:1px solid rgba(255,255,255,.06)}.acl span{font-size:11px;font-weight:650;padding:2px 6px;border-radius:5px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink)}.acl span b{color:var(--c)}.acl .none{--c:#4a5d74;color:var(--muted)}.acl em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700}
+.aqin{height:30px;width:230px;padding:0 10px;border-radius:7px;background:var(--bg2);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:12.5px;margin-right:6px}
+.m-actors.m-detail #panel{width:460px}
 </style></head><body>
 <div id="app">
 <header id="top"><button id="logo" title="Reset view"><img id="logoimg" alt="Manukai"><i class="sep"></i><b>Birdseye</b></button>
@@ -923,7 +951,7 @@ function RMr(){return S.infra==='risk'}
 function riskLinesG(k,list,filt,wBase,dash){const hl=o=>S.hover&&S.hover.o===o||S.sel&&S.sel.o===o;const B={};for(const p of list){if(filt&&!filt(p))continue;if(!vis(p.bb))continue;const R=infraRisk(k,p).R;const b=R>=8?8:R>=6.5?6.5:R>=5?5:R>=3.5?3.5:0;(B[b]=B[b]||[]).push(p)}
  for(const b of [0,3.5,5,6.5,8]){const L=B[b];if(!L)continue;ctx.beginPath();for(const p of L)pathArr(p.a);ctx.strokeStyle=b>=5?tint(rc(b+.01),.92):b>=3.5?tint(rc(b+.01),.45):'rgba(150,170,195,.22)';ctx.lineWidth=wBase+(b>=6.5?1.1:b>=5?.5:0);ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([])}
  for(const p of list)if(hl(p)){ctx.beginPath();pathArr(p.a);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke()}}
-function drawNow(){if(S.mode==='board'||!(W>0&&H>0)||!isFinite(V.z))return;
+function drawNow(){if(S.mode!=='map'||!(W>0&&H>0)||!isFinite(V.z))return;
  ctx.setTransform(DPR*UIK,0,0,DPR*UIK,0,0);const z=V.z;
  const u0=s2u(0,0),u1=s2u(W,H);VB=[u0[0],u0[1],u1[0],u1[1]];
  ctx.fillStyle='#112030';ctx.fillRect(0,0,W,H);
@@ -1095,7 +1123,7 @@ function openHit(h){const o=h.o;
  default:return go({v:'feature',h})}}
 
 /* ===== panel ===== */
-function go(v,replace,fly){if(replace)S.view[S.view.length-1]=v;else S.view.push(v);render(true);if(fly&&S.mode!=='board')flyTo(v)}
+function go(v,replace,fly){if(replace)S.view[S.view.length-1]=v;else S.view.push(v);render(true);if(fly&&S.mode==='map')flyTo(v)}
 function flyTo(v){let c=null,z=7.5;
  if(v.v==='threat')c=v.o.c;else if(v.v==='ship'){c=shipPos(v.o,S.t);z=8}else if(v.v==='region'){c=v.o.c;z=7}
  else if(v.v==='country'){const ct=G.ctry.find(x=>x.cc===v.cc);if(ct){let x0=1,y0=1,x1=0,y1=0;for(const b of ct.bb){if(b[2]-b[0]>.002||ct.bb.length===1){x0=Math.min(x0,b[0]);y0=Math.min(y0,b[1]);x1=Math.max(x1,b[2]);y1=Math.max(y1,b[3])}}
@@ -1107,9 +1135,9 @@ function home(){S.view=[{v:'home'}];render(true)}
 function setSel(v){S.sel=null;if(v.v==='threat')S.sel={k:'threat',o:v.o};if(v.v==='ship')S.sel={k:'ship',o:v.o};if(v.v==='region')S.sel={k:'adm1',o:v.o};if(v.v==='country'){const c=G.ctry.find(c=>c.cc===v.cc);if(c)S.sel={k:'ctry',o:c}}if(v.v==='feature')S.sel=v.h;draw()}
 function render0(anim){const v=S.view[S.view.length-1];setSel(v);const hd=$('#phead'),bd=$('#pbody');let h='',title='';
  if(v.v==='home'){hd.innerHTML=`<span class="ttl" style="padding-left:6px">Baltic Corridor picture</span><span class="pill ${S.t?'demo':'real'}">${S.t?'Forecast '+tLabel(S.t):'Live picture'}</span>`;bd.innerHTML=homeHTML();}
- else{const prev=S.view[S.view.length-2];const pn=prev.v==='home'?'Overview':prev.v==='threat'?prev.o.id:prev.v==='country'?CNAME[prev.cc]:prev.v==='ship'?prev.o.n:'Back';
+ else{const prev=S.view[S.view.length-2];const pn=prev.v==='home'?'Overview':prev.v==='threat'?prev.o.id:prev.v==='country'?CNAME[prev.cc]:prev.v==='ship'?prev.o.n:prev.v==='actor'?prev.o.id:'Back';
   hd.innerHTML=`<button class="back" id="bk">${ICON.back}${esc(pn)}</button><span class="ttl"></span>`;
-  bd.innerHTML=v.v==='threat'?threatHTML(v.o):v.v==='ship'?shipHTML(v.o):v.v==='country'?countryHTML(v.cc):v.v==='region'?regionHTML(v.o):v.v==='list'?listHTML(v):featureHTML(v.h);
+  bd.innerHTML=v.v==='threat'?threatHTML(v.o):v.v==='ship'?shipHTML(v.o):v.v==='country'?countryHTML(v.cc):v.v==='region'?regionHTML(v.o):v.v==='list'?listHTML(v):v.v==='actor'?actorHTML(v.o):featureHTML(v.h);
   $('#bk').onclick=back}
  if(anim){bd.classList.remove('anim-in');void bd.offsetWidth;bd.classList.add('anim-in');bd.scrollTop=0}
  bind();bindShade();updateKPI()}
@@ -1484,20 +1512,20 @@ function logHTML(filter){const L=S.log.filter(e=>!filter||e.th===filter);if(!L.l
   <div class="agr">${e.fb?`<span class="pill ${e.fb==='agree'?'ok':'watch'}">Analyst ${e.fb==='agree'?'agrees':'disagrees'}, logged for model learning</span>`:`<button data-fb="${e.id}:agree">Agree</button><button data-fb="${e.id}:disagree">Disagree</button>`}</div>`}</div>`}).join('')}</div>`}
 
 /* --- integration message (JSON) --- */
-function threatJSON(th){const s=tScore(th,S.t),ax=ALTX[th.cat]||ALTX.sab,a=altOf(th);const act=ACTORS.find(x=>x.th.includes(th.id));const pk=peakOver(t=>tScore(th,t),0,roleMaxH(),60);
+function threatJSON(th){const s=tScore(th,S.t),ax=ALTX[th.cat]||ALTX.sab,a=altOf(th);const pk=peakOver(t=>tScore(th,t),0,roleMaxH(),60);
  return {type:'ThreatAssessment',version:'0.3',id:th.id,issued:new Date().toISOString(),validFor:new Date(NOW+S.t*3600e3).toISOString(),classification:'UNCLASSIFIED',
   title:th.t,domain:th.d,legs:th.legs,category:CAT[th.cat],location:{name:th.loc,lon:th.c[0],lat:th.c[1],radiusKm:th.r},
   riskScore:+fmt1(s),band:rl(s),peak:{riskScore:+fmt1(pk[1]),at:new Date(NOW+pk[0]*3600e3).toISOString()},likelihood:th.lik,impact:th.imp,
-  confidence:{grading:'NATO A-F / 1-6 (STANAG 2511)',value:th.g},actor:act?{name:act.n,affiliation:act.aff,grading:act.g}:null,
+  confidence:{grading:'NATO A-F / 1-6 (STANAG 2511)',value:th.g},possibleActors:attrOf(th).map(x=>({actorId:x.a.id,name:x.a.n,type:ATYPE[x.a.ty][0],grading:x.a.g,probability:x.p/100})),
   scenarios:ax.map((n,i)=>({name:n,probability:a[i]/100})),indicators:th.ind.map((x,i)=>({text:x,status:sirState(th,i)})),exposedAssets:th.infra,
   coordination:{claimedByYou:!!S.mine[th.id],otherUnits:othersOn(th.id).map(o=>({branch:UNITS[o.u][0],unit:UNITS[o.u][1],activity:o.what,sinceHours:o.h}))},sources:th.sig.map(sg=>({source:sg[0],grading:sg[2],summary:sg[1]})),audience:ROLES[S.role].n}}
 function showModal(title,body){let m=$('#modal');if(!m){m=document.createElement('div');m.id='modal';document.body.appendChild(m)}
  m.innerHTML=`<div class="mbox"><div class="mh"><b>${esc(title)}</b><button id="mclose" aria-label="Close">✕</button></div>${body}</div>`;m.style.display='grid';$('#mclose').onclick=()=>m.style.display='none';m.onclick=e=>{if(e.target===m)m.style.display='none'}}
 
 /* --- threat detail: original plus explanations, cueing and export --- */
-function threatHTML(th){let h=threatHTML0(th);const ax=ALTX[th.cat]||ALTX.sab,a=altOf(th);const act=ACTORS.find(x=>x.th.includes(th.id));
+function threatHTML(th){let h=threatHTML0(th);const ax=ALTX[th.cat]||ALTX.sab,a=altOf(th);
  const extra=`<div class="sec">Competing explanations <em>updated per indicator</em></div><div class="card bars">${ax.map((n,i)=>`<div class="f"><span>${esc(n)}</span><div class="bar"><i style="width:${a[i]}%;background:${i?'#8bdbf7':rc(tScore(th,S.t))}"></i></div><b>${a[i]}%</b></div>`).join('')}</div>
- ${act?`<div class="sec">Likely actor <em>from the Manukai actor catalogue</em></div><div class="card small m2"><b style="font-size:13.5px;color:var(--ink)">${esc(act.n)}</b><br>${esc(act.aff)} · grading ${act.g}<br><span class="muted">${esc(act.mo)}</span></div>`:''}
+ ${possibleActorsHTML(th)}
  ${ownHTML(th)}
  <div class="sec">Cue a check</div><div class="cues">${Object.entries(CUE).map(([k,n])=>`<button data-cue="${th.id}:${k}">${n}</button>`).join('')}</div>
  ${logHTML(th.id)}
@@ -1510,9 +1538,9 @@ function threatHTML(th){let h=threatHTML0(th);const ax=ALTX[th.cat]||ALTX.sab,a=
 function roleHTML(){const R=ROLES[S.role],H=Math.min(S.span,R.maxH);
  if(S.role==='cdr'){const rows=CCIR.map(c=>{const fn=t=>Math.max(...c.th.map(id=>tScore(thById(id),t)));const now=fn(S.t),pk=peakOver(fn,0,H,48);const top=c.th.map(thById).sort((a,b)=>tScore(b,S.t)-tScore(a,S.t))[0];const col=rc(pk[1]);
    return `<button class="ccir" data-go="th:${top.id}"><div class="cct"><b>${c.id}</b><span>${esc(c.q)}</span></div><div class="ccs"><div><b style="color:${rc(now)}">${fmt1(now)}</b><em>now</em></div><div><b style="color:${col}">${fmt1(pk[1])}</b><em>peak ${pk[0]<1?'now':tLabel(pk[0])}</em></div>${spark(fn,H,col)}</div><div class="ccd">Driven by ${esc(top.t)}</div></button>`}).join('');
-  const acts=ACTORS.map(a=>({a,s:Math.max(...a.th.map(id=>tScore(thById(id),S.t)))})).sort((x,y)=>y.s-x.s);
+  const acts=ACAT.map(a=>({a,s:actorRel(a,S.t)})).filter(x=>x.s>0).sort((x,y)=>y.s-x.s).slice(0,6);
   return `${sec('ccir','CCIR board',spanName(H)+' ahead')}<div class="cbody${S.col.ccir?' hid':''}">${rows}</div>
-  ${sec('act','Likely actors','actor objects')}<div class="cbody${S.col.act?' hid':''}"><div class="list">${acts.map(({a,s})=>`<button class="rk" data-go="th:${a.th[0]}"><span class="dic" style="--c:#f0474a">${ICON.flag}</span><span class="m"><b>${esc(a.n)}</b><span>${esc(a.aff)} · ${a.th.length} threat${a.th.length>1?'s':''} · ${a.g}</span></span><span class="sc"><b style="color:${rc(s)}">${fmt1(s)}</b></span></button>`).join('')}</div><p class="note">Actor objects only. The actor catalogue itself stays with Manukai.</p></div>`}
+  ${sec('act','Most relevant actors','weighted by threat and probability')}<div class="cbody${S.col.act?' hid':''}"><div class="list">${acts.map(({a,s})=>`<button class="rk" data-actor="${a.id}"><span class="aty sm" style="--a:${ATYPE[a.ty][1]}">${a.id}</span><span class="m"><b>${esc(a.n)}</b><span>${ATYPE[a.ty][0]} · ${actorThreats(a).length} threat${actorThreats(a).length>1?'s':''} · ${a.g}</span></span><span class="sc"><b style="color:${rc(s*1.6)}">${fmt1(s)}</b></span></button>`).join('')}</div><div class="cues" style="margin-top:8px"><button data-acat="1">Open actor catalogue</button></div></div>`}
  if(S.role==='wo'){const top=curThreats().slice(0,4);
   return `${sec('sir','SIRs from the top threats','signs to watch for')}<div class="cbody${S.col.sir?' hid':''}"><div class="list">${top.map(({th,s})=>th.ind.slice(0,2).map((x,i)=>`<button class="row sir" data-go="th:${th.id}"><span class="sst ${sirState(th,i)}"></span><span class="m"><b>${esc(x)}</b><span>${th.id} · ${esc(th.t)} · <b style="display:inline;color:${rc(s)}">${fmt1(s)}</b></span></span></button>`).join('')).join('')}</div></div>${logHTML()}`}
  const al=alertsList(),un=al.filter(x=>!isRead(x)).length;
@@ -1572,10 +1600,10 @@ function setMenu(){const p=pop('setpop',`<div class="poph">Display</div>${seg('d
  p.querySelectorAll('[data-sreset]').forEach(b=>b.onclick=()=>{if(b.dataset.sreset==='read'){S.read={};LSset('read',{});render();return}if(b.dataset.sreset==='own'){S.own={};S.mine={};LSset('own',{});LSset('mine',{});for(const k in OWN0)OWN0[k].forEach(o=>delete o.co);render();return}if(b.dataset.sreset==='log'){S.log=[];S.alt={};LSset('log',[]);LSset('alt',{});for(const k in SIRST)delete SIRST[k];render()}else{closePops();home();fit(HOME,true)}})}
 
 /* --- search (Cmd+K) --- */
-function searchItems(){const it=[];THREATS.forEach(t=>it.push([t.id+' '+t.t,t.loc,'Threat',()=>go({v:'threat',o:t},0,1)]));
+function searchItems(){const it=[];ACAT.forEach(a=>it.push([a.n,a.aka+' · '+ATYPE[a.ty][0],'Actor',()=>openActor(a.id)]));THREATS.forEach(t=>it.push([t.id+' '+t.t,t.loc,'Threat',()=>go({v:'threat',o:t},0,1)]));
  infraAll().forEach(x=>it.push([x.r.name,TIER[x.k],'Asset',()=>go({v:'feature',h:{k:x.k,o:x.o}},0,1)]));FLEET.forEach(s=>it.push([s.n,s.type,'Vessel',()=>go({v:'ship',o:s},0,1)]));
  Object.keys(COUNTRIES).forEach(cc=>it.push([CNAME[cc],COUNTRIES[cc].role,'Country',()=>go({v:'country',cc},0,1)]));G.adm1.filter(a=>a.ten!=null).forEach(a=>it.push([a.n,CNAME[a.cc]||a.cc,'Region',()=>go({v:'region',o:a},0,1)]));return it}
-function openSearch(){closePops();const p=pop('srchpop',`<input id="sq" type="search" placeholder="Search threats, assets, vessels, regions" autocomplete="off"><div id="sres"></div>`,$('#srchBtn'));p.style.right='auto';p.style.left=Math.max(8,$('#srchBtn').getBoundingClientRect().left-120)+'px';
+function openSearch(){closePops();const p=pop('srchpop',`<input id="sq" type="search" placeholder="Search threats, actors, assets, vessels, regions" autocomplete="off"><div id="sres"></div>`,$('#srchBtn'));p.style.right='auto';p.style.left=Math.max(8,$('#srchBtn').getBoundingClientRect().left-120)+'px';
  const all=searchItems();const q=$('#sq');let hits=[];const show=()=>{const s=q.value.toLowerCase().trim();hits=s?all.filter(x=>(x[0]+' '+x[1]).toLowerCase().includes(s)).slice(0,12):[];$('#sres').innerHTML=hits.map((x,i)=>`<button class="popi" data-sh="${i}"><b>${esc(x[0])} <em>${x[2]}</em></b><span>${esc(x[1])}</span></button>`).join('')||(s?'<p class="popn">No match</p>':'');
   document.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>{closePops();S.view=[{v:'home'}];hits[+b.dataset.sh][3]()})};q.oninput=show;q.onkeydown=e=>{if(e.key==='Enter'&&hits[0]){closePops();S.view=[{v:'home'}];hits[0][3]()}if(e.key==='Escape')closePops()};q.focus()}
 
@@ -1617,7 +1645,7 @@ function bind(){bind0();
   $('#jdl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([js],{type:'application/json'}));a.download=th.id+'-assessment.json';a.click()}});
  document.querySelectorAll('[data-dsf]').forEach(b=>b.onclick=()=>{S.domF=b.dataset.dsf||null;render();draw()});
  updateKPI()}
-function render(anim){render0(anim);document.body.classList.toggle('m-detail',S.view.length>1);if(S.mode==='board')renderBoard();$('#dsw').innerHTML=domStrip();document.querySelectorAll('[data-dsf]').forEach(b=>b.onclick=()=>{S.domF=b.dataset.dsf||null;render();draw()})}
+function render(anim){render0(anim);document.body.classList.toggle('m-detail',S.view.length>1);if(S.mode!=='map')renderBoard();bindActors($('#panel'));$('#dsw').innerHTML=domStrip();document.querySelectorAll('[data-dsf]').forEach(b=>b.onclick=()=>{S.domF=b.dataset.dsf||null;render();draw()})}
 
 /* ===== Board view (kanban, no map) ===== */
 S.mode=LS('mode','map');S.grp=LS('grp','flow');S.stage=LS('stage',{});
@@ -1632,26 +1660,29 @@ function boardCols(){const t=S.t,H=S.hz;const L=THREATS.filter(th=>!S.domF||th.d
  if(S.grp==='time')return [['h24','Peak within 24 h','',0,24],['h72','24 to 72 h','',24,72],['w2','3 to 14 days','',72,336],['later','Later','',336,1e9]].map(([k,n,d,a,b])=>({k,n,d:d||'by time of peak',items:L.filter(x=>x.pk[0]-t>=a&&x.pk[0]-t<b).sort(sortf)}));
  if(S.grp==='own')return [['free','Unclaimed','nobody is on it yet',x=>!othersOn(x.th.id).length&&!S.mine[x.th.id]],['mine','Mine','claimed by you',x=>S.mine[x.th.id]&&!othersOn(x.th.id).length],['both','Shared','you and another unit',x=>S.mine[x.th.id]&&othersOn(x.th.id).length],['other','Other units','another branch or partner is on it',x=>!S.mine[x.th.id]&&othersOn(x.th.id).length]].map(([k,n,d,f])=>({k,n,d,items:L.filter(f).sort(sortf)}));
  return Object.keys(DOM).map(d=>({k:d,n:DOM[d].n,d:'main domain',items:L.filter(x=>x.th.d===d).sort(sortf)}))}
-function cardHTML(x){const th=x.th,c=rc(x.s),st=stageOf(th),ind=th.ind[0],ss=sirState(th,0),last=S.log.find(e=>e.th===th.id);const act=ACTORS.find(a=>a.th.includes(th.id));
+function cardHTML(x){const th=x.th,c=rc(x.s),st=stageOf(th),ind=th.ind[0],ss=sirState(th,0),last=S.log.find(e=>e.th===th.id);const ta=topActor(th),na=attrOf(th).length;
  const ow=othersOn(th.id),me=S.mine[th.id];
  return `<div class="kc${ow.length?' taken':''}" draggable="${S.grp==='flow'}" data-kc="${th.id}" style="--c:${c}${ow.length?';--uo:'+UNITS[ow[0].u][3]:''}"><div class="kch">${dic(th.d)}<span class="kid">${th.id}</span><span class="kcat">${CAT[th.cat]}</span><b class="ksc" style="color:${c}">${fmt1(x.s)}<i>${x.tr>.15?'↗':x.tr<-.15?'↘':'→'}</i></b></div>
  <div class="kt">${esc(th.t)}</div><div class="kl">${esc(th.loc)}</div>
  <div class="kmeta"><span>Peak <b style="color:${rc(x.pk[1])}">${fmt1(x.pk[1])}</b> ${x.pk[0]-S.t<1?'now':tLabel(x.pk[0]-S.t)}</span><span>${th.lik}</span><span class="grade ${th.g[0]}">${th.g}</span></div>
  <div class="kind"><span class="sst ${ss}"></span>${esc(ind)}</div>
- ${act?`<div class="kact">${esc(act.n)}</div>`:''}${ow.length||me?`<div class="kown">${me?'<span class="och me"><i>YOU</i></span>':''}${ow.map(o=>ownChip(o,1)).join('')}<span>${ow.length?esc(ow[0].what.split(';')[0])+' · '+ago2(ow[0].h):'You are on it'}</span></div>`:''}${last?`<div class="klog">${last.st==='tasked'?'⏳ '+esc(CUE[last.k])+' tasked':'✓ '+esc(CUE[last.k])+': '+(last.eff==='supports'?'supports':last.eff==='weakens'?'weakens':'mixed')}</div>`:''}
+ ${ta?`<div class="kact" data-actor="${ta.a.id}">${esc(ta.a.n)} ${ta.p}%${na>1?` <i>+${na-1} more</i>`:''}</div>`:''}${ow.length||me?`<div class="kown">${me?'<span class="och me"><i>YOU</i></span>':''}${ow.map(o=>ownChip(o,1)).join('')}<span>${ow.length?esc(ow[0].what.split(';')[0])+' · '+ago2(ow[0].h):'You are on it'}</span></div>`:''}${last?`<div class="klog">${last.st==='tasked'?'⏳ '+esc(CUE[last.k])+' tasked':'✓ '+esc(CUE[last.k])+': '+(last.eff==='supports'?'supports':last.eff==='weakens'?'weakens':'mixed')}</div>`:''}
  <div class="kft">${S.grp==='flow'?`<select data-kst="${th.id}">${STAGES.map(([k,n])=>`<option value="${k}"${k===st?' selected':''}>${n}</option>`).join('')}</select>`:`<span class="kstg">${STAGES.find(s=>s[0]===st)[1]}</span>`}<button data-mine="${th.id}" title="${me?'Release your claim':'Show other units you are working on this'}">${me?'Release':'Claim'}</button><button data-kcue="${th.id}" title="Cue a SAR check">Cue</button><button data-kopen="${th.id}" title="Open details">Open</button></div></div>`}
-function renderBoard(){const b=$('#board');if(!b)return;if(S.mode!=='board'){b.style.display='none';return}b.style.display='flex';const cols=boardCols();const n=cols.reduce((a,c)=>a+c.items.length,0);
+function renderBoard(){const b=$('#board');if(!b)return;if(S.mode==='map'){b.style.display='none';return}b.style.display='flex';
+ if(S.mode==='actors'){const qf=document.activeElement&&document.activeElement.id==='aq',pos=qf?document.activeElement.selectionStart:0;b.innerHTML=actorsViewHTML();bindActors(b);
+  b.querySelectorAll('[data-agrp]').forEach(x=>x.onclick=()=>{S.agrp=x.dataset.agrp;LSset('agrp',S.agrp);renderBoard()});b.querySelectorAll('[data-asort]').forEach(x=>x.onclick=()=>{S.asort=x.dataset.asort;LSset('asort',S.asort);renderBoard()});
+  const qi=$('#aq');qi.oninput=()=>{S.aq=qi.value;renderBoard()};if(qf){qi.focus();qi.setSelectionRange(pos,pos)}return}const cols=boardCols();const n=cols.reduce((a,c)=>a+c.items.length,0);
  b.innerHTML=`<div class="kbar"><b>Threat board</b><span>${n} threats${S.domF?' · '+DOM[S.domF].n:''} · ${S.t?'at '+tLabel(S.t):'now'} · ${THREATS.filter(t=>othersOn(t.id).length).length} being worked on by other units</span><i class="tsp"></i><span class="klbl">Group by</span>${seg('kgrp',[['flow','Workflow'],['own','Who is on it'],['band','Risk band'],['time','Time to peak'],['dom','Domain']],S.grp)}</div>
  <div class="kcols">${cols.map(c=>`<section class="kcol" data-kcol="${c.k}"><header><b>${c.n}</b><em>${c.items.length}</em><span>${esc(c.d)}</span></header><div class="kbody">${c.items.map(cardHTML).join('')||'<p class="kempty">Nothing here</p>'}</div></section>`).join('')}</div>`;
  b.querySelectorAll('[data-kgrp]').forEach(x=>x.onclick=()=>{S.grp=x.dataset.kgrp;LSset('grp',S.grp);renderBoard()});
  b.querySelectorAll('[data-kst]').forEach(x=>{x.onclick=e=>e.stopPropagation();x.onchange=()=>setStage(x.dataset.kst,x.value)});
  b.querySelectorAll('[data-kcue]').forEach(x=>x.onclick=e=>{e.stopPropagation();const th=thById(x.dataset.kcue);cueGuard(th,'sar',()=>{if(!S.stage[th.id]||S.stage[th.id]==='new'||S.stage[th.id]==='assess')setStage(th.id,'cued')})});
  b.querySelectorAll('[data-mine]').forEach(x=>x.onclick=e=>{e.stopPropagation();const id=x.dataset.mine;if(S.mine[id])delete S.mine[id];else S.mine[id]=Date.now();LSset('mine',S.mine);render()});
- b.querySelectorAll('[data-kopen],[data-kc]').forEach(x=>x.onclick=e=>{const id=x.dataset.kopen||x.dataset.kc;if(e.target.closest('select'))return;S.view=[{v:'home'}];go({v:'threat',o:thById(id)})});
+ bindActors(b);b.querySelectorAll('[data-kopen],[data-kc]').forEach(x=>x.onclick=e=>{const id=x.dataset.kopen||x.dataset.kc;if(e.target.closest('select'))return;S.view=[{v:'home'}];go({v:'threat',o:thById(id)})});
  b.querySelectorAll('[data-kc]').forEach(x=>{x.ondragstart=e=>{e.dataTransfer.setData('text/plain',x.dataset.kc);x.classList.add('drag')};x.ondragend=()=>x.classList.remove('drag')});
  if(S.grp==='flow')b.querySelectorAll('[data-kcol]').forEach(col=>{col.ondragover=e=>{e.preventDefault();col.classList.add('over')};col.ondragleave=()=>col.classList.remove('over');col.ondrop=e=>{e.preventDefault();col.classList.remove('over');const id=e.dataTransfer.getData('text/plain');if(id)setStage(id,col.dataset.kcol)}})}
-function setMode(m){S.mode=m;LSset('mode',m);document.body.classList.toggle('m-board',m==='board');$('#modeSeg').innerHTML=[['map','Map'],['board','Board']].map(([k,n])=>`<button class="${S.mode===k?'on':''}" data-mode="${k}">${n}</button>`).join('');
- document.querySelectorAll('[data-mode]').forEach(x=>x.onclick=()=>setMode(x.dataset.mode));if(m==='board'){S.view=[{v:'home'}];if(S.t)setT(0);else render()}renderBoard();setTimeout(resize,30)}
+function setMode(m){S.mode=m;LSset('mode',m);document.body.classList.toggle('m-board',m!=='map');document.body.classList.toggle('m-actors',m==='actors');$('#modeSeg').innerHTML=[['map','Map'],['board','Board'],['actors','Actors']].map(([k,n])=>`<button class="${S.mode===k?'on':''}" data-mode="${k}">${n}</button>`).join('');
+ document.querySelectorAll('[data-mode]').forEach(x=>x.onclick=()=>setMode(x.dataset.mode));if(m!=='map'){S.view=[{v:'home'}];if(S.t)setT(0);else render()}renderBoard();setTimeout(resize,30)}
 
 /* ===== Deconfliction: who else is working on an item (simulated other branches) ===== */
 const UNITS={navy:['Navy','Maritime operations centre','NAV','#5fa8ff'],army:['Army','Corps intelligence cell','ARM','#9bd17a'],air:['Air Force','Air operations centre','AIR','#c9a6ff'],mp:['Military Police','Infrastructure protection team','MP','#ffb86b'],ee:['Partner nation','Estonian Navy operations','EE','#7fd6c9']};
@@ -1694,6 +1725,180 @@ function alertRows(al,lim){return `<div class="list">${al.slice(0,lim||al.length
 function bindAlerts(){document.querySelectorAll('[data-ard]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.ard;setRead(k,!S.read[k]);render()});
  document.querySelectorAll('[data-aread]').forEach(b=>b.addEventListener('click',()=>{setRead(b.dataset.aread,1);updateKPI()},true));
  document.querySelectorAll('[data-aall]').forEach(b=>b.onclick=()=>{alertsList().forEach(x=>S.read[alKey(x)]=Date.now());LSset('read',S.read);render()})}
+
+/* ===== Actor catalogue =====
+   Demo catalogue. Profiles are simplified from public reporting; incidents marked as reported are public claims, not findings.
+   Attribution percentages per threat are illustrative analyst judgements for the demo scenario. */
+const ATYPE={mil:['State military','#ff6b6b'],int:['State intelligence','#ff8fb1'],prx:['Proxy network','#ffb86b'],com:['Commercial cover','#f5d76e'],cyb:['Cyber group','#c9a6ff'],cri:['Criminal','#9bd17a'],civ:['Activist or civil','#7fd6c9'],unk:['Unknown or non-hostile','#9fb3c8']};
+const ASPON={ru:'Russian state',by:'Belarusian state',ns:'Non-state',un:'Unattributed'};
+/* fields: id,n,aka,ty,sp (sponsor group),chain (affiliation chain),ideo (motivation),base [name,lon,lat],aoo,dom,cap 1-5,int 1-5,tr (+1 rising,0,-1),
+   sum, mo [[phase,text]], tgt, sig (signatures), inc [[date,text,'confirmed'|'reported'|'suspected']], rel [[id,relation]], g (NATO grading), conf, upd */
+const ACAT=[
+ {id:'A01',n:'Shadow-fleet tanker operators',aka:'Dark fleet; sanctions-evading tanker network',ty:'com',sp:'ru',chain:['Russian state (beneficiary)','Opaque ship-owning companies','Flags of convenience'],ideo:'Commercial gain while keeping Russian oil exports flowing; state interest in deniable presence at sea',base:['Primorsk and Ust-Luga oil terminals',28.68,60.36],aoo:'Gulf of Finland, Baltic Sea, Danish Straits, North Sea',dom:['sea'],cap:3,int:3,tr:1,
+  sum:'Ageing tankers with unclear ownership and weak insurance. Most voyages are commercial, but the fleet gives a deniable platform close to subsea cables and pipelines, and anchor drag can be passed off as an accident.',
+  mo:[['Access','Sails the main shipping lanes, so presence near cables is normal'],['Action','Anchor dragged over cables or pipelines at low speed'],['Cover','AIS gaps, flag changes, claims of technical failure or bad weather'],['Support','Escort by naval units when inspections are attempted']],
+  tgt:['Subsea power cables','Subsea data cables','Gas pipelines'],sig:['Speed below 2 kt over a cable route','Anchor chain visible or missing anchor afterwards','AIS gap near infrastructure','Recent flag or name change'],
+  inc:[['Dec 2024','Eagle S dragged its anchor across Estlink 2 and several data cables; Finnish police seized the ship','confirmed'],['May 2025','Estonia tried to inspect the tanker Jaguar; a Russian fighter entered Estonian airspace','reported']],
+  rel:[['A03','escorted by'],['A02','may carry sensors or crew for']],g:'B2',conf:'Moderate',upd:'15 Dec 2026'},
+ {id:'A02',n:'Deep-sea research directorate (GUGI)',aka:'Main Directorate of Deep-Sea Research',ty:'mil',sp:'ru',chain:['Russian Ministry of Defence','GUGI','Research vessels and submersibles'],ideo:'State military: map and hold at risk Western seabed infrastructure',base:['Olenya Guba, Kola Peninsula',33.4,69.2],aoo:'North Sea, Irish Sea, Baltic Sea approaches',dom:['sea'],cap:5,int:3,tr:0,
+  sum:'Specialised navy directorate with survey ships and deep-diving submersibles. Activity is mostly mapping and preparation, not sabotage, but it gives Russia the option to cut cables at depth.',
+  mo:[['Recon','Research ship loiters or runs slow loops over cable routes'],['Recon','Deploys submersibles or remotely operated vehicles'],['Cover','Declared as oceanographic research'],['Action','Capability to cut or tap cables at depth']],
+  tgt:['Transatlantic data cables','Power interconnectors','Pipelines'],sig:['Slow station-keeping over a cable','Research ship far from declared survey area','No notice to mariners filed'],
+  inc:[['Jan 2025','UK government publicly warned about the Yantar over UK cable routes','confirmed'],['Nov 2024','Yantar loitered over cable routes off Ireland and was shadowed by the Irish Naval Service','reported']],
+  rel:[['A01','may use as cover']],g:'A2',conf:'High',upd:'12 Dec 2026'},
+ {id:'A03',n:'Baltic Fleet',aka:'Russian Navy Baltic Fleet',ty:'mil',sp:'ru',chain:['Russian Ministry of Defence','Western Military District','Baltic Fleet'],ideo:'State military: protect Russian shipping and signal reach in the Baltic',base:['Baltiysk, Kaliningrad',19.9,54.65],aoo:'Baltic Sea, Gulf of Finland',dom:['sea','air'],cap:4,int:3,tr:1,
+  sum:'Surface ships, aircraft and submarines based in Kaliningrad and Kronstadt. Increasingly escorts shadow-fleet tankers and reacts when NATO states try to inspect them.',
+  mo:[['Presence','Corvettes escort tankers through the Gulf of Finland'],['Pressure','Aircraft or ships close in on patrols or inspections'],['Signal','Exercises timed with political events']],
+  tgt:['NATO patrol vessels','Inspection operations','Freedom of navigation'],sig:['Warship joins a tanker convoy','Airspace violation near an inspection','Exercise notices in the Gulf of Finland'],
+  inc:[['May 2025','Fighter entered Estonian airspace during the Jaguar inspection attempt','reported']],
+  rel:[['A01','escorts']],g:'A1',conf:'High',upd:'14 Dec 2026'},
+ {id:'A04',n:'Military intelligence sabotage directorate',aka:'GRU, including Unit 29155',ty:'int',sp:'ru',chain:['Russian General Staff','GRU','Sabotage and influence units'],ideo:'State: weaken support for Ukraine and NATO reinforcement through deniable sabotage',base:['Moscow',37.62,55.75],aoo:'Europe-wide; focus on Poland, Germany and the Baltic states',dom:['rail','land','energy','sea'],cap:5,int:5,tr:1,
+  sum:'Plans and funds sabotage but rarely acts itself. Since 2024 it mainly works through recruited proxies, which keeps attribution slow and deniable.',
+  mo:[['Plan','Selects logistics nodes used for military aid'],['Recruit','Hires proxies through Telegram and criminal contacts'],['Action','Arson, explosives, incendiary parcels, track sabotage'],['Cover','Short-term agents who do not know who they work for']],
+  tgt:['Rail lines used for military transport','Depots and warehouses','Energy sites','Logistics companies'],sig:['Paid tasks on messaging apps naming a site','Photos of the site requested','Clusters of small incidents before larger ones'],
+  inc:[['2014','Ammunition depot explosions at Vrbětice, Czech Republic, later attributed to Unit 29155','confirmed'],['May 2024','Marywilska shopping centre fire in Warsaw, attributed by Poland to Russian services','reported'],['Jul 2024','Incendiary parcels ignited at DHL hubs in Leipzig and Birmingham','reported'],['Nov 2025','Explosive damage to the Warsaw to Lublin railway line, blamed on Russian services','reported']],
+  rel:[['A05','tasks'],['A09','may task']],g:'B2',conf:'Moderate',upd:'16 Dec 2026'},
+ {id:'A05',n:'Recruited sabotage proxies',aka:'Disposable agents',ty:'prx',sp:'ru',chain:['Tasked by Russian intelligence','Recruiters on messaging apps','Local individuals'],ideo:'Mostly money; some sympathy or coercion. Often unaware of the sponsor',base:['Dispersed; recruited locally',21.0,52.2],aoo:'Poland, Lithuania, Germany, Baltic states, the Netherlands',dom:['rail','land','energy','sea'],cap:2,int:4,tr:1,
+  sum:'Low-skilled individuals paid per task: photographing sites, graffiti, arson, simple track sabotage. Many are caught, but they are cheap to replace, so the tempo stays high.',
+  mo:[['Recon','Photos and videos of bridges, depots and military trains'],['Action','Arson, objects on tracks, cable theft or cutting'],['Cover','Cash or crypto payment, no contact with the sponsor']],
+  tgt:['Rail lines and bridges','Substations','Warehouses','Port and military sites'],sig:['Repeated visits by the same person or car','Drone or phone filming at a site','Tasks posted on Telegram channels'],
+  inc:[['2024','Polish arrests of groups recruited to film military trains and plan sabotage','reported'],['Nov 2025','Two suspects named for the Warsaw to Lublin railway explosion','reported']],
+  rel:[['A04','tasked by'],['A07','recruited from']],g:'B3',conf:'Moderate',upd:'16 Dec 2026'},
+ {id:'A06',n:'Belarusian state security and border authorities',aka:'KGB of Belarus, State Border Committee',ty:'int',sp:'by',chain:['Belarusian government','KGB and border guard','Aligned with Russian services'],ideo:'State: pressure on Lithuania, Latvia and Poland; distraction and leverage',base:['Minsk and Grodno',23.83,53.68],aoo:'Belarus borders with Poland, Lithuania and Latvia',dom:['land','air'],cap:3,int:4,tr:1,
+  sum:'Uses migration, border closures and tolerated smuggling as pressure tools. Often blurs state and criminal activity so that responsibility can be denied.',
+  mo:[['Pressure','Instrumentalised migration at the border'],['Pressure','Tolerates or enables smuggling balloons'],['Signal','Border closures and checks timed with events']],
+  tgt:['Border crossings','Airports near the border','Public opinion'],sig:['Sudden surge at a crossing','Balloons launched from Belarusian territory in waves','State media framing before incidents'],
+  inc:[['2021','Migration pushed to the Polish, Lithuanian and Latvian borders','confirmed'],['Oct 2025','Repeated smuggling balloons closed Vilnius Airport; Lithuania closed the border temporarily','confirmed']],
+  rel:[['A07','tolerates'],['A04','coordinates with']],g:'A2',conf:'High',upd:'15 Dec 2026'},
+ {id:'A07',n:'Cigarette smuggling networks',aka:'Balloon smugglers',ty:'cri',sp:'ns',chain:['Criminal networks in Belarus and Lithuania','Possible tolerance by Belarusian authorities'],ideo:'Money',base:['Grodno region',23.83,53.68],aoo:'Belarus to Lithuania and Poland border zone',dom:['air','land'],cap:2,int:2,tr:1,
+  sum:'Send cheap balloons with cigarettes across the border. The aim is profit, but the effect on air traffic is the same as a deliberate disruption, and the line with state tolerance is unclear.',
+  mo:[['Action','Waves of helium balloons with GPS trackers at night'],['Cover','Launches from fields close to the border']],
+  tgt:['Airspace near Vilnius','Border zone'],sig:['Wind from the south-east at night','Small slow radar contacts below 1,000 m','Seizures of cigarette shipments'],
+  inc:[['Oct 2025','Balloons forced repeated closures of Vilnius Airport','confirmed']],
+  rel:[['A06','tolerated by'],['A05','source of recruits for']],g:'A2',conf:'High',upd:'15 Dec 2026'},
+ {id:'A08',n:'Electronic warfare units',aka:'Russian EW troops',ty:'mil',sp:'ru',chain:['Russian Ministry of Defence','EW brigades and battalions','Kaliningrad and Leningrad region sites'],ideo:'State military: protect own assets from drones and munitions; side effect or intent to disturb civil navigation',base:['Kaliningrad',20.5,54.7],aoo:'Southern and eastern Baltic, Gulf of Finland',dom:['air','sea'],cap:4,int:3,tr:0,
+  sum:'Jamming and spoofing of satellite navigation from Kaliningrad and the St Petersburg area. Affects civil aviation and shipping daily; intent is debated, the effect is not.',
+  mo:[['Action','Wide-area GNSS jamming'],['Action','Spoofing that shows false positions'],['Signal','Peaks during exercises and political events']],
+  tgt:['Civil aviation approaches','Shipping navigation','Drones'],sig:['GPSJAM share above 10 percent','Pilot reports of false positions','Ships showing positions on land'],
+  inc:[['2024','Finnish and Estonian aviation authorities report widespread interference','confirmed'],['2025','Interference continues at high level around Kaliningrad','confirmed']],
+  rel:[['A03','supports']],g:'A1',conf:'High',upd:'16 Dec 2026'},
+ {id:'A09',n:'Unattributed drone operators',aka:'Drone sightings over military and critical sites',ty:'unk',sp:'un',chain:['Unknown; state link suspected in some cases'],ideo:'Unknown: reconnaissance, intimidation or hobby',base:['Unknown',10.5,55.5],aoo:'Denmark, Northern Germany, Poland, the Netherlands',dom:['air','energy','sea'],cap:3,int:3,tr:1,
+  sum:'Waves of drone sightings over air bases, ports and energy sites. Some are hobbyists; some patterns (night flights, several drones, military sites) suggest organised reconnaissance. Launch from ships is one hypothesis.',
+  mo:[['Recon','Night flights over air bases and energy sites'],['Signal','Airport closures that make headlines'],['Cover','Launch from vehicles or ships, quick exit']],
+  tgt:['Air bases','Airports','Ports','Energy sites'],sig:['Several drones at once with lights off','Repeated nights at the same site','Ship nearby with no clear business'],
+  inc:[['Sep 2025','Drones closed Copenhagen and Aalborg airports','confirmed'],['Oct 2025','Drone sightings closed Munich airport twice','confirmed']],
+  rel:[['A04','possibly tasked by'],['A01','possibly launched from']],g:'C3',conf:'Low',upd:'16 Dec 2026'},
+ {id:'A10',n:'Hobbyists and curious civilians',aka:'Non-hostile',ty:'unk',sp:'un',chain:['None'],ideo:'Curiosity, photography, plane or train spotting',base:['Local',8.0,53.0],aoo:'Anywhere',dom:['air','rail','land'],cap:1,int:1,tr:0,
+  sum:'Most drone sightings and many reports of people filming bridges are harmless. Keeping this actor in the list protects against over-reading the threat.',
+  mo:[['Activity','Daytime filming, social media posts, no repeat pattern']],
+  tgt:['None'],sig:['Daytime, single drone, lights on','Posts online afterwards','Known local club or spotter'],
+  inc:[],rel:[],g:'B2',conf:'Moderate',upd:'10 Dec 2026'},
+ {id:'A11',n:'State cyber units',aka:'Sandworm (GRU Unit 74455), APT28',ty:'cyb',sp:'ru',chain:['Russian General Staff','GRU cyber units'],ideo:'State: disrupt infrastructure and gather intelligence',base:['Moscow',37.62,55.75],aoo:'Europe-wide',dom:['rail','energy','sea'],cap:5,int:3,tr:0,
+  sum:'Highly capable units that have caused real outages in Ukraine. In NATO states they mainly gather intelligence and pre-position; a disruptive attack would be a major escalation.',
+  mo:[['Access','Phishing, exploits in edge devices'],['Persist','Long dwell time in IT and operational networks'],['Action','Wipers, disruption of control systems']],
+  tgt:['Rail traffic control','Grid operators','Logistics IT'],sig:['Intrusions in operator networks','Wiper malware','Coordinated outage without physical cause'],
+  inc:[['2015 and 2016','Power outages in Ukraine caused by cyber attacks','confirmed'],['2017','NotPetya hit logistics and ports worldwide','confirmed']],
+  rel:[['A12','amplified by']],g:'A2',conf:'High',upd:'11 Dec 2026'},
+ {id:'A12',n:'Pro-Russian hacktivists',aka:'NoName057(16) and similar',ty:'cyb',sp:'ns',chain:['Pro-Russian volunteers','Loose links to Russian state interests'],ideo:'Pro-Russian, anti-NATO',base:['Unknown, online',30.3,59.9],aoo:'Countries supporting Ukraine',dom:['rail','sea','air'],cap:2,int:4,tr:0,
+  sum:'Run denial-of-service attacks on government, transport and port websites. Noisy and quick to claim credit, but they rarely touch operational systems.',
+  mo:[['Action','Denial-of-service on public websites'],['Signal','Claims on Telegram right after political decisions']],
+  tgt:['Rail and port websites','Government portals'],sig:['Telegram claim with a target list','Websites down but operations normal'],
+  inc:[['2022 onwards','Repeated DDoS waves against Baltic, Nordic and Dutch sites','confirmed'],['Jul 2025','Europol-led action against NoName057(16) infrastructure','confirmed']],
+  rel:[['A11','amplifies']],g:'A2',conf:'High',upd:'11 Dec 2026'},
+ {id:'A13',n:'Ransomware groups',aka:'Criminal extortion groups',ty:'cri',sp:'ns',chain:['Criminal groups, often based in Russia'],ideo:'Money',base:['Unknown, online',37.62,55.75],aoo:'Worldwide',dom:['rail','sea','energy'],cap:3,int:2,tr:0,
+  sum:'Encrypt company networks and demand payment. Not aimed at the corridor, but an attack on a logistics firm or rail operator has the same effect on military transport.',
+  mo:[['Access','Stolen credentials, phishing'],['Action','Encryption and data theft'],['Cover','Leak site and ransom note']],
+  tgt:['Logistics companies','Port operators','IT suppliers'],sig:['Ransom note','Leak site post','IT outage at a supplier'],
+  inc:[],rel:[],g:'B2',conf:'Moderate',upd:'11 Dec 2026'},
+ {id:'A14',n:'Activists and protest groups',aka:'Climate, anti-war and port activists',ty:'civ',sp:'ns',chain:['Civil society groups'],ideo:'Climate, anti-militarism, labour causes',base:['Netherlands and Germany',4.9,52.37],aoo:'Ports, rail hubs, defence industry sites',dom:['sea','rail','land'],cap:2,int:2,tr:0,
+  sum:'Lawful protest that can still block a quay or a rail yard for hours. Not hostile, but relevant for timing of military loading.',
+  mo:[['Action','Blockades, lock-ons, occupation of sites'],['Signal','Announced online in advance']],
+  tgt:['Ports','Arms shipments','Rail yards'],sig:['Calls to action online','Registered demonstrations'],
+  inc:[],rel:[],g:'B2',conf:'Moderate',upd:'09 Dec 2026'},
+ {id:'A15',n:'Farmers and haulier protests',aka:'Border blockades',ty:'civ',sp:'ns',chain:['Farmer and transport associations'],ideo:'Economic grievances',base:['Eastern Poland',22.5,51.2],aoo:'Polish border crossings',dom:['land'],cap:2,int:1,tr:0,
+  sum:'Blockades of border crossings over economic disputes. Not hostile, but can be exploited by influence campaigns and can block corridor traffic for weeks.',
+  mo:[['Action','Lorry queues and road blockades at crossings']],
+  tgt:['Border crossings'],sig:['Union calls for action','Permits for demonstrations'],
+  inc:[['Nov 2023 to 2024','Polish hauliers and farmers blocked crossings with Ukraine for weeks','confirmed']],
+  rel:[['A06','may be exploited by']],g:'A2',conf:'High',upd:'09 Dec 2026'},
+ {id:'A16',n:'Insiders',aka:'Employees or contractors with access',ty:'unk',sp:'un',chain:['Unknown; may be recruited by any actor above'],ideo:'Grievance, money or coercion',base:['Inside the operator',4.4,51.95],aoo:'Any operator on the corridor',dom:['sea','rail','energy'],cap:3,int:2,tr:0,
+  sum:'People with legitimate access who misuse it. Rare but hard to detect, and often the missing link in sabotage that looks like a technical fault.',
+  mo:[['Access','Uses own badge and credentials'],['Action','Disables safety systems or leaks schedules']],
+  tgt:['Control rooms','Schedules of military shipments'],sig:['Access outside shift','Fault without technical cause'],
+  inc:[],rel:[['A04','may be recruited by']],g:'C3',conf:'Low',upd:'09 Dec 2026'}];
+const acById=id=>ACAT.find(a=>a.id===id);
+/* attribution per threat: [actor, probability %, intent, capability, MO match, opportunity (1-3), rationale, discriminating sign] */
+const ATTR={
+ T01:[['A01',50,2,2,3,3,'Matches the anchor-drag pattern of Eagle S: sanctioned tanker, slow speed over the cable, AIS gap.','Anchor chain out or anchor missing when the ship reaches port'],['A02',20,2,3,2,2,'Could use the tanker as cover or sit nearby to map the cable before or after.','A research vessel or submersible activity within 20 nm'],['A03',5,2,3,1,2,'Escort nearby gives protection but no sign of direct involvement.','Warship closes in when coast guard approaches']],
+ T02:[['A05',45,3,2,3,3,'Paid tasks naming this line and filming of military trains fit the proxy pattern.','Arrest or Telegram task text that names the line'],['A04',30,3,3,2,2,'Line carries military aid to the east; same planners as earlier Polish rail sabotage.','Explosives or professional tools rather than objects on the track'],['A16',5,1,2,1,2,'Damage to signalling cables could come from inside.','Fault inside a locked cabinet without forced entry']],
+ T03:[['A06',40,3,2,3,3,'Border pressure fits Belarusian state tools; timing around the exercise.','Surge or closure announced by Minsk first'],['A15',35,1,2,3,3,'Haulier protests have blocked crossings for weeks before.','Union call for action and registered protest'],['A05',5,2,1,1,2,'Proxies could stage a blockade, but no sign yet.','Unknown organisers with paid participants']],
+ T04:[['A09',40,2,2,3,3,'Night flights with several drones over Hohn and Schleswig match the 2025 wave.','Repeat flights on the same nights at several bases'],['A01',15,2,2,2,2,'Ship-launched drones are one hypothesis for the Danish and German waves.','Tanker or cargo ship loitering off the coast on the same nights'],['A10',25,1,1,2,3,'Some sightings are hobbyists or misidentified lights.','Single drone, daytime, lights on']],
+ T05:[['A08',80,2,3,3,3,'Interference pattern points to Kaliningrad; daily and well documented.','Interference peaks during announced exercises']],
+ T06:[['A05',25,3,2,2,2,'Proxies have been tasked against logistics in Western Europe.','Person filming the loading quay or a recruit arrested'],['A14',30,1,2,3,3,'Anti-war groups have targeted arms shipments in ports before.','Online call to block the quay'],['A16',10,1,2,2,3,'A port insider could leak schedules or disable a crane.','Schedule leak or crane fault without cause'],['A13',10,1,3,1,2,'A ransomware hit on the terminal IT would stop loading as well.','Terminal IT outage with ransom note']],
+ T07:[['A05',40,3,2,3,3,'Repeated visits and filming of the Oder bridges fit paid reconnaissance.','Same car or person seen on several days'],['A04',15,3,3,2,2,'The bridges are key nodes for military trains to the east.','Tasking found on a phone of an arrested recruit'],['A10',30,1,1,2,3,'Rail fans film these bridges often.','Videos posted openly online by known spotters']],
+ T08:[['A01',60,1,2,2,3,'Old tanker with weak maintenance; a failure is the most likely cause, deliberate or not.','Machinery fault confirmed by the crew or flag state'],['A03',5,1,3,1,2,'Naval units nearby could exploit a blockage.','Warship arrives quickly and refuses assistance offers']],
+ T09:[['A05',45,3,2,3,3,'Damaged fence and outages near Narva fit low-level sabotage by recruits.','Footprints or tools left, cash payment trail'],['A04',25,3,3,2,3,'Ida-Viru grid is strategic for Estonia after leaving the Russian grid.','Coordinated damage at several substations'],['A16',5,1,2,1,2,'Inside knowledge would explain the choice of substation.','Access logs outside shift']],
+ T10:[['A11',30,2,3,2,2,'Capability to hit rail control exists; would be a major escalation.','Intrusion in operational network, not only website'],['A12',30,3,1,3,3,'Hacktivists often claim attacks on Lithuanian rail.','Telegram claim and only websites down'],['A13',25,1,2,2,3,'Ransomware hits on transport firms are common.','Ransom note or leak site post'],['A16',5,1,2,1,2,'Insider could open the door for others.','Use of valid credentials from a known account']],
+ T11:[['A07',50,1,2,3,3,'Balloon waves from Belarus were smuggling, with cigarettes found.','Cigarettes recovered from landed balloons'],['A06',35,3,2,2,3,'Belarus tolerates or steers the launches as pressure.','Launches continue after smugglers are arrested']],
+ T12:[['A03',75,2,3,3,3,'Baltic Fleet corvettes now escort tankers openly.','Escort reacts to coast-guard approach'],['A01',15,2,2,2,3,'The tanker operators request or welcome the escort.','Tanker changes route to stay with the escort']],
+ T13:[['A05',15,2,2,1,2,'Kiel Canal is a chokepoint for the corridor; recruits could damage lock gear.','Signs of forced entry at the lock'],['A16',10,1,2,2,3,'An insider fault is possible at a complex lock.','Fault without technical cause'],['A11',5,2,3,1,1,'Lock control systems are a possible cyber target.','Anomaly in the lock control network']]};
+function attrOf(th){return (ATTR[th.id]||[]).map(r=>({a:acById(r[0]),p:r[1],f:[r[2],r[3],r[4],r[5]],why:r[6],sign:r[7]}))}
+function topActor(th){const L=attrOf(th);return L.length?L.slice().sort((a,b)=>b.p-a.p)[0]:null}
+function actorThreats(a){return THREATS.map(th=>{const r=(ATTR[th.id]||[]).find(x=>x[0]===a.id);return r?{th,p:r[1]}:null}).filter(Boolean).sort((x,y)=>y.p-x.p)}
+function actorRel(a,t){const L=actorThreats(a);return L.length?Math.max(...L.map(x=>tScore(x.th,t||0)*x.p/100)):0}
+function atyChip(a){const T=ATYPE[a.ty];return `<span class="aty" style="--a:${T[1]}">${T[0]}</span>`}
+function dots(n,mx){let h='';for(let i=1;i<=(mx||3);i++)h+=`<i class="${i<=n?'on':''}"></i>`;return `<span class="adots">${h}</span>`}
+function meter(n){return `<span class="amtr">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`}
+const AFACT=['Intent','Capability','MO match','Opportunity'];
+/* threat detail: possible actors */
+function possibleActorsHTML(th){const L=attrOf(th).sort((a,b)=>b.p-a.p);if(!L.length)return '';const unk=Math.max(0,100-L.reduce((s,x)=>s+x.p,0));
+ const pairs=[];L.forEach(x=>x.a.rel.forEach(([id,r])=>{if(L.some(y=>y.a.id===id)&&!pairs.some(p=>p[0]===id&&p[2]===x.a.id))pairs.push([x.a.id,r,id])}));
+ return `<div class="sec">Possible actors <em>${L.length} candidate${L.length>1?'s':''} · ${th.id}</em></div>
+ <div class="astk">${L.map(x=>`<i style="width:${x.p}%;background:${ATYPE[x.a.ty][1]}" title="${esc(x.a.n)} ${x.p}%"></i>`).join('')}${unk?`<i class="u" style="width:${unk}%" title="Other or no hostile actor ${unk}%"></i>`:''}</div>
+ ${pairs.length?`<p class="acomb">Can act together: ${pairs.map(p=>`<b>${esc(acById(p[0]).n)}</b> ${esc(p[1])} <b>${esc(acById(p[2]).n)}</b>`).join('; ')}.</p>`:''}
+ ${L.map(x=>`<div class="card acand" style="--a:${ATYPE[x.a.ty][1]}"><div class="ach"><b class="ap">${x.p}%</b><span class="m"><b>${esc(x.a.n)}</b><span>${ATYPE[x.a.ty][0]} · ${esc(ASPON[x.a.sp])} · ${x.a.g}</span></span><button class="aprof" data-actor="${x.a.id}">Profile ›</button></div>
+  <div class="afac">${AFACT.map((n,i)=>`<span>${n}${dots(x.f[i])}</span>`).join('')}</div><p>${esc(x.why)}</p><p class="asign"><span>Would point here:</span> ${esc(x.sign)}</p></div>`).join('')}
+ ${unk?`<div class="card acand u"><div class="ach"><b class="ap">${unk}%</b><span class="m"><b>Other actor, or no hostile actor</b><span>accident, technical fault or an actor not in the catalogue</span></span></div></div>`:''}
+ <p class="note">Percentages are analyst judgements for this demo, built from intent, capability, match with known modus operandi and opportunity. The full catalogue stays with Manukai; integrations receive the actor ID, name, grading and probability only.</p>`}
+/* actor profile (panel) */
+function actorHTML(a){const T=ATYPE[a.ty],L=actorThreats(a),rel=actorRel(a,S.t);
+ return `<div class="ahead" style="--a:${T[1]}"><div class="aeyebrow"><span class="kid">${a.id}</span>${atyChip(a)}<span class="grade ${a.g[0]}">${a.g}</span></div><h2 class="t" style="margin:6px 0 2px">${esc(a.n)}</h2><p class="sub" style="margin:0">${esc(a.aka)}</p></div>
+ <div class="bluf"><div class="eyebrow">Assessment</div><p>${esc(a.sum)}</p></div>
+ <div class="afacts">
+  <div><span>Sponsor</span><b>${a.chain.map(esc).join(' › ')}</b></div>
+  <div><span>Motivation</span><b>${esc(a.ideo)}</b></div>
+  <div><span>Home base</span><b>${esc(a.base[0])} ${a.base[0]!=='Unknown'&&a.ty!=='unk'?`<button class="mapic" data-afly="${a.base[1]},${a.base[2]}" title="Show on map">${ICON.map||'◎'}</button>`:''}</b></div>
+  <div><span>Area of operations</span><b>${esc(a.aoo)}</b></div>
+  <div><span>Domains</span><b class="adom">${a.dom.map(d=>DOM[d]?dic(d):'').join('')}</b></div>
+  <div><span>Activity</span><b>${a.tr>0?'↗ rising':a.tr<0?'↘ falling':'→ stable'}</b></div>
+  <div><span>Capability</span><b>${meter(a.cap)}</b></div>
+  <div><span>Intent against the corridor</span><b>${meter(a.int)}</b></div>
+  <div><span>Confidence</span><b>${esc(a.conf)} · ${a.g}</b></div>
+  <div><span>Last reviewed</span><b>${esc(a.upd)}</b></div></div>
+ <div class="sec">Linked threats on the corridor <em>${L.length}${rel?' · relevance '+fmt1(rel):''}</em></div>
+ ${L.length?`<div class="list">${L.map(({th,p})=>{const s=tScore(th,S.t);return `<button class="rk" data-go="th:${th.id}">${dic(th.d)}<span class="m"><b>${esc(th.t)}</b><span>${th.id} · ${p}% likely behind it</span></span><span class="sc"><b style="color:${rc(s)}">${fmt1(s)}</b></span></button>`}).join('')}</div>`:'<p class="muted small">No current threat on the corridor.</p>'}
+ <div class="sec">Modus operandi</div><div class="card amo">${a.mo.map(([ph,t])=>`<div><span>${esc(ph)}</span><p>${esc(t)}</p></div>`).join('')}</div>
+ <div class="sec">Typical targets</div><div class="atags">${a.tgt.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+ <div class="sec">Signatures <em>how to recognise them</em></div><div class="card"><ul class="bul">${a.sig.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
+ ${a.rel.length?`<div class="sec">Relations</div><div class="list">${a.rel.map(([id,r])=>{const b=acById(id);return `<button class="rk" data-actor="${id}"><span class="aty sm" style="--a:${ATYPE[b.ty][1]}">${b.id}</span><span class="m"><b>${esc(r.charAt(0).toUpperCase()+r.slice(1))} ${esc(b.n)}</b><span>${ATYPE[b.ty][0]} · ${esc(ASPON[b.sp])}</span></span></button>`}).join('')}</div>`:''}
+ ${a.inc.length?`<div class="sec">Known incidents <em>public reporting</em></div><div class="atl">${a.inc.map(([d,t,s])=>`<div><b>${esc(d)}</b><p>${esc(t)} <span class="pill ${s==='confirmed'?'real':'demo'}">${s}</span></p></div>`).join('')}</div>`:''}
+ <p class="note">Demo catalogue: profiles are simplified from public reporting and reviewed by an analyst. “Reported” means a public claim by a government or media, not a court finding.</p>`}
+/* catalogue view (full width, like the board) */
+S.agrp=LS('agrp','sp');S.aq='';S.asort=LS('asort','rel');
+function actorsViewHTML(){const q=S.aq.toLowerCase();let L=ACAT.filter(a=>(!S.domF||a.dom.includes(S.domF))&&(!q||(a.n+' '+a.aka+' '+a.chain.join(' ')+' '+a.mo.map(m=>m[1]).join(' ')+' '+a.id).toLowerCase().includes(q)));
+ const sf={rel:(x,y)=>actorRel(y,S.t)-actorRel(x,S.t),cap:(x,y)=>y.cap-x.cap||y.int-x.int,az:(x,y)=>x.n.localeCompare(y.n)}[S.asort];L=L.slice().sort(sf);
+ const groups=S.agrp==='sp'?Object.entries(ASPON).map(([k,n])=>({n,items:L.filter(a=>a.sp===k)})):S.agrp==='ty'?Object.entries(ATYPE).map(([k,t])=>({n:t[0],c:t[1],items:L.filter(a=>a.ty===k)})):[{n:'All actors',items:L}];
+ return `<div class="kbar"><b>Actor catalogue</b><span>${L.length} of ${ACAT.length} actors${S.domF?' · '+DOM[S.domF].n:''} · ${THREATS.filter(t=>ATTR[t.id]).length} threats linked</span><i class="tsp"></i><input id="aq" class="aqin" placeholder="Search actors, sponsors, methods" value="${esc(S.aq)}"><span class="klbl">Group</span>${seg('agrp',[['sp','Sponsor'],['ty','Type'],['none','None']],S.agrp)}<span class="klbl">Sort</span>${seg('asort',[['rel','Relevance'],['cap','Capability'],['az','A–Z']],S.asort)}</div>
+ <div class="acat">${groups.filter(g=>g.items.length).map(g=>`<section><header><b>${esc(g.n)}</b><em>${g.items.length}</em></header><div class="agrid">${g.items.map(actorCard).join('')}</div></section>`).join('')||'<p class="kempty">No actor matches</p>'}</div>`}
+function actorCard(a){const T=ATYPE[a.ty],L=actorThreats(a),rel=actorRel(a,S.t);
+ return `<button class="acard" data-actor="${a.id}" style="--a:${T[1]}"><div class="acth"><span class="kid">${a.id}</span>${atyChip(a)}<span class="grade ${a.g[0]}">${a.g}</span></div>
+ <b class="acn">${esc(a.n)}</b><span class="aca">${esc(a.aka)}</span>
+ <div class="acm"><span>Capability ${meter(a.cap)}</span><span>Intent ${meter(a.int)}</span><span>${a.tr>0?'↗ rising':a.tr<0?'↘ falling':'→ stable'}</span></div>
+ <div class="acb"><span>⌂ ${esc(a.base[0])}</span><span class="adom">${a.dom.map(d=>DOM[d]?dic(d):'').join('')}</span></div>
+ <div class="acl">${L.length?L.slice(0,4).map(({th,p})=>`<span style="--c:${rc(tScore(th,S.t))}">${th.id} <b>${p}%</b></span>`).join(''):'<span class="none">No linked threat now</span>'}${rel?`<em style="color:${rc(rel*1.6>10?10:rel*1.6)}">relevance ${fmt1(rel)}</em>`:''}</div></button>`}
+function bindActors(root){document.querySelectorAll('[data-acat]').forEach(b=>b.onclick=()=>setMode('actors'));(root||document).querySelectorAll('[data-actor]').forEach(b=>b.onclick=e=>{e.stopPropagation();openActor(b.dataset.actor)});
+ document.querySelectorAll('[data-afly]').forEach(b=>b.onclick=e=>{e.stopPropagation();const [x,y]=b.dataset.afly.split(',').map(Number);if(S.mode!=='map')setMode('map');setTimeout(()=>focus([x,y],6.5),60)})}
+function openActor(id){const a=acById(id);if(!a)return;if(S.view.length>8)S.view.splice(1,S.view.length-8);go({v:'actor',o:a})}
 
 /* ===== init ===== */
 $('#logoimg').src=LOGO_FULL;
