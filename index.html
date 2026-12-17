@@ -465,6 +465,11 @@ html,body{background:var(--deep)}
 .otoast{position:fixed;right:18px;top:calc(var(--th) + 12px);z-index:90;display:flex;gap:9px;align-items:center;max-width:380px;padding:10px 13px;border-radius:9px;background:#1b2838;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:12.5px;animation:otin .25s ease-out}
 @keyframes otin{from{transform:translateY(-8px);opacity:0}}
 .oban{display:flex;gap:9px;align-items:flex-start;margin:10px 0 2px;padding:9px 11px;border-radius:8px;background:rgba(95,168,255,.09);border:1px solid rgba(95,168,255,.35);font-size:12.5px;line-height:1.4;cursor:pointer}.oban .och{flex:none;margin-top:1px}
+/* alerts read/unread */
+.arow{display:flex;align-items:stretch;gap:0}.arow .row{flex:1;min-width:0}.rdt{flex:none;width:28px;display:grid;place-items:center;border-radius:6px}.rdt:hover{background:rgba(139,219,247,.08)}
+.rdot{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.6px solid #6f8299;box-sizing:border-box;vertical-align:-1px}.rdot.on{background:#8bdbf7;border-color:#8bdbf7;box-shadow:0 0 6px rgba(139,219,247,.6)}
+.arow.rd .row{opacity:.62}.arow.rd .row:hover{opacity:1}
+.ahd{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;font-size:11.5px;color:var(--muted)}.ahd span{display:flex;gap:6px;align-items:center}.ahd .rdot{margin-left:6px}.ahd button{font-size:12px;font-weight:700;color:var(--cyan);padding:3px 8px;border:1px solid rgba(139,219,247,.35);border-radius:6px}
 </style></head><body>
 <div id="app">
 <header id="top"><button id="logo" title="Reset view"><img id="logoimg" alt="Manukai"><i class="sep"></i><b>Birdseye</b></button>
@@ -1497,7 +1502,7 @@ function threatHTML(th){let h=threatHTML0(th);const ax=ALTX[th.cat]||ALTX.sab,a=
  <div class="sec">Cue a check</div><div class="cues">${Object.entries(CUE).map(([k,n])=>`<button data-cue="${th.id}:${k}">${n}</button>`).join('')}</div>
  ${logHTML(th.id)}
  <div class="cues" style="margin-top:12px"><button data-json="${th.id}">Export as JSON message</button></div>`;
- const ow=othersOn(th.id);const ban=ow.length?`<div class="oban" data-ojump="1">${ow.map(o=>ownChip(o,1)).join('')}<span><b>${esc(UNITS[ow[0].u][0])}${ow.length>1?' and others':''}</b> already ${ow.length>1?'work':'works'} on this: ${esc(ow[0].what.split(';')[0].toLowerCase())}, ${ago(ow[0].h)}. Coordinate before you task anything.</span></div>`:'';
+ const ow=othersOn(th.id);const ban=ow.length?`<div class="oban" data-ojump="1">${ow.map(o=>ownChip(o,1)).join('')}<span><b>${esc(UNITS[ow[0].u][0])}${ow.length>1?' and others':''}</b> already ${ow.length>1?'work':'works'} on this: ${esc(ow[0].what.split(';')[0].toLowerCase())}, ${ago2(ow[0].h)}. Coordinate before you task anything.</span></div>`:'';
  h=h.replace('<div class="sec">Assessment</div>',ban+'<div class="sec">Assessment</div>');
  return h.replace('<div class="sec">What would change our view</div>',extra+'<div class="sec">Signs to watch for</div>')}
 
@@ -1510,8 +1515,8 @@ function roleHTML(){const R=ROLES[S.role],H=Math.min(S.span,R.maxH);
   ${sec('act','Likely actors','actor objects')}<div class="cbody${S.col.act?' hid':''}"><div class="list">${acts.map(({a,s})=>`<button class="rk" data-go="th:${a.th[0]}"><span class="dic" style="--c:#f0474a">${ICON.flag}</span><span class="m"><b>${esc(a.n)}</b><span>${esc(a.aff)} · ${a.th.length} threat${a.th.length>1?'s':''} · ${a.g}</span></span><span class="sc"><b style="color:${rc(s)}">${fmt1(s)}</b></span></button>`).join('')}</div><p class="note">Actor objects only. The actor catalogue itself stays with Manukai.</p></div>`}
  if(S.role==='wo'){const top=curThreats().slice(0,4);
   return `${sec('sir','SIRs from the top threats','signs to watch for')}<div class="cbody${S.col.sir?' hid':''}"><div class="list">${top.map(({th,s})=>th.ind.slice(0,2).map((x,i)=>`<button class="row sir" data-go="th:${th.id}"><span class="sst ${sirState(th,i)}"></span><span class="m"><b>${esc(x)}</b><span>${th.id} · ${esc(th.t)} · <b style="display:inline;color:${rc(s)}">${fmt1(s)}</b></span></span></button>`).join('')).join('')}</div></div>${logHTML()}`}
- const al=alertsList();
- return `${sec('al','Alerts, last 24 h',al.length+' alerts')}<div class="cbody${S.col.al?' hid':''}"><div class="list">${al.slice(0,14).map(x=>`<button class="row" data-go="${x.th?'th:'+x.th.id:x.dr!=null?'dr:'+x.dr:'out:'+x.out}">${dic(x.d)}<span class="m"><b style="font-size:13px;font-weight:600">${esc(x.txt.length>120?x.txt.slice(0,118)+'…':x.txt)}</b><span>${ago(x.h+S.t)} · ${esc(x.src)}${x.th?' · '+x.th.id:''}</span></span><span class="grade ${x.g[0]}">${x.g}</span></button>`).join('')}</div></div>
+ const al=alertsList(),un=al.filter(x=>!isRead(x)).length;
+ return `${sec('al','Alerts, last 24 h',un+' unread of '+al.length)}<div class="cbody${S.col.al?' hid':''}">${alertRows(al,14)}</div>
  ${sec('sw','Signs to watch for','next '+H+' h')}<div class="cbody${S.col.sw?' hid':''}"><div class="list">${curThreats().slice(0,5).map(({th})=>th.ind.slice(0,2).map((x,i)=>`<div class="row sir"><span class="sst ${sirState(th,i)}"></span><span class="m"><b>${esc(x)}</b><span>${th.id} · ${esc(th.loc)}</span></span><span class="sbt"><button data-sir="${th.id}:${i}:seen">Seen</button><button data-sir="${th.id}:${i}:clear">Clear</button></span></div>`).join('')).join('')}</div></div>${logHTML()}`}
 function homeHTML(){const h=homeHTML0();const R=ROLES[S.role];
  const banner=`<div class="rolebar"><b>${R.n}</b><span>${R.lvl} · ${esc(R.desc)}</span></div>`;
@@ -1528,10 +1533,10 @@ function actWatch(){const H=S.hz,t0=S.t;let act=0,watch=0;const it=[];
  for(const th of THREATS){const p=peakOver(t=>tScore(th,t),t0,t0+H,6)[1];if(p>=6.5){act++;it.push(['th',th,p])}else if(p>=5)watch++}
  for(const x of infraAll()){const p=Math.max(assetR(x.k,x.o,t0),assetR(x.k,x.o,t0+H/2),assetR(x.k,x.o,t0+H));if(p>=6.5){act++;it.push(['as',x,p])}else if(p>=5)watch++}
  return {act,watch,it}}
-function updateKPI(){const o=overall(),c=rc(o.s),aw=actWatch(),al=alertsList().length;S._aw=aw;
+function updateKPI(){const o=overall(),c=rc(o.s),aw=actWatch(),al=alertsList().filter(x=>!isRead(x)).length;S._aw=aw;
  $('#cstat').innerHTML=`<b>${fmt1(o.s)}</b><span class="trd">${o.tr>.2?'↗':o.tr<-.2?'↘':'→'}</span><em>${rl(o.s)}</em>`;$('#cstat').style.cssText=`--c:${c};--ca:${tint(c,.16)}`;$('#cstat').title=`Corridor RiskScore: peak ${fmt1(o.s)} within the next ${S.hz} h (${tLabel(o.at)})`;
  $('#hz').innerHTML=[24,48,72].map(h=>`<button class="${S.hz===h?'on':''}" data-hz="${h}">${h}h</button>`).join('');
- $('#kpis').innerHTML=`<button class="tbk" data-kpi="act"><b style="color:var(--act)">${aw.act}</b>Act</button><button class="tbk" data-kpi="watch"><b style="color:var(--watch)">${aw.watch}</b>Watch</button><button class="tbk" data-kpi="alerts">${ICON.bell}<b style="color:var(--cyan)">${al}</b>Alerts</button>`;
+ $('#kpis').innerHTML=`<button class="tbk" data-kpi="act"><b style="color:var(--act)">${aw.act}</b>Act</button><button class="tbk" data-kpi="watch"><b style="color:var(--watch)">${aw.watch}</b>Watch</button><button class="tbk" data-kpi="alerts">${ICON.bell}<b style="color:${al?'var(--cyan)':'var(--muted)'}">${al}</b>${al?'Unread':'Alerts'}</button>`;
  document.querySelectorAll('[data-hz]').forEach(b=>b.onclick=()=>{S.hz=+b.dataset.hz;LSset('hz',S.hz);updateKPI()});
  document.querySelectorAll('[data-kpi]').forEach(b=>b.onclick=()=>{const k=b.dataset.kpi;S.view=[{v:'home'}];go({v:'list',l:k})});
  $('#roleBtn').innerHTML=`${ICON.user}<b>${ROLES[S.role].ab}</b><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg>`;
@@ -1540,7 +1545,7 @@ function listHTML(v){if(v.l==='act'||v.l==='watch'){const aw=S._aw||actWatch();c
   if(v.l==='watch'){const t0=S.t,H=S.hz;for(const th of THREATS){const p=peakOver(t=>tScore(th,t),t0,t0+H,6)[1];if(p>=5&&p<6.5)it.push(['th',th,p])}it.sort((a,b)=>b[2]-a[2])}
   INF=it.filter(x=>x[0]==='as').map(x=>x[1]);
   return `<h2 class="t">${v.l==='act'?'Act now':'Watch'}</h2><p class="sub">${v.l==='act'?'High or critical':'Elevated'} within the next ${S.hz} h</p><div class="list">${it.map(x=>x[0]==='th'?riskRow(x[1],x[2]):(()=>{const a=x[1],i=INF.indexOf(a),d=a.k==='choke'?(DOM[a.o[3]]?a.o[3]:'sea'):DOMOF[a.k]||'sea';return `<button class="rk" data-go="if:${i}">${dic(d)}<span class="m"><b>${esc(a.r.name)}</b><span>${TIER[a.k]}</span></span><span class="sc"><b style="color:${rc(x[2])}">${fmt1(x[2])}</b><span>${rl(x[2])}</span></span></button>`})()).join('')}</div>${v.l==='watch'?'<p class="note">Assets in the Watch band are listed in the Infra tab.</p>':''}`}
- if(v.l==='alerts'){const al=alertsList();return `<h2 class="t">Alerts</h2><p class="sub">Last 24 hours, newest first, graded on the NATO scale</p><div class="list">${al.map(x=>`<button class="row" data-go="${x.th?'th:'+x.th.id:x.dr!=null?'dr:'+x.dr:'out:'+x.out}">${dic(x.d)}<span class="m"><b style="font-size:13px;font-weight:600">${esc(x.txt)}</b><span>${ago(x.h+S.t)} · ${esc(x.src)}</span></span><span class="grade ${x.g[0]}">${x.g}</span></button>`).join('')}</div>`}
+ if(v.l==='alerts'){const al=alertsList(),un=al.filter(x=>!isRead(x)).length;return `<h2 class="t">Alerts</h2><p class="sub">Last 24 hours, newest first, graded on the NATO scale · ${un} unread</p><div class="ahd"><span><i class="rdot on"></i>unread <i class="rdot"></i>read</span>${un?'<button data-aall="1">Mark all read</button>':''}</div>${alertRows(al)}`}
  return listHTML0(v)}
 
 /* --- popovers: role, settings --- */
@@ -1558,13 +1563,13 @@ function setMenu(){const p=pop('setpop',`<div class="poph">Display</div>${seg('d
  <div class="poph">User view</div>${seg('srole',Object.entries(ROLES).map(([k,r])=>[k,r.n]),S.role)}
  <div class="poph">Region shading</div>${seg('sshade',[['none','None'],['country','Countries'],['tension','Tension']],S.shade)}
  <div class="poph">Infrastructure colour</div>${seg('sinfra',[['type','By type'],['risk','By RiskScore']],S.infra)}
- <div class="poph">Demo</div><div class="seg2"><button data-sreset="log">Clear assessment log</button><button data-sreset="view">Reset view</button></div><div class="seg2" style="margin-top:6px"><button data-spick="1">Another unit picks up an item</button><button data-sreset="own">Reset claims</button></div><p class="popn">Settings are stored on this device.</p>`,$('#setBtn'));
+ <div class="poph">Demo</div><div class="seg2"><button data-sreset="log">Clear assessment log</button><button data-sreset="view">Reset view</button></div><div class="seg2" style="margin-top:6px"><button data-spick="1">Another unit picks up an item</button><button data-sreset="own">Reset claims</button><button data-sreset="read">Mark alerts unread</button></div><p class="popn">Settings are stored on this device.</p>`,$('#setBtn'));
  p.querySelectorAll('[data-dsp]').forEach(b=>b.onclick=()=>{S.disp=b.dataset.dsp;LSset('disp',S.disp);applyDisp();setMenu()});
  p.querySelectorAll('[data-srole]').forEach(b=>b.onclick=()=>{setRole(b.dataset.srole);setMenu()});
  p.querySelectorAll('[data-sshade]').forEach(b=>b.onclick=()=>{S.shade=b.dataset.sshade;renderLayers();renderLegend();draw();setMenu()});
  p.querySelectorAll('[data-sinfra]').forEach(b=>b.onclick=()=>{S.infra=b.dataset.sinfra;renderLayers();renderLegend();draw();setMenu()});
  p.querySelectorAll('[data-spick]').forEach(b=>b.onclick=()=>{closePops();simPickup()});
- p.querySelectorAll('[data-sreset]').forEach(b=>b.onclick=()=>{if(b.dataset.sreset==='own'){S.own={};S.mine={};LSset('own',{});LSset('mine',{});for(const k in OWN0)OWN0[k].forEach(o=>delete o.co);render();return}if(b.dataset.sreset==='log'){S.log=[];S.alt={};LSset('log',[]);LSset('alt',{});for(const k in SIRST)delete SIRST[k];render()}else{closePops();home();fit(HOME,true)}})}
+ p.querySelectorAll('[data-sreset]').forEach(b=>b.onclick=()=>{if(b.dataset.sreset==='read'){S.read={};LSset('read',{});render();return}if(b.dataset.sreset==='own'){S.own={};S.mine={};LSset('own',{});LSset('mine',{});for(const k in OWN0)OWN0[k].forEach(o=>delete o.co);render();return}if(b.dataset.sreset==='log'){S.log=[];S.alt={};LSset('log',[]);LSset('alt',{});for(const k in SIRST)delete SIRST[k];render()}else{closePops();home();fit(HOME,true)}})}
 
 /* --- search (Cmd+K) --- */
 function searchItems(){const it=[];THREATS.forEach(t=>it.push([t.id+' '+t.t,t.loc,'Threat',()=>go({v:'threat',o:t},0,1)]));
@@ -1603,7 +1608,7 @@ function renderRail(){const ks=LAYERS.flatMap(g=>g.it);const allOn=ks.every(i=>S
 
 /* --- extra bindings after each render --- */
 function bind(){bind0();
- document.querySelectorAll('[data-cue]').forEach(b=>b.onclick=()=>{const [id,k]=b.dataset.cue.split(':');cueGuard(thById(id),k)});bindOwn();
+ document.querySelectorAll('[data-cue]').forEach(b=>b.onclick=()=>{const [id,k]=b.dataset.cue.split(':');cueGuard(thById(id),k)});bindOwn();bindAlerts();
  document.querySelectorAll('[data-fb]').forEach(b=>b.onclick=()=>{const [id,v]=b.dataset.fb.split(':');const e=S.log.find(x=>String(x.id)===id);if(e){e.fb=v;LSset('log',S.log);render()}});
  document.querySelectorAll('[data-sir]').forEach(b=>b.onclick=e=>{e.stopPropagation();const [id,i,v]=b.dataset.sir.split(':');SIRST[id+':'+i]=v;render()});
  document.querySelectorAll('[data-json]').forEach(b=>b.onclick=()=>{const th=thById(b.dataset.json);const js=JSON.stringify(threatJSON(th),null,2);
@@ -1633,7 +1638,7 @@ function cardHTML(x){const th=x.th,c=rc(x.s),st=stageOf(th),ind=th.ind[0],ss=sir
  <div class="kt">${esc(th.t)}</div><div class="kl">${esc(th.loc)}</div>
  <div class="kmeta"><span>Peak <b style="color:${rc(x.pk[1])}">${fmt1(x.pk[1])}</b> ${x.pk[0]-S.t<1?'now':tLabel(x.pk[0]-S.t)}</span><span>${th.lik}</span><span class="grade ${th.g[0]}">${th.g}</span></div>
  <div class="kind"><span class="sst ${ss}"></span>${esc(ind)}</div>
- ${act?`<div class="kact">${esc(act.n)}</div>`:''}${ow.length||me?`<div class="kown">${me?'<span class="och me"><i>YOU</i></span>':''}${ow.map(o=>ownChip(o,1)).join('')}<span>${ow.length?esc(ow[0].what.split(';')[0])+' · '+ago(ow[0].h):'You are on it'}</span></div>`:''}${last?`<div class="klog">${last.st==='tasked'?'⏳ '+esc(CUE[last.k])+' tasked':'✓ '+esc(CUE[last.k])+': '+(last.eff==='supports'?'supports':last.eff==='weakens'?'weakens':'mixed')}</div>`:''}
+ ${act?`<div class="kact">${esc(act.n)}</div>`:''}${ow.length||me?`<div class="kown">${me?'<span class="och me"><i>YOU</i></span>':''}${ow.map(o=>ownChip(o,1)).join('')}<span>${ow.length?esc(ow[0].what.split(';')[0])+' · '+ago2(ow[0].h):'You are on it'}</span></div>`:''}${last?`<div class="klog">${last.st==='tasked'?'⏳ '+esc(CUE[last.k])+' tasked':'✓ '+esc(CUE[last.k])+': '+(last.eff==='supports'?'supports':last.eff==='weakens'?'weakens':'mixed')}</div>`:''}
  <div class="kft">${S.grp==='flow'?`<select data-kst="${th.id}">${STAGES.map(([k,n])=>`<option value="${k}"${k===st?' selected':''}>${n}</option>`).join('')}</select>`:`<span class="kstg">${STAGES.find(s=>s[0]===st)[1]}</span>`}<button data-mine="${th.id}" title="${me?'Release your claim':'Show other units you are working on this'}">${me?'Release':'Claim'}</button><button data-kcue="${th.id}" title="Cue a SAR check">Cue</button><button data-kopen="${th.id}" title="Open details">Open</button></div></div>`}
 function renderBoard(){const b=$('#board');if(!b)return;if(S.mode!=='board'){b.style.display='none';return}b.style.display='flex';const cols=boardCols();const n=cols.reduce((a,c)=>a+c.items.length,0);
  b.innerHTML=`<div class="kbar"><b>Threat board</b><span>${n} threats${S.domF?' · '+DOM[S.domF].n:''} · ${S.t?'at '+tLabel(S.t):'now'} · ${THREATS.filter(t=>othersOn(t.id).length).length} being worked on by other units</span><i class="tsp"></i><span class="klbl">Group by</span>${seg('kgrp',[['flow','Workflow'],['own','Who is on it'],['band','Risk band'],['time','Time to peak'],['dom','Domain']],S.grp)}</div>
@@ -1654,13 +1659,13 @@ const OWN0={T01:[{u:'navy',h:3,what:'Assessing; SAR satellite pass tasked',cue:'
  T06:[{u:'mp',h:1,what:'Patrol on site at the loading quay',who:'Team Rotterdam'}],T07:[{u:'army',h:2,what:'UAS overflight of the bridges tasked',cue:'uas',due:1,who:'G2 duty analyst'}],T12:[{u:'ee',h:6,what:'Monitoring escort with a patrol vessel',cue:'part',who:'Navy OPS Tallinn'}]};
 S.own=LS('own',{});S.mine=LS('mine',{});
 function othersOn(id){return (OWN0[id]||[]).concat(S.own[id]||[])}
-function ago(h){return h<1?'just now':h<24?Math.round(h)+' h ago':Math.round(h/24)+' d ago'}
+function ago2(h){return h<1?'just now':h<24?Math.round(h)+' h ago':Math.round(h/24)+' d ago'}
 function ownChip(o,short){const U=UNITS[o.u];return `<span class="och" style="--u:${U[3]}" title="${esc(U[0]+' · '+U[1]+': '+o.what)}"><i>${U[2]}</i>${short?'':esc(U[0])}</span>`}
 function ownHTML(th){const L=othersOn(th.id),me=S.mine[th.id];
  return `<div class="sec">Who is working on this <em>${L.length?L.length+' other unit'+(L.length>1?'s':''):'no other unit'}</em></div>
- ${L.map((o,i)=>{const U=UNITS[o.u];return `<div class="card own"><div class="ownh">${ownChip(o,1)}<b>${esc(U[0])} · ${esc(U[1])}</b><span>since ${ago(o.h)}</span></div><p>${esc(o.what)}${o.due?` · result expected in about ${o.due} h`:''}</p><p class="muted small">Point of contact: ${esc(o.who)} (demo)</p>
+ ${L.map((o,i)=>{const U=UNITS[o.u];return `<div class="card own"><div class="ownh">${ownChip(o,1)}<b>${esc(U[0])} · ${esc(U[1])}</b><span>since ${ago2(o.h)}</span></div><p>${esc(o.what)}${o.due?` · result expected in about ${o.due} h`:''}</p><p class="muted small">Point of contact: ${esc(o.who)} (demo)</p>
   <div class="agr">${o.co?'<span class="pill ok">Coordination request sent, they see you are on it too</span>':`<button data-oco="${th.id}:${i}">Coordinate</button>${o.cue?`<button data-osh="${th.id}:${i}">Ask for their ${esc(CUE[o.cue])} result</button>`:''}`}</div></div>`}).join('')}
- <div class="card own mine"><div class="ownh"><span class="och me"><i>YOU</i></span><b>${me?'You are working on this':'Not claimed by you'}</b>${me?`<span>since ${ago((Date.now()-me)/3600e3)}</span>`:''}</div>
+ <div class="card own mine"><div class="ownh"><span class="och me"><i>YOU</i></span><b>${me?'You are working on this':'Not claimed by you'}</b>${me?`<span>since ${ago2((Date.now()-me)/3600e3)}</span>`:''}</div>
  <p class="muted small">${me?'Other units see your claim, so they do not start the same work.':L.length?'Check with the units above before you start, to avoid double work.':'Claim it so other units see that you have it.'}</p>
  <div class="agr"><button data-mine="${th.id}">${me?'Release':'I am on it'}</button></div></div>`}
 function bindOwn(){document.querySelectorAll('[data-ojump]').forEach(b=>b.onclick=()=>{const t=document.querySelector('.card.own');t&&t.scrollIntoView({behavior:'smooth',block:'center'})});document.querySelectorAll('[data-mine]').forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.mine;if(S.mine[id])delete S.mine[id];else S.mine[id]=Date.now();LSset('mine',S.mine);render()});
@@ -1671,13 +1676,24 @@ function shareCue(th,o){const U=UNITS[o.u];S.log.unshift({id:Date.now(),ts:Date.
   S.alt[th.id]=n;e.st='done';e.txt='Shared by '+U[0]+': '+txt;e.eff=eff;e.alt=n;LSset('alt',S.alt);LSset('log',S.log);render()},1800)}
 /* cue guard: warn when another unit already runs the same check */
 function cueGuard(th,k,after){const o=othersOn(th.id).find(x=>x.cue===k);if(!o){runCue(th,k);after&&after();return}const U=UNITS[o.u];
- showModal('Already in progress',`<p style="margin:0 0 8px">${ownChip(o,1)} <b>${esc(U[0])} · ${esc(U[1])}</b> already tasked a <b>${esc(CUE[k])}</b> on ${th.id} ${ago(o.h)}${o.due?`; result expected in about ${o.due} h`:''}.</p><p class="muted small" style="margin:0 0 12px">Asking for their result avoids a second tasking of the same sensor.</p>
+ showModal('Already in progress',`<p style="margin:0 0 8px">${ownChip(o,1)} <b>${esc(U[0])} · ${esc(U[1])}</b> already tasked a <b>${esc(CUE[k])}</b> on ${th.id} ${ago2(o.h)}${o.due?`; result expected in about ${o.due} h`:''}.</p><p class="muted small" style="margin:0 0 12px">Asking for their result avoids a second tasking of the same sensor.</p>
  <div class="cues"><button id="gShare">Ask for their result</button><button id="gAny" style="opacity:.75">Cue anyway</button></div>`);
  $('#gShare').onclick=()=>{$('#modal').style.display='none';shareCue(th,o);after&&after()};$('#gAny').onclick=()=>{$('#modal').style.display='none';runCue(th,k);after&&after()}}
 /* demo: another unit picks up an item */
 function simPickup(){const free=THREATS.filter(t=>!othersOn(t.id).length).sort((a,b)=>tScore(b,0)-tScore(a,0));const th=free[0];if(!th)return;const u={sea:'navy',air:'air',rail:'army',land:'army',energy:'mp'}[th.d]||'army';
  (S.own[th.id]=S.own[th.id]||[]).push({u,h:0,what:'Started an assessment',who:'Duty officer'});LSset('own',S.own);render();
  const t=document.createElement('div');t.className='otoast';t.innerHTML=`${ownChip({u},1)}<span><b>${esc(UNITS[u][0])}</b> started working on ${th.id}: ${esc(th.t)}</span>`;document.body.appendChild(t);setTimeout(()=>t.remove(),6000)}
+
+/* ===== Alerts read / unread ===== */
+S.read=LS('read',{});
+function alKey(x){return (x.th?x.th.id:x.dr!=null?'D'+x.dr:'O'+x.out)+'|'+x.txt.slice(0,48)}
+function isRead(x){return !!S.read[alKey(x)]}
+function setRead(k,v){if(v)S.read[k]=Date.now();else delete S.read[k];LSset('read',S.read)}
+function alertRows(al,lim){return `<div class="list">${al.slice(0,lim||al.length).map(x=>{const k=alKey(x),r=isRead(x);
+ return `<div class="arow${r?' rd':''}"><button class="rdt" data-ard="${esc(k)}" title="${r?'Read. Click to mark as unread':'Unread. Click to mark as read'}" aria-label="${r?'Mark as unread':'Mark as read'}"><i class="rdot${r?'':' on'}"></i></button><button class="row" data-aread="${esc(k)}" data-go="${x.th?'th:'+x.th.id:x.dr!=null?'dr:'+x.dr:'out:'+x.out}">${dic(x.d)}<span class="m"><b style="font-size:13px;font-weight:${r?500:650}">${esc(x.txt.length>140?x.txt.slice(0,138)+'…':x.txt)}</b><span>${ago(x.h+S.t)} · ${esc(x.src)}${x.th?' · '+x.th.id:''}</span></span><span class="grade ${x.g[0]}">${x.g}</span></button></div>`}).join('')}</div>`}
+function bindAlerts(){document.querySelectorAll('[data-ard]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.ard;setRead(k,!S.read[k]);render()});
+ document.querySelectorAll('[data-aread]').forEach(b=>b.addEventListener('click',()=>{setRead(b.dataset.aread,1);updateKPI()},true));
+ document.querySelectorAll('[data-aall]').forEach(b=>b.onclick=()=>{alertsList().forEach(x=>S.read[alKey(x)]=Date.now());LSset('read',S.read);render()})}
 
 /* ===== init ===== */
 $('#logoimg').src=LOGO_FULL;
