@@ -388,7 +388,7 @@ html,body{background:var(--deep)}
 .d-mini{--pw:300px;--th:52px}
 .d-mini #top,.d-mini #panel>*,.d-mini #timebar,.d-mini #layers,.d-mini #legend,.d-mini #presets,.d-mini #zoom,.d-mini .pop,.d-mini #tip{zoom:.86}
 .d-mini .client span,.d-mini .clsf,.d-mini #logo .sep,.d-mini #logo b{display:none}
-.d-mini .tbk{padding:0 6px}.d-mini #presets button:nth-child(n+4){display:none}
+.d-mini .tbk{padding:0 6px}
 .d-mini .tlside{min-width:96px}
 #presets,#zoom,#layers,#legend{background:rgba(20,30,43,.95);border-color:var(--line)}
 #presets button.on{background:rgba(139,219,247,.16)}
@@ -451,6 +451,10 @@ html,body{background:var(--deep)}
 #tip{background:rgba(20,30,43,.97)}
 #tip.dock{max-width:280px;border-color:rgba(139,219,247,.25)}
 .d-big #tip,.d-mini #tip{zoom:1}
+
+#presets{max-width:calc(100% - 330px);overflow-x:auto;scrollbar-width:none}#presets::-webkit-scrollbar{display:none}#presets button{flex:none;padding:0 9px}
+#layers.closed~#presets,.lclosed #presets{max-width:calc(100% - 90px)}
+#presets button{font-size:12.5px;padding:0 8px}
 </style></head><body>
 <div id="app">
 <header id="top"><button id="logo" title="Reset view"><img id="logoimg" alt="Manukai"><i class="sep"></i><b>Birdseye</b></button>
@@ -857,7 +861,7 @@ const CLAB=[['NETHERLANDS',5.6,52.4],['GERMANY',10.4,52.3],['DENMARK',9.2,56.1],
 const SEAS=[['North Sea',4.6,55.6],['Baltic Sea',18.4,56.5],['Gulf of Finland',26.6,60.15],['Gulf of Riga',23.35,57.6],['Kattegat',11.6,56.85],['Skagerrak',8.8,58.0],['Gulf of Bothnia',20.2,61.7],['Bornholm Basin',15.6,55.55]];
 const BOUNDS={x0:mx(-5.5),x1:mx(43),y0:my(66),y1:my(46.8)};let TB=120,UIK=1;function tbH(){const e=document.getElementById('timebar');return e?e.getBoundingClientRect().height/UIK:120}
 const HOME=[2.9,50.6,31.0,61.3];
-const PRESETS=[['Corridor',HOME],['North Sea',[2.5,51.3,10.5,55.8]],['Danish Straits',[8.3,53.6,15.2,57.9]],['Central Baltic',[13.5,53.9,23.5,59.0]],['Suwałki Gap',[19.5,52.6,27.0,56.2]],['Gulf of Finland',[21.5,58.4,30.6,61.0]]];
+const PRESETS=[['Corridor',HOME],['Rhine–Oder',[4.0,50.8,15.5,53.9]],['Poland',[14.0,50.6,24.2,54.9]],['Suwałki',[19.5,52.6,27.0,56.2]],['Baltics',[20.5,53.8,28.6,59.8]],['North Sea',[2.5,51.3,10.5,55.8]],['Straits',[8.3,53.6,15.2,57.9]],['Baltic Sea',[13.5,53.9,23.5,59.0]],['Gulf of Finland',[21.5,58.4,30.6,61.0]]];
 
 /* ===== scenario at time t ===== */
 function tScore0(th,t){const f=th.f,i=Math.min(2,Math.floor(t/24)),u=(t-24*i)/24;return lerp(f[i],f[i+1],clamp(u,0,1))}
