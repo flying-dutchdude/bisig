@@ -382,9 +382,9 @@ html,body{background:var(--deep)}
 .rb svg{width:18px;height:18px}.rb.all{font:800 10px/1 var(--ui);letter-spacing:.06em;color:var(--ink2);opacity:1}.rb.all.on{color:var(--cyan)}
 .rb[data-ropen]{opacity:1;color:var(--ink2)}.rsep{width:24px;height:1px;background:var(--line);margin:3px 0}
 /* display modes */
-.d-big{--pw:420px;--th:70px}
-.d-big #top,.d-big #panel>*,.d-big #timebar,.d-big #layers,.d-big #legend,.d-big #presets,.d-big #zoom,.d-big .pop,.d-big #tip,.d-big #modal .mbox{zoom:1.25}
-.d-big #legend{bottom:180px}.d-big #scale{bottom:188px}
+.d-big{--pw:360px;--th:52px}
+.d-big #top,.d-big #panel>*,.d-big #timebar,.d-big #layers,.d-big #legend,.d-big #presets,.d-big #zoom,.d-big .pop,.d-big #tip,.d-big #modal .mbox{zoom:.85}
+.d-big #legend{bottom:124px}.d-big #scale{bottom:130px}
 .d-mini{--pw:300px;--th:52px}
 .d-mini #top,.d-mini #panel>*,.d-mini #timebar,.d-mini #layers,.d-mini #legend,.d-mini #presets,.d-mini #zoom,.d-mini .pop,.d-mini #tip{zoom:.86}
 .d-mini .client span,.d-mini .clsf,.d-mini #logo .sep,.d-mini #logo b{display:none}
@@ -420,7 +420,7 @@ html,body{background:var(--deep)}
 .kft{display:flex;gap:5px;margin-top:8px}.kft select{flex:1;height:26px;border-radius:6px;border:1px solid var(--line);background:#101925;color:var(--ink2);font:12px var(--ui);padding:0 4px}
 .kft button{height:26px;padding:0 9px;border-radius:6px;border:1px solid var(--line);font-size:12px;font-weight:650;color:var(--ink2)}.kft button:hover{color:#fff;border-color:var(--cyan)}
 .kstg{flex:1;font-size:11.5px;color:var(--ink3);align-self:center}
-.d-big #board{zoom:1.25;bottom:132px}.d-mini #board{zoom:.86}.d-mini .kcol{min-width:200px}
+.d-big #board{zoom:.85;bottom:132px}.d-mini #board{zoom:.86}.d-mini .kcol{min-width:200px}
 .kcol{min-width:188px}.kbar .seg2 button{white-space:nowrap}.d-mini .kcol{min-width:170px}
 .kft select{min-width:70px}
 /* rail: fixed head, scrolling body, centred icons */
@@ -434,6 +434,19 @@ html,body{background:var(--deep)}
 .rsw{width:20px;height:20px;display:flex;align-items:center;justify-content:center}
 .rsw svg{display:block;width:auto;height:auto;max-width:20px;max-height:20px}
 .rsep{display:block;width:24px;height:1px;background:var(--line);margin:4px auto}
+
+/* board full width: panel becomes a vertical domain bar, details open as a drawer */
+.m-board #app{grid-template-columns:78px 1fr}
+.m-board #panel{overflow:visible}
+.m-board #phead,.m-board #pbody{display:none}
+.m-board #dsw{border-bottom:0;height:100%}
+.m-board .dstrip{flex-direction:column;gap:4px;padding:8px 6px}
+.m-board .dsb{flex:none;padding:8px 2px 7px}
+.m-board.m-detail #panel{position:fixed;left:78px;top:var(--th);bottom:0;width:420px;z-index:40;background:var(--bg);border-right:1px solid var(--line);box-shadow:16px 0 40px rgba(0,0,0,.45);display:flex;flex-direction:column}
+.m-board.m-detail #dsw{display:none}
+.m-board.m-detail #phead{display:flex}.m-board.m-detail #pbody{display:block;flex:1;overflow-y:auto}
+.d-big.m-board #app,.d-big .m-board #app{grid-template-columns:70px 1fr}
+#mapwrap{grid-column:2;grid-row:2}#panel{grid-column:1;grid-row:2}
 </style></head><body>
 <div id="app">
 <header id="top"><button id="logo" title="Reset view"><img id="logoimg" alt="Manukai"><i class="sep"></i><b>Birdseye</b></button>
@@ -887,7 +900,7 @@ function RMr(){return S.infra==='risk'}
 function riskLinesG(k,list,filt,wBase,dash){const hl=o=>S.hover&&S.hover.o===o||S.sel&&S.sel.o===o;const B={};for(const p of list){if(filt&&!filt(p))continue;if(!vis(p.bb))continue;const R=infraRisk(k,p).R;const b=R>=8?8:R>=6.5?6.5:R>=5?5:R>=3.5?3.5:0;(B[b]=B[b]||[]).push(p)}
  for(const b of [0,3.5,5,6.5,8]){const L=B[b];if(!L)continue;ctx.beginPath();for(const p of L)pathArr(p.a);ctx.strokeStyle=b>=5?tint(rc(b+.01),.92):b>=3.5?tint(rc(b+.01),.45):'rgba(150,170,195,.22)';ctx.lineWidth=wBase+(b>=6.5?1.1:b>=5?.5:0);ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([])}
  for(const p of list)if(hl(p)){ctx.beginPath();pathArr(p.a);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke()}}
-function drawNow(){
+function drawNow(){if(S.mode==='board'||!(W>0&&H>0)||!isFinite(V.z))return;
  ctx.setTransform(DPR*UIK,0,0,DPR*UIK,0,0);const z=V.z;
  const u0=s2u(0,0),u1=s2u(W,H);VB=[u0[0],u0[1],u1[0],u1[1]];
  ctx.fillStyle='#112030';ctx.fillRect(0,0,W,H);
@@ -1059,7 +1072,7 @@ function openHit(h){const o=h.o;
  default:return go({v:'feature',h})}}
 
 /* ===== panel ===== */
-function go(v,replace,fly){if(replace)S.view[S.view.length-1]=v;else S.view.push(v);render(true);if(fly)flyTo(v)}
+function go(v,replace,fly){if(replace)S.view[S.view.length-1]=v;else S.view.push(v);render(true);if(fly&&S.mode!=='board')flyTo(v)}
 function flyTo(v){let c=null,z=7.5;
  if(v.v==='threat')c=v.o.c;else if(v.v==='ship'){c=shipPos(v.o,S.t);z=8}else if(v.v==='region'){c=v.o.c;z=7}
  else if(v.v==='country'){const ct=G.ctry.find(x=>x.cc===v.cc);if(ct){let x0=1,y0=1,x1=0,y1=0;for(const b of ct.bb){if(b[2]-b[0]>.002||ct.bb.length===1){x0=Math.min(x0,b[0]);y0=Math.min(y0,b[1]);x1=Math.max(x1,b[2]);y1=Math.max(y1,b[3])}}
@@ -1512,7 +1525,7 @@ function listHTML(v){if(v.l==='act'||v.l==='watch'){const aw=S._aw||actWatch();c
 /* --- popovers: role, settings --- */
 S.disp=LS('disp','auto');
 function dispMode(){if(S.disp!=='auto')return S.disp;const w=innerWidth;return w>=1900?'big':w<=1180?'mini':'laptop'}
-function applyDisp(){const m=dispMode();document.documentElement.className='d-'+m;UIK=m==='big'?1.3:m==='mini'?.92:1;setTimeout(()=>{resize();},30)}
+function applyDisp(){const m=dispMode();document.documentElement.className='d-'+m;UIK=m==='big'?.9:m==='mini'?.92:1;setTimeout(()=>{resize();},30)}
 function pop(id,html,anchor){closePops();const p=document.createElement('div');p.id=id;p.className='pop';p.innerHTML=html;document.body.appendChild(p);const r=anchor.getBoundingClientRect();p.style.top=(r.bottom+8)+'px';p.style.right=Math.max(8,innerWidth-r.right)+'px';setTimeout(()=>document.addEventListener('pointerdown',outPop),0);return p}
 function outPop(e){if(!e.target.closest('.pop')&&!e.target.closest('#roleBtn')&&!e.target.closest('#setBtn'))closePops()}
 function closePops(){document.querySelectorAll('.pop').forEach(p=>p.remove());document.removeEventListener('pointerdown',outPop)}
@@ -1577,7 +1590,7 @@ function bind(){bind0();
   $('#jdl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([js],{type:'application/json'}));a.download=th.id+'-assessment.json';a.click()}});
  document.querySelectorAll('[data-dsf]').forEach(b=>b.onclick=()=>{S.domF=b.dataset.dsf||null;render();draw()});
  updateKPI()}
-function render(anim){render0(anim);if(S.mode==='board')renderBoard();$('#dsw').innerHTML=domStrip();document.querySelectorAll('[data-dsf]').forEach(b=>b.onclick=()=>{S.domF=b.dataset.dsf||null;render();draw()})}
+function render(anim){render0(anim);document.body.classList.toggle('m-detail',S.view.length>1);if(S.mode==='board')renderBoard();$('#dsw').innerHTML=domStrip();document.querySelectorAll('[data-dsf]').forEach(b=>b.onclick=()=>{S.domF=b.dataset.dsf||null;render();draw()})}
 
 /* ===== Board view (kanban, no map) ===== */
 S.mode=LS('mode','map');S.grp=LS('grp','flow');S.stage=LS('stage',{});
@@ -1608,7 +1621,7 @@ function renderBoard(){const b=$('#board');if(!b)return;if(S.mode!=='board'){b.s
  b.querySelectorAll('[data-kc]').forEach(x=>{x.ondragstart=e=>{e.dataTransfer.setData('text/plain',x.dataset.kc);x.classList.add('drag')};x.ondragend=()=>x.classList.remove('drag')});
  if(S.grp==='flow')b.querySelectorAll('[data-kcol]').forEach(col=>{col.ondragover=e=>{e.preventDefault();col.classList.add('over')};col.ondragleave=()=>col.classList.remove('over');col.ondrop=e=>{e.preventDefault();col.classList.remove('over');const id=e.dataTransfer.getData('text/plain');if(id)setStage(id,col.dataset.kcol)}})}
 function setMode(m){S.mode=m;LSset('mode',m);document.body.classList.toggle('m-board',m==='board');$('#modeSeg').innerHTML=[['map','Map'],['board','Board']].map(([k,n])=>`<button class="${S.mode===k?'on':''}" data-mode="${k}">${n}</button>`).join('');
- document.querySelectorAll('[data-mode]').forEach(x=>x.onclick=()=>setMode(x.dataset.mode));renderBoard();if(m==='map'){resize()}}
+ document.querySelectorAll('[data-mode]').forEach(x=>x.onclick=()=>setMode(x.dataset.mode));if(m==='board'){S.view=[{v:'home'}];render()}renderBoard();setTimeout(resize,30)}
 
 /* ===== init ===== */
 $('#logoimg').src=LOGO_FULL;
