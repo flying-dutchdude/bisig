@@ -338,7 +338,7 @@ html,body{background:var(--deep)}
 .cues{display:flex;flex-wrap:wrap;gap:6px}.cues button{height:32px;padding:0 11px;border-radius:7px;border:1px solid rgba(139,219,247,.35);color:var(--cyan);font-weight:650;font-size:12.5px}.cues button:hover{background:rgba(139,219,247,.1)}
 .lg2{padding:9px 11px;border-radius:9px;background:var(--bg2);border:1px solid var(--line);margin-bottom:6px;font-size:12.5px}
 .lgh{display:flex;justify-content:space-between;color:var(--ink3);font-size:11.5px}.lgh b{color:var(--ink2)}
-.lg2 p{margin:4px 0 0}.agr{display:flex;gap:6px;margin-top:6px}.agr button{font-size:12px;font-weight:700;padding:4px 9px;border-radius:6px;border:1px solid var(--line);color:var(--ink2)}.agr button:hover{color:#fff;border-color:var(--cyan)}
+.lg2 p{margin:4px 0 0}.agr{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.agr button{font-size:12px;font-weight:700;padding:4px 9px;border-radius:6px;border:1px solid var(--line);color:var(--ink2)}.agr button:hover{color:#fff;border-color:var(--cyan)}
 .pill.ok{color:#3ccf91}.pill.watch{color:#f5a524}
 /* popovers, modal */
 .pop{position:fixed;z-index:100;width:340px;max-height:80vh;overflow:auto;padding:10px;border-radius:12px;background:#141e2b;border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.5)}
@@ -455,6 +455,16 @@ html,body{background:var(--deep)}
 #presets{max-width:calc(100% - 330px);overflow-x:auto;scrollbar-width:none}#presets::-webkit-scrollbar{display:none}#presets button{flex:none;padding:0 9px}
 #layers.closed~#presets,.lclosed #presets{max-width:calc(100% - 90px)}
 #presets button{font-size:12.5px;padding:0 8px}
+.m-board #timebar{display:none}.m-board #board,.d-big.m-board #board{bottom:0}
+/* deconfliction */
+.och{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:650;color:var(--ink)}.och i{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.04em;padding:2px 5px;border-radius:4px;background:color-mix(in srgb,var(--u) 22%,transparent);color:var(--u);border:1px solid color-mix(in srgb,var(--u) 55%,transparent)}
+.och.me i{--u:#8bdbf7;background:rgba(139,219,247,.15);color:#8bdbf7;border-color:rgba(139,219,247,.5)}
+.card.own{margin-bottom:6px;padding:9px 11px}.card.own p{margin:5px 0 0;font-size:12.5px}.ownh{display:flex;align-items:center;gap:7px;font-size:12.5px}.ownh b{flex:1;min-width:0}.ownh span:last-child{font-size:11px;color:var(--muted)}
+.card.own .agr{margin-top:7px}.card.own.mine{border:1px dashed rgba(139,219,247,.35)}
+.kown{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:6px;font-size:11px;color:var(--muted)}.kc.taken{box-shadow:inset 3px 0 0 var(--uo,#5fa8ff)}
+.otoast{position:fixed;right:18px;top:calc(var(--th) + 12px);z-index:90;display:flex;gap:9px;align-items:center;max-width:380px;padding:10px 13px;border-radius:9px;background:#1b2838;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:12.5px;animation:otin .25s ease-out}
+@keyframes otin{from{transform:translateY(-8px);opacity:0}}
+.oban{display:flex;gap:9px;align-items:flex-start;margin:10px 0 2px;padding:9px 11px;border-radius:8px;background:rgba(95,168,255,.09);border:1px solid rgba(95,168,255,.35);font-size:12.5px;line-height:1.4;cursor:pointer}.oban .och{flex:none;margin-top:1px}
 </style></head><body>
 <div id="app">
 <header id="top"><button id="logo" title="Reset view"><img id="logoimg" alt="Manukai"><i class="sep"></i><b>Birdseye</b></button>
@@ -1465,7 +1475,7 @@ function runCue(th,k){const id=Date.now();S.log.unshift({id,ts:Date.now(),th:th.
   S.alt[th.id]=n;e.st='done';e.txt=txt;e.eff=eff;e.alt=n;LSset('alt',S.alt);LSset('log',S.log);render()},1800)}
 function logHTML(filter){const L=S.log.filter(e=>!filter||e.th===filter);if(!L.length)return '';
  return `<div class="sec">Assessment log <em>${L.length}</em></div><div class="list">${L.slice(0,12).map(e=>{const th=thById(e.th);const ax=ALTX[th.cat]||ALTX.sab;
-  return `<div class="lg2"><div class="lgh"><b>${new Date(e.ts).toISOString().slice(11,16)}Z · ${esc(CUE[e.k])}</b><span>${e.th}</span></div>${e.st==='tasked'?'<p class="muted">Tasked, waiting for the result…</p>':`<p>${esc(e.txt)}</p><p class="small">${e.eff==='supports'?'Supports':e.eff==='weakens'?'Weakens':'Mixed evidence for'} “${esc(ax[0])}”, now ${e.alt[0]}%.</p>
+  return `<div class="lg2"><div class="lgh"><b>${new Date(e.ts).toISOString().slice(11,16)}Z · ${esc(CUE[e.k])}${e.src?' (from '+esc(e.src)+')':''}</b><span>${e.th}</span></div>${e.st==='tasked'?'<p class="muted">Tasked, waiting for the result…</p>':`<p>${esc(e.txt)}</p><p class="small">${e.eff==='supports'?'Supports':e.eff==='weakens'?'Weakens':'Mixed evidence for'} “${esc(ax[0])}”, now ${e.alt[0]}%.</p>
   <div class="agr">${e.fb?`<span class="pill ${e.fb==='agree'?'ok':'watch'}">Analyst ${e.fb==='agree'?'agrees':'disagrees'}, logged for model learning</span>`:`<button data-fb="${e.id}:agree">Agree</button><button data-fb="${e.id}:disagree">Disagree</button>`}</div>`}</div>`}).join('')}</div>`}
 
 /* --- integration message (JSON) --- */
@@ -1475,7 +1485,7 @@ function threatJSON(th){const s=tScore(th,S.t),ax=ALTX[th.cat]||ALTX.sab,a=altOf
   riskScore:+fmt1(s),band:rl(s),peak:{riskScore:+fmt1(pk[1]),at:new Date(NOW+pk[0]*3600e3).toISOString()},likelihood:th.lik,impact:th.imp,
   confidence:{grading:'NATO A-F / 1-6 (STANAG 2511)',value:th.g},actor:act?{name:act.n,affiliation:act.aff,grading:act.g}:null,
   scenarios:ax.map((n,i)=>({name:n,probability:a[i]/100})),indicators:th.ind.map((x,i)=>({text:x,status:sirState(th,i)})),exposedAssets:th.infra,
-  sources:th.sig.map(sg=>({source:sg[0],grading:sg[2],summary:sg[1]})),audience:ROLES[S.role].n}}
+  coordination:{claimedByYou:!!S.mine[th.id],otherUnits:othersOn(th.id).map(o=>({branch:UNITS[o.u][0],unit:UNITS[o.u][1],activity:o.what,sinceHours:o.h}))},sources:th.sig.map(sg=>({source:sg[0],grading:sg[2],summary:sg[1]})),audience:ROLES[S.role].n}}
 function showModal(title,body){let m=$('#modal');if(!m){m=document.createElement('div');m.id='modal';document.body.appendChild(m)}
  m.innerHTML=`<div class="mbox"><div class="mh"><b>${esc(title)}</b><button id="mclose" aria-label="Close">✕</button></div>${body}</div>`;m.style.display='grid';$('#mclose').onclick=()=>m.style.display='none';m.onclick=e=>{if(e.target===m)m.style.display='none'}}
 
@@ -1483,9 +1493,12 @@ function showModal(title,body){let m=$('#modal');if(!m){m=document.createElement
 function threatHTML(th){let h=threatHTML0(th);const ax=ALTX[th.cat]||ALTX.sab,a=altOf(th);const act=ACTORS.find(x=>x.th.includes(th.id));
  const extra=`<div class="sec">Competing explanations <em>updated per indicator</em></div><div class="card bars">${ax.map((n,i)=>`<div class="f"><span>${esc(n)}</span><div class="bar"><i style="width:${a[i]}%;background:${i?'#8bdbf7':rc(tScore(th,S.t))}"></i></div><b>${a[i]}%</b></div>`).join('')}</div>
  ${act?`<div class="sec">Likely actor <em>from the Manukai actor catalogue</em></div><div class="card small m2"><b style="font-size:13.5px;color:var(--ink)">${esc(act.n)}</b><br>${esc(act.aff)} · grading ${act.g}<br><span class="muted">${esc(act.mo)}</span></div>`:''}
+ ${ownHTML(th)}
  <div class="sec">Cue a check</div><div class="cues">${Object.entries(CUE).map(([k,n])=>`<button data-cue="${th.id}:${k}">${n}</button>`).join('')}</div>
  ${logHTML(th.id)}
  <div class="cues" style="margin-top:12px"><button data-json="${th.id}">Export as JSON message</button></div>`;
+ const ow=othersOn(th.id);const ban=ow.length?`<div class="oban" data-ojump="1">${ow.map(o=>ownChip(o,1)).join('')}<span><b>${esc(UNITS[ow[0].u][0])}${ow.length>1?' and others':''}</b> already ${ow.length>1?'work':'works'} on this: ${esc(ow[0].what.split(';')[0].toLowerCase())}, ${ago(ow[0].h)}. Coordinate before you task anything.</span></div>`:'';
+ h=h.replace('<div class="sec">Assessment</div>',ban+'<div class="sec">Assessment</div>');
  return h.replace('<div class="sec">What would change our view</div>',extra+'<div class="sec">Signs to watch for</div>')}
 
 /* --- role-specific home --- */
@@ -1545,12 +1558,13 @@ function setMenu(){const p=pop('setpop',`<div class="poph">Display</div>${seg('d
  <div class="poph">User view</div>${seg('srole',Object.entries(ROLES).map(([k,r])=>[k,r.n]),S.role)}
  <div class="poph">Region shading</div>${seg('sshade',[['none','None'],['country','Countries'],['tension','Tension']],S.shade)}
  <div class="poph">Infrastructure colour</div>${seg('sinfra',[['type','By type'],['risk','By RiskScore']],S.infra)}
- <div class="poph">Demo</div><div class="seg2"><button data-sreset="log">Clear assessment log</button><button data-sreset="view">Reset view</button></div><p class="popn">Settings are stored on this device.</p>`,$('#setBtn'));
+ <div class="poph">Demo</div><div class="seg2"><button data-sreset="log">Clear assessment log</button><button data-sreset="view">Reset view</button></div><div class="seg2" style="margin-top:6px"><button data-spick="1">Another unit picks up an item</button><button data-sreset="own">Reset claims</button></div><p class="popn">Settings are stored on this device.</p>`,$('#setBtn'));
  p.querySelectorAll('[data-dsp]').forEach(b=>b.onclick=()=>{S.disp=b.dataset.dsp;LSset('disp',S.disp);applyDisp();setMenu()});
  p.querySelectorAll('[data-srole]').forEach(b=>b.onclick=()=>{setRole(b.dataset.srole);setMenu()});
  p.querySelectorAll('[data-sshade]').forEach(b=>b.onclick=()=>{S.shade=b.dataset.sshade;renderLayers();renderLegend();draw();setMenu()});
  p.querySelectorAll('[data-sinfra]').forEach(b=>b.onclick=()=>{S.infra=b.dataset.sinfra;renderLayers();renderLegend();draw();setMenu()});
- p.querySelectorAll('[data-sreset]').forEach(b=>b.onclick=()=>{if(b.dataset.sreset==='log'){S.log=[];S.alt={};LSset('log',[]);LSset('alt',{});for(const k in SIRST)delete SIRST[k];render()}else{closePops();home();fit(HOME,true)}})}
+ p.querySelectorAll('[data-spick]').forEach(b=>b.onclick=()=>{closePops();simPickup()});
+ p.querySelectorAll('[data-sreset]').forEach(b=>b.onclick=()=>{if(b.dataset.sreset==='own'){S.own={};S.mine={};LSset('own',{});LSset('mine',{});for(const k in OWN0)OWN0[k].forEach(o=>delete o.co);render();return}if(b.dataset.sreset==='log'){S.log=[];S.alt={};LSset('log',[]);LSset('alt',{});for(const k in SIRST)delete SIRST[k];render()}else{closePops();home();fit(HOME,true)}})}
 
 /* --- search (Cmd+K) --- */
 function searchItems(){const it=[];THREATS.forEach(t=>it.push([t.id+' '+t.t,t.loc,'Threat',()=>go({v:'threat',o:t},0,1)]));
@@ -1589,7 +1603,7 @@ function renderRail(){const ks=LAYERS.flatMap(g=>g.it);const allOn=ks.every(i=>S
 
 /* --- extra bindings after each render --- */
 function bind(){bind0();
- document.querySelectorAll('[data-cue]').forEach(b=>b.onclick=()=>{const [id,k]=b.dataset.cue.split(':');runCue(thById(id),k)});
+ document.querySelectorAll('[data-cue]').forEach(b=>b.onclick=()=>{const [id,k]=b.dataset.cue.split(':');cueGuard(thById(id),k)});bindOwn();
  document.querySelectorAll('[data-fb]').forEach(b=>b.onclick=()=>{const [id,v]=b.dataset.fb.split(':');const e=S.log.find(x=>String(x.id)===id);if(e){e.fb=v;LSset('log',S.log);render()}});
  document.querySelectorAll('[data-sir]').forEach(b=>b.onclick=e=>{e.stopPropagation();const [id,i,v]=b.dataset.sir.split(':');SIRST[id+':'+i]=v;render()});
  document.querySelectorAll('[data-json]').forEach(b=>b.onclick=()=>{const th=thById(b.dataset.json);const js=JSON.stringify(threatJSON(th),null,2);
@@ -1611,25 +1625,59 @@ function boardCols(){const t=S.t,H=S.hz;const L=THREATS.filter(th=>!S.domF||th.d
  if(S.grp==='flow')return STAGES.map(([k,n,d])=>({k,n,d,items:L.filter(x=>stageOf(x.th)===k).sort(sortf)}));
  if(S.grp==='band')return [['act','Act now','High or critical',8,6.5],['watch','Watch','Elevated',6.5,5],['mon','Monitor','Guarded or low',5,0]].map(([k,n,d,hi,lo])=>({k,n,d,items:L.filter(x=>Math.max(x.s,x.pk[1])<(hi===8?11:hi)&&Math.max(x.s,x.pk[1])>=lo).sort(sortf)}));
  if(S.grp==='time')return [['h24','Peak within 24 h','',0,24],['h72','24 to 72 h','',24,72],['w2','3 to 14 days','',72,336],['later','Later','',336,1e9]].map(([k,n,d,a,b])=>({k,n,d:d||'by time of peak',items:L.filter(x=>x.pk[0]-t>=a&&x.pk[0]-t<b).sort(sortf)}));
+ if(S.grp==='own')return [['free','Unclaimed','nobody is on it yet',x=>!othersOn(x.th.id).length&&!S.mine[x.th.id]],['mine','Mine','claimed by you',x=>S.mine[x.th.id]&&!othersOn(x.th.id).length],['both','Shared','you and another unit',x=>S.mine[x.th.id]&&othersOn(x.th.id).length],['other','Other units','another branch or partner is on it',x=>!S.mine[x.th.id]&&othersOn(x.th.id).length]].map(([k,n,d,f])=>({k,n,d,items:L.filter(f).sort(sortf)}));
  return Object.keys(DOM).map(d=>({k:d,n:DOM[d].n,d:'main domain',items:L.filter(x=>x.th.d===d).sort(sortf)}))}
 function cardHTML(x){const th=x.th,c=rc(x.s),st=stageOf(th),ind=th.ind[0],ss=sirState(th,0),last=S.log.find(e=>e.th===th.id);const act=ACTORS.find(a=>a.th.includes(th.id));
- return `<div class="kc" draggable="${S.grp==='flow'}" data-kc="${th.id}" style="--c:${c}"><div class="kch">${dic(th.d)}<span class="kid">${th.id}</span><span class="kcat">${CAT[th.cat]}</span><b class="ksc" style="color:${c}">${fmt1(x.s)}<i>${x.tr>.15?'↗':x.tr<-.15?'↘':'→'}</i></b></div>
+ const ow=othersOn(th.id),me=S.mine[th.id];
+ return `<div class="kc${ow.length?' taken':''}" draggable="${S.grp==='flow'}" data-kc="${th.id}" style="--c:${c}${ow.length?';--uo:'+UNITS[ow[0].u][3]:''}"><div class="kch">${dic(th.d)}<span class="kid">${th.id}</span><span class="kcat">${CAT[th.cat]}</span><b class="ksc" style="color:${c}">${fmt1(x.s)}<i>${x.tr>.15?'↗':x.tr<-.15?'↘':'→'}</i></b></div>
  <div class="kt">${esc(th.t)}</div><div class="kl">${esc(th.loc)}</div>
  <div class="kmeta"><span>Peak <b style="color:${rc(x.pk[1])}">${fmt1(x.pk[1])}</b> ${x.pk[0]-S.t<1?'now':tLabel(x.pk[0]-S.t)}</span><span>${th.lik}</span><span class="grade ${th.g[0]}">${th.g}</span></div>
  <div class="kind"><span class="sst ${ss}"></span>${esc(ind)}</div>
- ${act?`<div class="kact">${esc(act.n)}</div>`:''}${last?`<div class="klog">${last.st==='tasked'?'⏳ '+esc(CUE[last.k])+' tasked':'✓ '+esc(CUE[last.k])+': '+(last.eff==='supports'?'supports':last.eff==='weakens'?'weakens':'mixed')}</div>`:''}
- <div class="kft">${S.grp==='flow'?`<select data-kst="${th.id}">${STAGES.map(([k,n])=>`<option value="${k}"${k===st?' selected':''}>${n}</option>`).join('')}</select>`:`<span class="kstg">${STAGES.find(s=>s[0]===st)[1]}</span>`}<button data-kcue="${th.id}" title="Cue a SAR check">Cue</button><button data-kopen="${th.id}" title="Open details">Open</button></div></div>`}
+ ${act?`<div class="kact">${esc(act.n)}</div>`:''}${ow.length||me?`<div class="kown">${me?'<span class="och me"><i>YOU</i></span>':''}${ow.map(o=>ownChip(o,1)).join('')}<span>${ow.length?esc(ow[0].what.split(';')[0])+' · '+ago(ow[0].h):'You are on it'}</span></div>`:''}${last?`<div class="klog">${last.st==='tasked'?'⏳ '+esc(CUE[last.k])+' tasked':'✓ '+esc(CUE[last.k])+': '+(last.eff==='supports'?'supports':last.eff==='weakens'?'weakens':'mixed')}</div>`:''}
+ <div class="kft">${S.grp==='flow'?`<select data-kst="${th.id}">${STAGES.map(([k,n])=>`<option value="${k}"${k===st?' selected':''}>${n}</option>`).join('')}</select>`:`<span class="kstg">${STAGES.find(s=>s[0]===st)[1]}</span>`}<button data-mine="${th.id}" title="${me?'Release your claim':'Show other units you are working on this'}">${me?'Release':'Claim'}</button><button data-kcue="${th.id}" title="Cue a SAR check">Cue</button><button data-kopen="${th.id}" title="Open details">Open</button></div></div>`}
 function renderBoard(){const b=$('#board');if(!b)return;if(S.mode!=='board'){b.style.display='none';return}b.style.display='flex';const cols=boardCols();const n=cols.reduce((a,c)=>a+c.items.length,0);
- b.innerHTML=`<div class="kbar"><b>Threat board</b><span>${n} threats${S.domF?' · '+DOM[S.domF].n:''} · ${S.t?'at '+tLabel(S.t):'now'}</span><i class="tsp"></i><span class="klbl">Group by</span>${seg('kgrp',[['flow','Workflow'],['band','Risk band'],['time','Time to peak'],['dom','Domain']],S.grp)}</div>
+ b.innerHTML=`<div class="kbar"><b>Threat board</b><span>${n} threats${S.domF?' · '+DOM[S.domF].n:''} · ${S.t?'at '+tLabel(S.t):'now'} · ${THREATS.filter(t=>othersOn(t.id).length).length} being worked on by other units</span><i class="tsp"></i><span class="klbl">Group by</span>${seg('kgrp',[['flow','Workflow'],['own','Who is on it'],['band','Risk band'],['time','Time to peak'],['dom','Domain']],S.grp)}</div>
  <div class="kcols">${cols.map(c=>`<section class="kcol" data-kcol="${c.k}"><header><b>${c.n}</b><em>${c.items.length}</em><span>${esc(c.d)}</span></header><div class="kbody">${c.items.map(cardHTML).join('')||'<p class="kempty">Nothing here</p>'}</div></section>`).join('')}</div>`;
  b.querySelectorAll('[data-kgrp]').forEach(x=>x.onclick=()=>{S.grp=x.dataset.kgrp;LSset('grp',S.grp);renderBoard()});
  b.querySelectorAll('[data-kst]').forEach(x=>{x.onclick=e=>e.stopPropagation();x.onchange=()=>setStage(x.dataset.kst,x.value)});
- b.querySelectorAll('[data-kcue]').forEach(x=>x.onclick=e=>{e.stopPropagation();const th=thById(x.dataset.kcue);runCue(th,'sar');if(!S.stage[th.id]||S.stage[th.id]==='new'||S.stage[th.id]==='assess')setStage(th.id,'cued')});
+ b.querySelectorAll('[data-kcue]').forEach(x=>x.onclick=e=>{e.stopPropagation();const th=thById(x.dataset.kcue);cueGuard(th,'sar',()=>{if(!S.stage[th.id]||S.stage[th.id]==='new'||S.stage[th.id]==='assess')setStage(th.id,'cued')})});
+ b.querySelectorAll('[data-mine]').forEach(x=>x.onclick=e=>{e.stopPropagation();const id=x.dataset.mine;if(S.mine[id])delete S.mine[id];else S.mine[id]=Date.now();LSset('mine',S.mine);render()});
  b.querySelectorAll('[data-kopen],[data-kc]').forEach(x=>x.onclick=e=>{const id=x.dataset.kopen||x.dataset.kc;if(e.target.closest('select'))return;S.view=[{v:'home'}];go({v:'threat',o:thById(id)})});
  b.querySelectorAll('[data-kc]').forEach(x=>{x.ondragstart=e=>{e.dataTransfer.setData('text/plain',x.dataset.kc);x.classList.add('drag')};x.ondragend=()=>x.classList.remove('drag')});
  if(S.grp==='flow')b.querySelectorAll('[data-kcol]').forEach(col=>{col.ondragover=e=>{e.preventDefault();col.classList.add('over')};col.ondragleave=()=>col.classList.remove('over');col.ondrop=e=>{e.preventDefault();col.classList.remove('over');const id=e.dataTransfer.getData('text/plain');if(id)setStage(id,col.dataset.kcol)}})}
 function setMode(m){S.mode=m;LSset('mode',m);document.body.classList.toggle('m-board',m==='board');$('#modeSeg').innerHTML=[['map','Map'],['board','Board']].map(([k,n])=>`<button class="${S.mode===k?'on':''}" data-mode="${k}">${n}</button>`).join('');
- document.querySelectorAll('[data-mode]').forEach(x=>x.onclick=()=>setMode(x.dataset.mode));if(m==='board'){S.view=[{v:'home'}];render()}renderBoard();setTimeout(resize,30)}
+ document.querySelectorAll('[data-mode]').forEach(x=>x.onclick=()=>setMode(x.dataset.mode));if(m==='board'){S.view=[{v:'home'}];if(S.t)setT(0);else render()}renderBoard();setTimeout(resize,30)}
+
+/* ===== Deconfliction: who else is working on an item (simulated other branches) ===== */
+const UNITS={navy:['Navy','Maritime operations centre','NAV','#5fa8ff'],army:['Army','Corps intelligence cell','ARM','#9bd17a'],air:['Air Force','Air operations centre','AIR','#c9a6ff'],mp:['Military Police','Infrastructure protection team','MP','#ffb86b'],ee:['Partner nation','Estonian Navy operations','EE','#7fd6c9']};
+const OWN0={T01:[{u:'navy',h:3,what:'Assessing; SAR satellite pass tasked',cue:'sar',due:2,who:'Duty officer MOC'}],T05:[{u:'air',h:5,what:'Assessing impact on approaches; liaison with civil ATC',who:'ADOC watch'}],
+ T06:[{u:'mp',h:1,what:'Patrol on site at the loading quay',who:'Team Rotterdam'}],T07:[{u:'army',h:2,what:'UAS overflight of the bridges tasked',cue:'uas',due:1,who:'G2 duty analyst'}],T12:[{u:'ee',h:6,what:'Monitoring escort with a patrol vessel',cue:'part',who:'Navy OPS Tallinn'}]};
+S.own=LS('own',{});S.mine=LS('mine',{});
+function othersOn(id){return (OWN0[id]||[]).concat(S.own[id]||[])}
+function ago(h){return h<1?'just now':h<24?Math.round(h)+' h ago':Math.round(h/24)+' d ago'}
+function ownChip(o,short){const U=UNITS[o.u];return `<span class="och" style="--u:${U[3]}" title="${esc(U[0]+' · '+U[1]+': '+o.what)}"><i>${U[2]}</i>${short?'':esc(U[0])}</span>`}
+function ownHTML(th){const L=othersOn(th.id),me=S.mine[th.id];
+ return `<div class="sec">Who is working on this <em>${L.length?L.length+' other unit'+(L.length>1?'s':''):'no other unit'}</em></div>
+ ${L.map((o,i)=>{const U=UNITS[o.u];return `<div class="card own"><div class="ownh">${ownChip(o,1)}<b>${esc(U[0])} · ${esc(U[1])}</b><span>since ${ago(o.h)}</span></div><p>${esc(o.what)}${o.due?` · result expected in about ${o.due} h`:''}</p><p class="muted small">Point of contact: ${esc(o.who)} (demo)</p>
+  <div class="agr">${o.co?'<span class="pill ok">Coordination request sent, they see you are on it too</span>':`<button data-oco="${th.id}:${i}">Coordinate</button>${o.cue?`<button data-osh="${th.id}:${i}">Ask for their ${esc(CUE[o.cue])} result</button>`:''}`}</div></div>`}).join('')}
+ <div class="card own mine"><div class="ownh"><span class="och me"><i>YOU</i></span><b>${me?'You are working on this':'Not claimed by you'}</b>${me?`<span>since ${ago((Date.now()-me)/3600e3)}</span>`:''}</div>
+ <p class="muted small">${me?'Other units see your claim, so they do not start the same work.':L.length?'Check with the units above before you start, to avoid double work.':'Claim it so other units see that you have it.'}</p>
+ <div class="agr"><button data-mine="${th.id}">${me?'Release':'I am on it'}</button></div></div>`}
+function bindOwn(){document.querySelectorAll('[data-ojump]').forEach(b=>b.onclick=()=>{const t=document.querySelector('.card.own');t&&t.scrollIntoView({behavior:'smooth',block:'center'})});document.querySelectorAll('[data-mine]').forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.mine;if(S.mine[id])delete S.mine[id];else S.mine[id]=Date.now();LSset('mine',S.mine);render()});
+ document.querySelectorAll('[data-oco]').forEach(b=>b.onclick=()=>{const [id,i]=b.dataset.oco.split(':');const o=othersOn(id)[+i];o.co=1;if(!S.mine[id]){S.mine[id]=Date.now();LSset('mine',S.mine)}render()});
+ document.querySelectorAll('[data-osh]').forEach(b=>b.onclick=()=>{const [id,i]=b.dataset.osh.split(':');const o=othersOn(id)[+i];shareCue(thById(id),o)})}
+function shareCue(th,o){const U=UNITS[o.u];S.log.unshift({id:Date.now(),ts:Date.now(),th:th.id,k:o.cue,st:'tasked',src:U[0]});LSset('log',S.log);o.co=1;render();
+ const id=S.log[0].id;setTimeout(()=>{const e=S.log.find(x=>x.id===id);if(!e)return;const [txt,dp,eff]=cueResult(th,o.cue);const a=altOf(th).slice();for(let k=0;k<3;k++)a[k]=clamp(a[k]+dp[k],3,94);const s=a.reduce((x,y)=>x+y,0);const n=a.map(v=>Math.round(v/s*100));n[0]+=100-n.reduce((x,y)=>x+y,0);
+  S.alt[th.id]=n;e.st='done';e.txt='Shared by '+U[0]+': '+txt;e.eff=eff;e.alt=n;LSset('alt',S.alt);LSset('log',S.log);render()},1800)}
+/* cue guard: warn when another unit already runs the same check */
+function cueGuard(th,k,after){const o=othersOn(th.id).find(x=>x.cue===k);if(!o){runCue(th,k);after&&after();return}const U=UNITS[o.u];
+ showModal('Already in progress',`<p style="margin:0 0 8px">${ownChip(o,1)} <b>${esc(U[0])} · ${esc(U[1])}</b> already tasked a <b>${esc(CUE[k])}</b> on ${th.id} ${ago(o.h)}${o.due?`; result expected in about ${o.due} h`:''}.</p><p class="muted small" style="margin:0 0 12px">Asking for their result avoids a second tasking of the same sensor.</p>
+ <div class="cues"><button id="gShare">Ask for their result</button><button id="gAny" style="opacity:.75">Cue anyway</button></div>`);
+ $('#gShare').onclick=()=>{$('#modal').style.display='none';shareCue(th,o);after&&after()};$('#gAny').onclick=()=>{$('#modal').style.display='none';runCue(th,k);after&&after()}}
+/* demo: another unit picks up an item */
+function simPickup(){const free=THREATS.filter(t=>!othersOn(t.id).length).sort((a,b)=>tScore(b,0)-tScore(a,0));const th=free[0];if(!th)return;const u={sea:'navy',air:'air',rail:'army',land:'army',energy:'mp'}[th.d]||'army';
+ (S.own[th.id]=S.own[th.id]||[]).push({u,h:0,what:'Started an assessment',who:'Duty officer'});LSset('own',S.own);render();
+ const t=document.createElement('div');t.className='otoast';t.innerHTML=`${ownChip({u},1)}<span><b>${esc(UNITS[u][0])}</b> started working on ${th.id}: ${esc(th.t)}</span>`;document.body.appendChild(t);setTimeout(()=>t.remove(),6000)}
 
 /* ===== init ===== */
 $('#logoimg').src=LOGO_FULL;
