@@ -512,12 +512,20 @@ html,body{background:var(--deep)}
 #roleBtn{width:92px;justify-content:center;flex:none}#roleBtn b{min-width:30px;text-align:center}
 .d-big #roleBtn{width:86px}.d-mini #roleBtn{width:80px}
 #roleBtn svg:first-child{width:18px;height:18px;flex:none;stroke-width:2}#roleBtn{gap:6px;width:96px}
+/* top bar like the Aviation demo: BIRDSEYE wordmark, icon view toggle left of search */
+#logo b{font:500 13px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:#66daf4}
+#logo{gap:8px}
+#modeSeg{display:flex;gap:2px;height:44px;box-sizing:border-box;padding:4px;margin-left:12px;border-radius:12px;background:#141e2b;border:1px solid #243246;align-self:center;align-items:stretch;flex:none}
+#modeSeg button{display:flex;align-items:center;justify-content:center;padding:0 11px;border-radius:8px;color:var(--ink3,#8a9bb0)}
+#modeSeg button svg{display:block}#modeSeg button:hover{color:var(--ink)}
+#modeSeg button.on{background:rgba(139,219,247,.16);color:var(--cyan)}
+.d-mini #modeSeg{margin-left:6px}.d-mini #modeSeg button{padding:0 8px}
 </style></head><body>
 <div id="app">
 <header id="top"><button id="logo" title="Reset view"><img id="logoimg" alt="Manukai"><i class="sep"></i><b>Birdseye</b></button>
-<div class="client"><b>Baltic Corridor</b></div><span class="clsf"><b>Unclassified</b><i>Demo</i></span><i class="tsp"></i>
+<div class="client"><b>Baltic Corridor</b></div><span class="clsf"><b>Unclassified</b><i>Demo</i></span><div id="modeSeg" role="group" aria-label="View"></div><i class="tsp"></i>
 <div class="tb3"><button id="srchBtn" title="Search (Cmd+K)"></button><div class="hz" id="hz"></div><button id="cstat" class="scb"></button><div class="kpis" id="kpis"></div></div>
-<div class="hz mseg" id="modeSeg"></div><button id="roleBtn" class="tbb"></button><button id="setBtn" class="tbb ic" title="Settings"></button></header>
+<button id="roleBtn" class="tbb"></button><button id="setBtn" class="tbb ic" title="Settings"></button></header>
 <aside id="panel"><div id="dsw"></div><div id="phead"></div><div id="pbody"></div></aside>
 <main id="mapwrap"><canvas id="map"></canvas><div id="board"></div><div id="tip"></div>
 <div id="presets"></div><div id="zoom"><button id="zin" title="Zoom in">+</button><button id="zout" title="Zoom out">−</button></div>
@@ -1695,7 +1703,7 @@ function renderBoard(){const b=$('#board');if(!b)return;if(S.mode==='map'){b.sty
  bindActors(b);b.querySelectorAll('[data-kopen],[data-kc]').forEach(x=>x.onclick=e=>{const id=x.dataset.kopen||x.dataset.kc;if(e.target.closest('select'))return;S.view=[{v:'home'}];go({v:'threat',o:thById(id)})});
  b.querySelectorAll('[data-kc]').forEach(x=>{x.ondragstart=e=>{e.dataTransfer.setData('text/plain',x.dataset.kc);x.classList.add('drag')};x.ondragend=()=>x.classList.remove('drag')});
  if(S.grp==='flow')b.querySelectorAll('[data-kcol]').forEach(col=>{col.ondragover=e=>{e.preventDefault();col.classList.add('over')};col.ondragleave=()=>col.classList.remove('over');col.ondrop=e=>{e.preventDefault();col.classList.remove('over');const id=e.dataTransfer.getData('text/plain');if(id)setStage(id,col.dataset.kcol)}})}
-function setMode(m){S.mode=m;LSset('mode',m);document.body.classList.toggle('m-board',m!=='map');document.body.classList.toggle('m-actors',m==='actors');$('#modeSeg').innerHTML=[['map','Map'],['board','Board'],['actors','Actors']].map(([k,n])=>`<button class="${S.mode===k?'on':''}" data-mode="${k}">${n}</button>`).join('');
+function setMode(m){S.mode=m;LSset('mode',m);document.body.classList.toggle('m-board',m!=='map');document.body.classList.toggle('m-actors',m==='actors');$('#modeSeg').innerHTML=[['map','Map view',MICON.map],['board','Board view (kanban)',MICON.board],['actors','Actor catalogue',MICON.actors]].map(([k,n,ic])=>`<button class="${S.mode===k?'on':''}" data-mode="${k}" title="${n}" aria-label="${n}">${ic}</button>`).join('');
  document.querySelectorAll('[data-mode]').forEach(x=>x.onclick=()=>setMode(x.dataset.mode));if(m!=='map'){S.view=[{v:'home'}];if(S.t)setT(0);else render()}renderBoard();setTimeout(resize,30)}
 
 /* ===== Deconfliction: who else is working on an item (simulated other branches) ===== */
@@ -1749,6 +1757,10 @@ function drawerHead(){if(S.mode==='map'||S.view.length<2)return;const hd=$('#phe
 document.addEventListener('mousedown',e=>{if(S.mode==='map'||S.view.length<2)return;const t=e.target;
  if(t.closest('#panel,#top,header,.pop,#modal,#srchpop,#setpop,[data-kc],[data-actor],.acard,button,select,input,a'))return;if(t.closest('#board'))closeDrawer()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.mode!=='map'&&S.view.length>1&&!document.querySelector('#modal[style*="grid"]'))closeDrawer()});
+
+const MICON={map:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>',
+ board:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="5" height="14" rx="1.2"/><rect x="9.5" y="4" width="5" height="9" rx="1.2"/><rect x="16" y="4" width="5" height="16" rx="1.2"/></svg>',
+ actors:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.8-3.6 3.2-5.5 6-5.5s5.2 1.9 6 5.5"/><path d="M15.5 4.9a3.2 3.2 0 0 1 0 6.2M18 14.4c1.6.8 2.6 2.5 3 5.1"/></svg>'};
 
 /* ===== Actor catalogue =====
    Demo catalogue. Profiles are simplified from public reporting; incidents marked as reported are public claims, not findings.
