@@ -503,6 +503,12 @@ html,body{background:var(--deep)}
 .d-big.m-board.m-detail #dsw{width:70px}
 .dkind{padding-left:8px;font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .dclose{margin-left:auto;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font-size:15px;color:var(--ink2);border:1px solid var(--line)}.dclose:hover{color:#fff;border-color:var(--cyan);background:rgba(139,219,247,.08)}
+/* role colours */
+.rdotc{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--rc);margin-right:7px;vertical-align:0;box-shadow:0 0 6px color-mix(in srgb,var(--rc) 55%,transparent)}
+.rpi{border-left:3px solid transparent}.rpi.on{border-left-color:var(--rc);background:color-mix(in srgb,var(--rc) 9%,transparent)}.rpi .rab{color:var(--rc);border:1px solid color-mix(in srgb,var(--rc) 50%,transparent);border-radius:4px;padding:0 5px;font-style:normal}
+#roleBtn{color:var(--rc);border-color:color-mix(in srgb,var(--rc) 45%,transparent)!important;background:color-mix(in srgb,var(--rc) 9%,transparent)}#roleBtn b{color:var(--rc)}
+.rolebar{background:color-mix(in srgb,var(--rc,#8bdbf7) 8%,transparent);border-color:color-mix(in srgb,var(--rc,#8bdbf7) 30%,transparent)}.rolebar b{color:var(--rc,#8bdbf7)}
+#top{box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--rc,#8bdbf7) 70%,transparent)}
 </style></head><body>
 <div id="app">
 <header id="top"><button id="logo" title="Reset view"><img id="logoimg" alt="Manukai"><i class="sep"></i><b>Birdseye</b></button>
@@ -1457,7 +1463,7 @@ const ROLES={
   L:['pipe','pcab','tcab','airmil','choke','corridor','threats','fleet','drones','outages']},
  wk:{n:'Watch keeper',ab:'WK',lvl:'Tactical',maxH:72,span:24,desc:'Alerts and the signs to watch for, hours ahead.',
   L:['pcab','tcab','airmil','choke','threats','fleet','drones','outages']}};
-S.role=LS('role','wo');if(!ROLES[S.role])S.role='wo';
+const ROLEC={cdr:'#c9a6ff',wo:'#8bdbf7',wk:'#ffb86b'};S.role=LS('role','wo');if(!ROLES[S.role])S.role='wo';
 function roleMaxH(){return ROLES[S.role].maxH}
 const SPANS=[[24,'24H'],[72,'72H'],[336,'2W'],[720,'1M'],[2160,'3M']];
 S.span=Math.min(LS('span_'+S.role,ROLES[S.role].span),roleMaxH());S.hz=LS('hz',72);
@@ -1552,7 +1558,7 @@ function roleHTML(){const R=ROLES[S.role],H=Math.min(S.span,R.maxH);
  return `${sec('al','Alerts, last 24 h',un+' unread of '+al.length)}<div class="cbody${S.col.al?' hid':''}">${alertRows(al,14)}</div>
  ${sec('sw','Signs to watch for','next '+H+' h')}<div class="cbody${S.col.sw?' hid':''}"><div class="list">${curThreats().slice(0,5).map(({th})=>th.ind.slice(0,2).map((x,i)=>`<div class="row sir"><span class="sst ${sirState(th,i)}"></span><span class="m"><b>${esc(x)}</b><span>${th.id} · ${esc(th.loc)}</span></span><span class="sbt"><button data-sir="${th.id}:${i}:seen">Seen</button><button data-sir="${th.id}:${i}:clear">Clear</button></span></div>`).join('')).join('')}</div></div>${logHTML()}`}
 function homeHTML(){const h=homeHTML0();const R=ROLES[S.role];
- const banner=`<div class="rolebar"><b>${R.n}</b><span>${R.lvl} · ${esc(R.desc)}</span></div>`;
+ const banner=`<div class="rolebar" style="--rc:${ROLEC[S.role]}"><b>${R.n}</b><span>${R.lvl} · ${esc(R.desc)}</span></div>`;
  // role section goes after the status block and drivers, before the domain tiles
  const i=h.indexOf('<div class="doms">');const j=h.indexOf('<div class="tabs">');
  return banner+h.slice(0,i)+roleHTML()+h.slice(j)}
@@ -1573,7 +1579,7 @@ function updateKPI(){const o=overall(),c=rc(o.s),aw=actWatch(),al=alertsList().f
  document.querySelectorAll('[data-hz]').forEach(b=>b.onclick=()=>{S.hz=+b.dataset.hz;LSset('hz',S.hz);updateKPI()});
  document.querySelectorAll('[data-kpi]').forEach(b=>b.onclick=()=>{const k=b.dataset.kpi;S.view=[{v:'home'}];go({v:'list',l:k})});
  $('#roleBtn').innerHTML=`${ICON.user}<b>${ROLES[S.role].ab}</b><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg>`;
- $('#roleBtn').title=ROLES[S.role].n}
+ $('#roleBtn').title=ROLES[S.role].n;$('#roleBtn').style.setProperty('--rc',ROLEC[S.role]);document.body.style.setProperty('--rc',ROLEC[S.role])}
 function listHTML(v){if(v.l==='act'||v.l==='watch'){const aw=S._aw||actWatch();const it=v.l==='act'?aw.it.sort((a,b)=>b[2]-a[2]):[];
   if(v.l==='watch'){const t0=S.t,H=S.hz;for(const th of THREATS){const p=peakOver(t=>tScore(th,t),t0,t0+H,6)[1];if(p>=5&&p<6.5)it.push(['th',th,p])}it.sort((a,b)=>b[2]-a[2])}
   INF=it.filter(x=>x[0]==='as').map(x=>x[1]);
@@ -1589,11 +1595,11 @@ function pop(id,html,anchor){closePops();const p=document.createElement('div');p
 function outPop(e){if(!e.target.closest('.pop')&&!e.target.closest('#roleBtn')&&!e.target.closest('#setBtn'))closePops()}
 function closePops(){document.querySelectorAll('.pop').forEach(p=>p.remove());document.removeEventListener('pointerdown',outPop)}
 function setRole(r){S.role=r;LSset('role',r);const R=ROLES[r];for(const g of LAYERS)for(const i of g.it)S.L[i[0]]=R.L.includes(i[0])?1:0;S.span=Math.min(LS('span_'+r,R.span),R.maxH);if(S.t>S.span)S.t=0;S.view=[{v:'home'}];renderLayers();renderLegend();renderTseg();setT(S.t)}
-function roleMenu(){const p=pop('rolepop',`<div class="poph">User view</div>${Object.entries(ROLES).map(([k,r])=>`<button class="popi${S.role===k?' on':''}" data-role="${k}"><b>${r.n} <em>${r.ab}</em></b><span>${r.lvl} · ${esc(r.desc)}</span></button>`).join('')}<p class="popn">Roles from the design brief. Each view sets its own layers, time span and panel.</p>`,$('#roleBtn'));
+function roleMenu(){const p=pop('rolepop',`<div class="poph">User view</div>${Object.entries(ROLES).map(([k,r])=>`<button class="popi rpi${S.role===k?' on':''}" data-role="${k}" style="--rc:${ROLEC[k]}"><b><i class="rdotc"></i>${r.n} <em class="rab">${r.ab}</em></b><span>${r.lvl} · ${esc(r.desc)}</span></button>`).join('')}<p class="popn">Roles from the design brief. Each view sets its own layers, time span and panel.</p>`,$('#roleBtn'));
  p.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{closePops();setRole(b.dataset.role)})}
 function seg(k,opts,cur){return `<div class="seg2">${opts.map(([v,n])=>`<button class="${cur===v?'on':''}" data-${k}="${v}">${n}</button>`).join('')}</div>`}
 function setMenu(){const p=pop('setpop',`<div class="poph">Display</div>${seg('dsp',[['auto','Auto'],['laptop','Laptop'],['big','Big screen'],['mini','iPad mini']],S.disp)}<p class="popn">Auto picks by screen width. Now: ${({laptop:'Laptop',big:'Big screen',mini:'iPad mini'})[dispMode()]}.</p>
- <div class="poph">User view</div>${seg('srole',Object.entries(ROLES).map(([k,r])=>[k,r.n]),S.role)}
+ <div class="poph">User view</div>${seg('srole',Object.entries(ROLES).map(([k,r])=>[k,`<i class="rdotc" style="--rc:${ROLEC[k]}"></i>${r.n}`]),S.role)}
  <div class="poph">Region shading</div>${seg('sshade',[['none','None'],['country','Countries'],['tension','Tension']],S.shade)}
  <div class="poph">Infrastructure colour</div>${seg('sinfra',[['type','By type'],['risk','By RiskScore']],S.infra)}
  <div class="poph">Demo</div><div class="seg2"><button data-sreset="log">Clear assessment log</button><button data-sreset="view">Reset view</button></div><div class="seg2" style="margin-top:6px"><button data-spick="1">Another unit picks up an item</button><button data-sreset="own">Reset claims</button><button data-sreset="read">Mark alerts unread</button></div><p class="popn">Settings are stored on this device.</p>`,$('#setBtn'));
