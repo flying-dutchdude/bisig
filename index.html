@@ -1126,17 +1126,37 @@ function tipHTML0(h){const o=h.o;const tg=(a,b)=>`<div class="tg">${a?`<span cla
 
 /* ===== interaction ===== */
 let drag=null,moved=false;
-cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vx:V.x,vy:V.y};moved=false;cv.setPointerCapture(e.pointerId)});
-cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();const px=(e.clientX-r.left)/UIK,py=(e.clientY-r.top)/UIK;
+const PT=new Map();let pinch=null,lastTap=null;
+function ptLocal(cx,cy){const r=cv.getBoundingClientRect();return [(cx-r.left)/UIK,(cy-r.top)/UIK]}
+function pinchState(){const a=[...PT.values()];const mx=(a[0].x+a[1].x)/2,my=(a[0].y+a[1].y)/2,d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1;return {mx,my,d}}
+function startPinch(){const p=pinchState();const [px,py]=ptLocal(p.mx,p.my);const [ux,uy]=s2u(px,py);pinch={d0:p.d,z0:V.z,ux,uy};drag=null;moved=true}
+cv.addEventListener('pointerdown',e=>{cancelAnimationFrame(anim);PT.set(e.pointerId,{x:e.clientX,y:e.clientY});try{cv.setPointerCapture(e.pointerId)}catch(_){}
+ if(PT.size===2){startPinch();hideTip();return}if(PT.size>2)return;
+ drag={x:e.clientX,y:e.clientY,vx:V.x,vy:V.y};moved=false});
+cv.addEventListener('pointermove',e=>{if(PT.has(e.pointerId))PT.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pinch&&PT.size>=2){const p=pinchState();V.z=clamp(pinch.z0+Math.log2(p.d/pinch.d0),MINZ,12.5);const [px,py]=ptLocal(p.mx,p.my);V.x=pinch.ux-(px-W/2)/scale();V.y=pinch.uy-(py-H/2)/scale();clampV();draw();return}
+ if(e.pointerType==='touch'&&!drag)return;
+ const r=cv.getBoundingClientRect();const px=(e.clientX-r.left)/UIK,py=(e.clientY-r.top)/UIK;
  if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3){moved=true;cv.classList.add('drag')}if(moved){V.x=drag.vx-dx/UIK/scale();V.y=drag.vy-dy/UIK/scale();clampV();hideTip();draw();return}}
  hoverAt(px,py)});
 let hvT=0;function hoverAt(px,py){cancelAnimationFrame(hvT);hvT=requestAnimationFrame(()=>{const h=hit(px,py);const prev=S.hover;S.hover=h;cv.classList.toggle('pt',!!h&&!['adm1','ctry','road','rail'].includes(h.k));
  if(h){const t=$('#tip');t.innerHTML=tipHTML(h);t.style.display='block';const dock=['adm1','ctry','gnss','wind','mil','muni','dronerisk'].includes(h.k);t.classList.toggle('dock',dock);if(dock){t.style.left='54px';t.style.top='56px'}else{const tw=t.offsetWidth,th=t.offsetHeight;const SX=px*UIK,SY=py*UIK;let x=SX+22,y=SY-th-14;if(y<8)y=SY+22;if(x+tw>W*UIK-8)x=SX-tw-22;if(y+th>(H-TB)*UIK-8)y=SY-th-14;t.style.left=x+'px';t.style.top=y+'px'}}else hideTip();
  if((prev&&prev.o)!==(h&&h.o))draw()})}
 function hideTip(){$('#tip').style.display='none'}
-cv.addEventListener('pointerup',e=>{cv.classList.remove('drag');const r=cv.getBoundingClientRect();if(!moved){const h=hit((e.clientX-r.left)/UIK,(e.clientY-r.top)/UIK);if(h)openHit(h)}drag=null});
+function ptEnd(e,cancel){const had=PT.delete(e.pointerId);cv.classList.remove('drag');
+ if(pinch){if(PT.size<2){pinch=null;const rest=[...PT.values()][0];drag=rest?{x:rest.x,y:rest.y,vx:V.x,vy:V.y}:null;moved=true}return}
+ if(!cancel&&had&&!moved){const [px,py]=ptLocal(e.clientX,e.clientY);
+  if(e.pointerType==='touch'){const now=Date.now();if(lastTap&&now-lastTap.t<320&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<30){lastTap=null;const [ux,uy]=s2u(px,py);animTo(ux,uy,V.z+1);drag=null;return}lastTap={t:now,x:e.clientX,y:e.clientY}}
+  const h=hit(px,py);if(h)openHit(h)}
+ if(!PT.size)drag=null}
+cv.addEventListener('pointerup',e=>ptEnd(e,false));cv.addEventListener('pointercancel',e=>ptEnd(e,true));
+/* Safari (Mac trackpad and iOS) sends gesture events for pinch */
+let gz=null;cv.addEventListener('gesturestart',e=>{e.preventDefault();if(PT.size>=2)return;const [px,py]=ptLocal(e.clientX,e.clientY);const [ux,uy]=s2u(px,py);gz={z0:V.z,ux,uy,px,py}},{passive:false});
+cv.addEventListener('gesturechange',e=>{e.preventDefault();if(!gz||PT.size>=2)return;V.z=clamp(gz.z0+Math.log2(e.scale||1),MINZ,12.5);V.x=gz.ux-(gz.px-W/2)/scale();V.y=gz.uy-(gz.py-H/2)/scale();clampV();hideTip();draw()},{passive:false});
+cv.addEventListener('gestureend',e=>{e.preventDefault();gz=null},{passive:false});
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 cv.addEventListener('pointerleave',()=>{if(!drag){S.hover=null;hideTip();draw()}});
-cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();const px=(e.clientX-r.left)/UIK,py=(e.clientY-r.top)/UIK;const [ux,uy]=s2u(px,py);
+cv.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(anim);const r=cv.getBoundingClientRect();const px=(e.clientX-r.left)/UIK,py=(e.clientY-r.top)/UIK;const [ux,uy]=s2u(px,py);
  const dz=-e.deltaY*(e.ctrlKey?.012:.0028);V.z=clamp(V.z+dz,MINZ,12.5);V.x=ux-(px-W/2)/scale();V.y=uy-(py-H/2)/scale();clampV();hideTip();draw()},{passive:false});
 cv.addEventListener('dblclick',e=>{const r=cv.getBoundingClientRect();const px=(e.clientX-r.left)/UIK,py=(e.clientY-r.top)/UIK;const [ux,uy]=s2u(px,py);animTo(ux,uy,V.z+1)});
 window.addEventListener('resize',resize);
