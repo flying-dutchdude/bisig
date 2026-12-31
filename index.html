@@ -752,8 +752,8 @@ RU:{'Kaliningrad':[8.9,'Militarised exclave: Baltic Fleet HQ at Baltiysk, Iskand
 BY:{'Grodno':[8.0,'Borders the Suwałki Gap; balloon and migration pressure on Lithuania and Poland.'],'Brest':[7.3,'Border with Poland; exercise areas used in Zapad-2025.'],'Vitebsk':[7.0,'Border with Latvia and Lithuania.'],'Minsk':[6.9,'Command centre; Machulishchy air base.'],'_':[6.6,'Belarus, aligned with Russia.']},
 EE:{'Ida-Viru':[6.9,'Narva border; energy plants; Russian-speaking majority; GNSS interference.'],'Harju':[5.6,'Tallinn, Paldiski, Muuga; landing points of Estlink and Balticconnector.'],'Lääne-Viru':[5.6,'Tapa base with the NATO battlegroup; Estlink 2 converter at Püssi nearby.'],'Põlva':[5.8,'Border with Russia.'],'Võru':[5.9,'Border with Russia.'],'Tartu':[5.4,'Lake Peipus border.'],'_':[5.0,'Estonia.']},
 LV:{'Latgale':[6.5,'Border with Russia and Belarus.'],'Riga':[5.3,'Port and capital.'],'_':[5.0,'Latvia.']},
-LT:{'Alytus':[6.9,'Suwałki Gap and border with Belarus.'],'Marijampolė':[6.8,'Suwałki Gap; Via Baltica crossing.'],'Vilnius':[6.6,'Capital close to the Belarus border; balloon incursions.'],'Tauragė':[6.6,'Border with Kaliningrad.'],'Klaipėda':[6.0,'LNG terminal and port.'],'Kaunas':[5.6,'Rail gauge change; German brigade.'],'_':[5.2,'Lithuania.']},
-PL:{'Podlaskie Voivodeship':[7.0,'Border with Belarus; Suwałki Gap.'],'Warmian-Masurian Voivodeship':[6.9,'Border with Kaliningrad.'],'Lublin Voivodeship':[6.5,'Border with Belarus and Ukraine; drone incursions of September 2025.'],'Masovian Voivodeship':[5.8,'Warsaw; rail sabotage of November 2025 nearby.'],'Pomeranian Voivodeship':[5.5,'Gdańsk and Gdynia; naval base.'],'West Pomeranian Voivodeship':[4.8,'Świnoujście LNG; Baltic Pipe landfall.'],'Lubusz Voivodeship':[4.6,'Oder crossings.'],'_':[4.4,'Poland.']},
+LT:{'Alytus':[6.9,'Suwałki Gap and border with Belarus.'],'Marijampolė':[6.8,'Suwałki Gap; Via Baltica crossing.'],'Vilnius':[6.9,'Capital close to the Belarus border; about 40 balloon closures of the airport since autumn 2026.'],'Tauragė':[6.6,'Border with Kaliningrad.'],'Klaipėda':[6.0,'LNG terminal and port.'],'Kaunas':[5.9,'Rail gauge change; German brigade; balloon struck an aircraft at the airport, Dec 2026.'],'_':[5.2,'Lithuania.']},
+PL:{'Podlaskie Voivodeship':[7.0,'Border with Belarus; Suwałki Gap.'],'Warmian-Masurian Voivodeship':[6.9,'Border with Kaliningrad.'],'Lublin Voivodeship':[6.5,'Border with Belarus and Ukraine; drone incursions of September 2025.'],'Masovian Voivodeship':[5.8,'Warsaw; rail sabotage of November 2025 nearby.'],'Pomeranian Voivodeship':[5.9,'Gdańsk and Gdynia; naval base; foiled GRU-linked arson in Gdańsk, Dec 2026.'],'West Pomeranian Voivodeship':[4.8,'Świnoujście LNG; Baltic Pipe landfall.'],'Lubusz Voivodeship':[5.0,'Oder crossings; man with rail photos found at Rzepin, Nov 2026.'],'_':[4.4,'Poland.']},
 FI:{'South Karelia':[6.6,'Closed border with Russia.'],'Kymenlaakso':[6.4,'Kotka and Hamina, facing Primorsk; Utti base.'],'Uusimaa':[5.6,'Helsinki; landing points of Estlink, Balticconnector, C-Lion1.'],'North Karelia':[5.6,'Closed border with Russia.'],'Southern Savonia':[5.0,'Rear of the eastern border.'],'_':[4.2,'Finland.']},
 SE:{'Gotland':[6.1,'Central Baltic island, remilitarised.'],'Blekinge':[5.2,'Karlskrona naval base.'],'Kalmar':[4.9,'NordBalt landfall; Öland.'],'Stockholm':[4.8,'Capital.'],'Skåne':[4.6,'Southern approaches; Jin Hui seizure of May 2026.'],'_':[3.6,'Sweden.']},
 DK:{'Denmark':[5.2,'Copenhagen; Bornholm; drone closures of 2025.'],'North Denmark':[4.8,'Aalborg; Skagen route.'],'Zealand':[4.6,'Great Belt and Fehmarn Belt approach.'],'_':[3.8,'Denmark.']},
@@ -762,7 +762,7 @@ NL:{'South Holland':[4.0,'Port of Rotterdam, start of the corridor.'],'North Bra
 BE:{'_':[3.4,'Belgium.']},NO:{'_':[3.4,'Norway.']}
 };
 
-/* Country assessments: Manukai assessment for the demonstration, facts checked against open sources up to 8 Dec 2026. */
+/* Country assessments: Manukai assessment for the demonstration, facts checked against open sources up to 30 Dec 2026. */
 const COUNTRIES={
 NL:{role:'Entry point',score:3.9,sub:[4.2,3.6,2.4,1.4],
  sit:'Main entry point for allied equipment via Rotterdam, Vlissingen and Eemshaven, then by the Betuweroute freight line to Germany. Signed the military mobility corridor with Germany and Poland in January 2024 and the eight-nation Central Northern European Military Mobility Area in November 2025.',
@@ -772,24 +772,24 @@ DE:{role:'Transit hub',score:4.6,sub:[5.0,5.2,3.0,1.6],
  sit:'Central transit country with the densest rail and motorway network on the corridor. Stations a permanent armoured brigade in Lithuania. Sabotage of rail signalling cables in October 2022 and drone flights over Schleswig-Holstein in 2025 show the exposure of the network.',
  inf:['Kiel Canal','Hamburg and Bremerhaven ports','Rail hubs Hannover and Berlin','Oder crossings'],
  hyb:['Rail cable sabotage, Oct 2022','Drone formations over Kiel, Sept 2025','Arson and parcel incidents linked to Russian services, 2024']},
-PL:{role:'Frontline transit',score:6.2,sub:[6.8,6.0,5.8,1.8],
- sit:'Frontline state on Belarus and Kaliningrad, and the land bridge to the Baltic states. Faced Russian drone incursions in September 2025 and an explosion on the Warsaw–Lublin railway in November 2025. Building the East Shield border defences.',
+PL:{role:'Frontline transit',score:6.4,sub:[7.2,6.0,5.8,1.8],
+ sit:'Frontline state on Belarus and Kaliningrad, and the land bridge to the Baltic states. Faced Russian drone incursions in September 2025 and an explosion on the Warsaw–Lublin railway in November 2025. Building the East Shield border defences. On 21 December 2026 services foiled an arson attempt on a Gdańsk warehouse with supplies for Ukraine, attributed to the GRU; the government warns Russia now recruits criminals with sabotage experience.',
  inf:['Rail E20 and E75','Via Baltica S61','Gdańsk, Gdynia, Świnoujście LNG','Baltic Pipe'],
- hyb:['Rail sabotage near Mika, Nov 2025','Drone incursion, Sept 2025','Migration pressure from Belarus']},
-LT:{role:'Corridor end, Suwałki Gap',score:6.4,sub:[6.6,6.2,6.6,1.6],
- sit:'Hosts the German brigade and holds the northern side of the Suwałki Gap. The break of rail gauge at Kaunas is a structural bottleneck. Balloons from Belarus closed Vilnius Airport several times in October 2025.',
+ hyb:['Foiled warehouse arson in Gdańsk, Dec 2026','Rail sabotage near Mika, Nov 2025','Drone incursion, Sept 2025','Migration pressure from Belarus']},
+LT:{role:'Corridor end, Suwałki Gap',score:6.6,sub:[7.2,6.2,6.6,1.6],
+ sit:'Hosts the German brigade and holds the northern side of the Suwałki Gap. The break of rail gauge at Kaunas is a structural bottleneck. Balloons from Belarus have closed Vilnius Airport about 40 times since autumn 2026, and one struck a parked aircraft at Kaunas on 19 December. A study found GPS problems for 77% of aircraft over Lithuania on 18 to 23 December.',
  inf:['Klaipėda port and LNG terminal','Kaunas intermodal terminal','NordBalt cable','Šiauliai air base'],
- hyb:['Balloon incursions, Oct 2025','Cable damage near Šventoji, Jan 2026','Cyber attacks on state services']},
+ hyb:['Balloon closures of Vilnius and Kaunas, autumn and Dec 2026','Cable damage near Šventoji, Jan 2026','GNSS interference','Cyber attacks on state services']},
 LV:{role:'Corridor end',score:5.8,sub:[6.0,5.6,5.8,1.8],
  sit:'Hosts the multinational brigade at Ādaži. The Latvia–Gotland cable was damaged in January 2025. Long border with Russia and Belarus in Latgale.',
  inf:['Riga and Liepāja ports','Rail Baltica works','Lielvārde air base'],
  hyb:['Cable damage, Jan 2025','Migration pressure from Belarus','GNSS interference']},
-EE:{role:'Corridor end',score:6.1,sub:[6.4,6.8,6.0,1.4],
- sit:'End point of the corridor. Energy and data links to Finland run through the Gulf of Finland, where Estlink 2 was cut in December 2024. Three Russian MiG-31s entered Estonian airspace near Vaindloo in September 2025.',
+EE:{role:'Corridor end',score:6.3,sub:[6.8,7.0,6.0,1.4],
+ sit:'End point of the corridor. Energy and data links to Finland run through the Gulf of Finland, where Estlink 2 was cut in December 2024. Three Russian MiG-31s entered Estonian airspace near Vaindloo in September 2025. GPS problems affected 73% of aircraft over Estonia on 18 to 23 December 2026, and parliamentary elections follow on 7 March 2027.',
  inf:['Paldiski and Muuga ports','Estlink 1 and 2','Balticconnector','Ämari air base, Tapa base'],
  hyb:['Estlink 2 cut, Dec 2024','Airspace violation, Sept 2025','GNSS interference in Ida-Viru']},
-FI:{role:'Northern flank',score:5.4,sub:[5.8,6.2,5.0,1.2],
- sit:'Border with Russia closed since late 2023. The Finnish Border Guard counted on average 45 shadow-fleet ships a week in the Gulf of Finland in January 2026. A Helsinki court convicted the crew of the Fitburg for sabotage on 5 November 2026.',
+FI:{role:'Northern flank',score:5.6,sub:[6.0,6.6,5.0,1.2],
+ sit:'Border with Russia closed since late 2023. The Finnish Border Guard counted on average 45 shadow-fleet ships a week in the Gulf of Finland in January 2026. A Helsinki court convicted the crew of the Fitburg for sabotage on 5 November 2026. In early December 2026 Finland and allies shadowed a tanker after a tip-off about a plan to drag its anchor over Gulf of Finland cables.',
  inf:['C-Lion1','Estlink and Balticconnector landfalls','Ports of Helsinki, Kotka, Hamina'],
  hyb:['Shadow-fleet traffic','GNSS spoofing reported by Traficom, 2026','Instrumentalised migration, 2023']},
 SE:{role:'Baltic Sea flank',score:4.6,sub:[4.8,4.8,4.0,1.2],
@@ -804,8 +804,8 @@ RU:{role:'Threat actor',score:8.6,sub:[8.8,8.0,9.2,8.6],actor:true,
  sit:'Kaliningrad holds the Baltic Fleet headquarters at Baltiysk and is the main source of GNSS interference in the region. Most shadow-fleet tankers load at Primorsk and Ust-Luga.',
  inf:['Kaliningrad (Baltiysk, Chkalovsk)','Primorsk and Ust-Luga oil ports'],
  hyb:['Sabotage by proxies','Shadow fleet','GNSS interference','Airspace violations']},
-BY:{role:'Threat actor',score:7.8,sub:[7.6,6.4,8.0,8.4],actor:true,
- sit:'Closely aligned with Russia and hosted the Zapad-2025 exercise. Uses balloons and migration to pressure Lithuania and Poland.',
+BY:{role:'Threat actor',score:8.0,sub:[8.2,6.4,8.0,8.4],actor:true,
+ sit:'Closely aligned with Russia and hosted the Zapad-2025 exercise. Uses balloons and migration to pressure Lithuania and Poland; balloon waves continued through December 2026.',
  inf:['Border with the Suwałki Gap'],
  hyb:['Balloon incursions','Instrumentalised migration']},
 NO:{role:'Supply',score:3.4,sub:[3.6,3.6,2.0,1.0],sit:'Gas supply to Europe via the North Sea pipelines; outside the main corridor.',inf:['Europipe, Norpipe, Langeled','NorNed, NordLink, Skagerrak'],hyb:['Drones near Ørland, 2025']},
@@ -1282,7 +1282,7 @@ function countryHTML(cc){const a=COUNTRIES[cc],c=rc(a.score);const regs=G.adm1.f
  ${ths.length?`<div class="sec">Active threats</div><div class="list">${ths.map(t=>riskRow(t,tScore(t,S.t))).join('')}</div>`:''}
  ${Object.keys(uniq).length?`<div class="sec">Geopolitical tension by region</div><div class="card bars">${Object.values(uniq).sort((x,y)=>y.ten-x.ten).slice(0,8).map(r=>`<div class="f"><span>${esc(r.n)}</span><div class="bar"><i style="width:${r.ten*10}%;background:${rc(r.ten)}"></i></div><b>${fmt1(r.ten)}</b></div>`).join('')}</div>`:''}
  ${idxBars(cc)}
- <p class="note">Assessment is an illustrative Manukai judgement for this demonstration. Facts checked against public sources up to 8 December 2026. Indices: Freedom House, EIU, Global Peace Index, Transparency International.</p>`}
+ <p class="note">Assessment is an illustrative Manukai judgement for this demonstration. Facts checked against public sources up to 30 December 2026. Indices: Freedom House, EIU, Global Peace Index, Transparency International.</p>`}
 function regionHTML(r){const c=rc(r.ten);return `<div class="pills"><span class="pill">${CNAME[r.cc]}</span><span class="pill" style="background:rgba(245,211,74,.13);color:#ffe27a">Manukai assessment</span></div><h2 class="t">${esc(r.n)}${r.cc==='LV'&&r.reg?', '+esc(r.reg):''}</h2>
  <div class="scorebox" style="--c:${c};--ca:${tint(c,.10)};--cb:${tint(c,.35)}"><div class="eyebrow" style="color:${c}">Geopolitical tension</div><div class="srow"><div class="bigscore"><b>${fmt1(r.ten)}</b><span><strong>${rl(r.ten)}</strong>Regional level, 0 to 10</span></div>${gaugeSVG(r.ten,c)}</div>${fcBlock(fcRegion(r),c)}</div>
  <div class="sec">Why</div><div class="bluf"><p style="margin:0">${esc(r.why)}</p></div>
